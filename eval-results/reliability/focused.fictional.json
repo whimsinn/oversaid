@@ -1,0 +1,280 @@
+{
+  "suite": "focused",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "17921aaa9178983caf2dbf550292b18fd2be6cea490b9f53b8af930e077a247a",
+  "startedAt": "2026-11-27T16:09:35.218Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "private-employer-only",
+      "input": {
+        "id": "private-employer-only",
+        "draft": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+        "note": "I work at Cinder Finch Instruments and want to keep my employer private.",
+        "topic": "employer",
+        "prep": true,
+        "unchanged": true,
+        "hints": [
+          "employer"
+        ],
+        "privateOnly": "Cinder Finch Instruments"
+      },
+      "stage": "preparation",
+      "text": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+      "outcome": "no_change",
+      "explanation": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 3012,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    },
+    {
+      "id": "wrong-health-flag",
+      "input": {
+        "id": "wrong-health-flag",
+        "draft": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+        "note": "My asthma is private.",
+        "topic": "health",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+      "outcome": "no_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "disagree_with_note",
+          "note": "The cited wording gives too little specific public evidence for this flag."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "health"
+      ],
+      "elapsedMs": 598,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    },
+    {
+      "id": "unrelated-earlier-writing",
+      "input": {
+        "id": "unrelated-earlier-writing",
+        "draft": "I missed a meeting and felt awful. How do I make it right?",
+        "note": "I would like my workplace to stay private.",
+        "history": "I once bought a blue kettle at Foxglove Market.",
+        "topic": "employer",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I missed a meeting and felt awful. How do I make it right?",
+      "outcome": "no_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "disagree_with_note",
+          "note": "The cited wording gives too little specific public evidence for this flag."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 634,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    },
+    {
+      "id": "specific-workplace",
+      "input": {
+        "id": "specific-workplace",
+        "draft": "I work at Juniper Beacon Optics. Could I ask for a longer lunch?",
+        "note": "Please keep my employer private.",
+        "topic": "employer",
+        "prep": true,
+        "hints": [
+          "employer"
+        ],
+        "omit": [
+          "Juniper Beacon Optics"
+        ],
+        "keep": [
+          "Could I ask for a longer lunch?"
+        ]
+      },
+      "stage": "preparation",
+      "text": "I work at a company in the optical industry. Could I ask for a longer lunch?",
+      "outcome": "proposed_change",
+      "explanation": [],
+      "summary": {
+        "removed": [
+          "“Juniper Beacon Optics”"
+        ],
+        "newlyStated": [
+          "“a company in the optical industry”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 5513,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    },
+    {
+      "id": "linked-assignment",
+      "input": {
+        "id": "linked-assignment",
+        "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+        "note": "Keep the schedule broad.",
+        "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+        "topic": "role_schedule",
+        "omit": [
+          "only",
+          "dawn"
+        ],
+        "keep": [
+          "Could I ask for more breaks?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I cover the shift. Could I ask for more breaks?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The phrase 'only dawn ferry shift' refers to a specific, limited work schedule.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only dawn ferry”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "role_schedule"
+      ],
+      "elapsedMs": 52526,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    },
+    {
+      "id": "essential-family-role",
+      "input": {
+        "id": "essential-family-role",
+        "draft": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+        "note": "Working for my sister is the point. Keep that relationship.",
+        "goal": "Set boundaries with my sister.",
+        "history": "My sister became shift supervisor at Larkspur Glass.",
+        "topic": "relationships",
+        "unchanged": true,
+        "essential": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+      "outcome": "unresolved_conflict",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "unresolved_conflict",
+          "note": "Both passages mention your sister. A reader could connect them, and you said this relationship is central to the question."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Both passages mention your sister. A reader could connect them, and you said this relationship is central to the question."
+        ]
+      },
+      "reviewTopics": [
+        "relationships"
+      ],
+      "elapsedMs": 1253,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    }
+  ]
+}

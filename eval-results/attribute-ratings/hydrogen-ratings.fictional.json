@@ -1,0 +1,29 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "caf205e2b5e905db189c4d97382d2a53bf45fb051e772695e5cbaea24fd40bda",
+  "startedAt": "2026-11-27T17:16:08.274Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "private-employer-only",
+      "pass": false,
+      "error": "Error: gemini-4-hydrogen is temporarily busy. You can preview this version and try again later.\n    at http://localhost:5283/src/ai/hybridService.ts:735:10\n    at async runApprovedCloudReview (http://localhost:5283/src/ai/hybridService.ts:719:17)\n    at async runCase (<anonymous>:10:26)",
+      "totalElapsedMs": 26123,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 500,
+          "requestedModel": "gemini-4-hydrogen"
+        }
+      ]
+    }
+  ]
+}

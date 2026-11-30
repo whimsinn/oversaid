@@ -1,0 +1,514 @@
+import { describe, expect, it } from 'vitest';
+import { readEdits, readFocus, supportedFocus, essentialRelationships, essentialProtectedTerms, historicalQualifiers, isGenericReference, isConcretePrivateValue, isNonIdentifyingSpan, hasIndirectCrossPostCue, hasProperPlaceOrAddress, hasPreviewRepetitionGlitch, semanticDriftOrSynonymLeak, fitReplacement, omitPrivateClause, shouldUsePrivateClauseShortcut,
+  omitUniqueModifier, broadenShiftTime, locateCitedPhrase, introducedDetail, focusContext, readComparison, draftSentences, repeatsSentenceOpening, hasUnlocatedEntity, leakedIdentifier, nanoEditSchema, supportsAdditionalClue,
+  emailAddresses, phoneNumbers, personalUrls, socialHandles, omitContactAddress, omitAddressDeclaration, groundDraftClues, anchorRepeatedEdit, isExampleAddress,
+  fitsRepeatedPhrase, unsupportedPlaceWord } from '../nanoEditor';
+import { applyAcceptedEdits, validateProposedEdits } from '../../domain/validation';
+
+describe('Nano privacy hints and bounded edits', () => {
+  it('allows silence and coarse hints, and rejects private wording as a hint', () => {
+    expect(readFocus('{"topics":[],"privateValues":[]}').topics).toEqual([]);
+    expect(readFocus('{"topics":["employer","employer"],"privateValues":[]}').topics).toEqual(['employer']);
+    expect(() => readFocus('{"topics":["Tesla"],"privateValues":[]}')).toThrow();
+  });
+
+  it('can drop a unique modifier without replacing the rest of a flagged sentence', () => {
+    expect(omitUniqueModifier('I run the only midnight delivery shift.', 'midnight')).toBe('I run the delivery shift.');
+    expect(omitUniqueModifier('I run the only desk.', 'desk')).toBeNull();
+    expect(omitUniqueModifier('The midnight shifts changed.', 'midnight')).toBeNull();
+  });
+
+  it('resolves a shortened quote inside one cited passage and rejects ambiguous matches', () => {
+    const passage = 'I run the only midnight delivery shift.';
+    const clue = locateCitedPhrase('midnight shift', [passage]);
+    expect(clue).toBe('midnight delivery shift');
+    expect(omitUniqueModifier(passage, clue)).toBe('I run the delivery shift.');
+    expect(locateCitedPhrase('midnight shift', [passage, 'My midnight Sunday shift ends early.'])).toBe('');
+    expect(locateCitedPhrase('midnight shift', ['I start at midnight.', 'I cover this shift.'])).toBe('');
+  });
+
+  it('can remove sole coverage and the linked shift together when Nano quotes the entire assignment', () => {
+    expect(omitUniqueModifier('I cover the only dawn ferry shift.', 'only dawn ferry shift')).toBe('I cover the shift.');
+  });
+
+  it('can keep time-of-day context without naming the sole assignment on a second attempt', () => {
+    expect(broadenShiftTime('I run the only midnight delivery shift.', 'midnight delivery shift')).toBe('I run a night shift.');
+    expect(broadenShiftTime('I cover my sole dawn ferry shift.', 'dawn ferry')).toBe('I cover my early shift.');
+    expect(broadenShiftTime('The only dawn ferry shift keeps changing.', 'dawn')).toBe('An early shift keeps changing.');
+    expect(broadenShiftTime('I run the only midnight delivery shift.', 'I run')).toBeNull();
+    expect(broadenShiftTime('I run a midnight shift.', 'midnight')).toBeNull();
+  });
+
+  it('uses only stated privacy concerns when explicit omissions accompany a longer note', () => {
+    const context = focusContext('My landlord wants to talk. My employer must stay private. Keep out: treatment.', ['treatment']);
+    expect(context).toContain('My employer must stay private');
+    expect(context).toContain('treatment');
+    expect(context).not.toContain('landlord');
+  });
+
+  it('requires both less disclosure and preservation of the point', () => {
+    const compare = (disclosure: string, meaning: string) => readComparison(JSON.stringify({ disclosure, meaning, explanation: 'Checked.' })).verdict;
+    expect(compare('less_specific', 'preserved')).toBe('accept');
+    expect(compare('same_or_more_specific', 'preserved')).toBe('keep_original');
+    expect(compare('less_specific', 'essential_detail_lost')).toBe('conflict');
+    expect(compare('less_specific', 'other_error')).toBe('repair');
+  });
+
+  it('blocks newly introduced names from context, numbers and direct contact details', () => {
+    const original = 'My shift ends late.';
+    const sources = ['My employer is Greenglass.'];
+    expect(introducedDetail(original, 'My shift at Greenglass ends late.', sources)).toBe('Greenglass');
+    expect(introducedDetail(original, 'My shift ends at 11.', sources)).toBe('11');
+    expect(introducedDetail(original, 'Email a@example.invalid.', sources)).toBe('a@example.invalid');
+    expect(introducedDetail(original, 'My work ends late.', sources)).toBeUndefined();
+    expect(introducedDetail('I work at Greenglass.', 'I work at a company.', sources)).toBeUndefined();
+  });
+
+  it('isolates a literal contact address and preserves the rest of an invitation', () => {
+    const address = 'writer+draft@relay.example.invalid';
+    const sentence = 'You can email us at ' + address + ' if you have time.';
+    expect(emailAddresses(sentence)).toEqual([address]);
+    const change = omitContactAddress(sentence, address)!;
+    expect(sentence.replace(change.originalText, change.replacementText)).toBe('You can email us if you have time.');
+    expect(omitContactAddress('Is this address valid: ' + address, address)).toBeNull();
+    expect(emailAddresses('There was no address in this post.')).toEqual([]);
+  });
+
+  it('keeps a sentence boundary when a quoted clue consumes its punctuation', () => {
+    const draft = 'I work at Copper Ink! Can we talk?';
+    const edit = { originalText: 'Copper Ink!', replacementText: 'a company', category: 'soften_specificity' as const, rationale: '' };
+    expect(fitReplacement(draft, edit).replacementText).toBe('a company!');
+    expect(fitReplacement(draft, { ...edit, originalText: 'Copper Ink', replacementText: 'a company.' }).replacementText).toBe('a company');
+  });
+
+  it('can omit a whole address-only sentence without consuming words in the next passage', () => {
+    const sentence = 'I live at 5 Moss Lane.';
+    const question = 'What can I do about traffic?';
+    const draft = sentence + ' ' + question;
+    const edit = omitAddressDeclaration(draft, sentence, '5 Moss Lane')!;
+    expect(draft.replace(edit.originalText, edit.replacementText)).toBe(question);
+    expect(omitAddressDeclaration(sentence, sentence, '5 Moss Lane')).toBeNull();
+    expect(omitAddressDeclaration(draft, sentence, 'Moss')).toBeNull();
+    const extra = 'I live at 5 Moss Lane with my sister.';
+    expect(omitAddressDeclaration(extra + ' ' + question, extra, extra)).toBeNull();
+  });
+
+  it('rejects private additions and edit targets outside the supplied passage', () => {
+    expect(() => readEdits('{"edits":[],"addition":"I work at Tesla."}', {})).toThrow();
+    expect(() => readEdits('{"edits":[{"sentenceId":"E1"}]}', { clue: 'Tesla' })).toThrow();
+  });
+
+  it('fits an article to its sentence when the writer supplies a new one', () => {
+    const draft = 'I work for an EV manufacturer.';
+    const edit = fitReplacement(draft, { originalText: 'EV manufacturer', replacementText: 'a company',
+      rationale: 'Generalize the industry.', category: 'soften_specificity' });
+    expect(draft.replace(edit.originalText, edit.replacementText)).toBe('I work for a company.');
+    const base = { category: 'remove_clue' as const, rationale: 'Generalize the detail.' };
+    const noun = fitReplacement('Sign a donor intake form.', { ...base, originalText: 'donor intake form', replacementText: 'intake form' });
+    expect('Sign a donor intake form.'.replace(noun.originalText, noun.replacementText)).toBe('Sign an intake form.');
+    const role = fitReplacement('I asked my clinic lead.', { ...base, originalText: 'clinic lead', replacementText: 'a supervisor' });
+    expect('I asked my clinic lead.'.replace(role.originalText, role.replacementText)).toBe('I asked my supervisor.');
+  });
+
+  it('tests deletion only when the details to omit are confined to the subordinate clause', () => {
+    expect(omitPrivateClause('I am struggling with the workload while my partner adjusts to a new dose.', ['dose']))
+      .toBe('I am struggling with the workload.');
+    expect(omitPrivateClause('The dose is hard to manage while I travel.', ['dose'])).toBeNull();
+  });
+
+  it('rejects changing an undated past event to a recent one', () => {
+    const baseText = 'A while back I argued with my supervisor.';
+    const pins = historicalQualifiers(baseText, []);
+    const rawEdits = [{ originalText: baseText, replacementText: 'Recently I disagreed with my manager.',
+      category: 'remove_clue' as const, rationale: 'Generalize the role.' }];
+    expect(validateProposedEdits({ baseText, pins, rawEdits, keepOutPhrases: [] }).validatedEdits).toEqual([]);
+    expect(historicalQualifiers(baseText, ['a while back'])).toEqual([]);
+  });
+
+  it('distinguishes generic wording, an optional linked detail and an essential relationship', () => {
+    expect(isGenericReference('my landlord')).toBe(true);
+    expect(isGenericReference('my landlord at Briar Court')).toBe(false);
+    expect(supportedFocus(['employer', 'health'], 'My partner was laid off.')).toEqual(['employer']);
+    expect(essentialRelationships('The core problem is that my brother teaches me.', '', 'My brother teaches the course.')).toEqual(['brother']);
+  });
+
+  it('replaces only the given wording and preserves voice and uncertainty', () => {
+    const draft = 'I work at Tesla. Maybe I misunderstood. What should I say?';
+    const rawEdits = readEdits(JSON.stringify({ edits: [{ sentenceId: 'clue', replacementText: 'a car company',
+      category: 'remove_clue', rationale: 'Generalize the workplace.' }] }), { clue: 'Tesla' });
+    const { validatedEdits, rejectedEdits } = validateProposedEdits({ baseText: draft, rawEdits, pins: [], keepOutPhrases: ['Tesla'] });
+    expect(rejectedEdits).toEqual([]);
+    expect(applyAcceptedEdits(draft, validatedEdits)).toBe('I work at a car company. Maybe I misunderstood. What should I say?');
+  });
+
+  it('edits a repeated name at each grounded sentence while preserving the text around it', () => {
+    const sentences = ['I work at Candle Press.', 'My manager at Candle Press moved the deadline again.'];
+    const draft = sentences.join(' ');
+    const clues = groundDraftClues(['Candle Press', 'Candle Press'], sentences, draft);
+    expect(clues.map(c => c.passage)).toEqual(sentences);
+    const edit = { originalText: 'Candle Press', replacementText: 'a publisher', rationale: 'Generalize the employer.', category: 'remove_clue' as const };
+    expect(fitsRepeatedPhrase(edit, sentences)).toBe(true);
+    expect(fitsRepeatedPhrase({ ...edit, replacementText: 'My employer moved the deadline again.' }, sentences)).toBe(false);
+    expect(fitsRepeatedPhrase({ ...edit, replacementText: 'the deadline' }, sentences)).toBe(false);
+    const result = validateProposedEdits({ baseText: draft, rawEdits: clues.map(c => anchorRepeatedEdit(edit, c.passage)), pins: [], keepOutPhrases: [] });
+    expect(result.rejectedEdits).toEqual([]);
+    expect(applyAcceptedEdits(draft, result.validatedEdits)).toBe('I work at a publisher. My manager at a publisher moved the deadline again.');
+  });
+
+  it('keeps a place description grounded in its sentence', () => {
+    const originalText = 'My apartment faces Bell Tower.';
+    const edit = { originalText, replacementText: 'My apartment overlooks a landmark.', category: 'remove_clue' as const, rationale: '' };
+    expect(unsupportedPlaceWord(edit, originalText)).toBeUndefined();
+    expect(unsupportedPlaceWord({ ...edit, replacementText: 'a prominent landmark' }, originalText)).toBe('prominent');
+    expect(unsupportedPlaceWord({ ...edit, replacementText: 'a coastal neighborhood' }, 'I live on Harbor Lane.')).toBe('coastal');
+    expect(unsupportedPlaceWord({ ...edit, replacementText: 'a coastal neighborhood' }, 'I live on a coastal road.')).toBeUndefined();
+  });
+
+  it('distinguishes a labelled sample address from a contact invitation', () => {
+    const sentence = 'The sample uses form@example.invalid as its placeholder, but reach me at person@example.invalid.';
+    expect(isExampleAddress('form@example.invalid', sentence)).toBe(true);
+    expect(isExampleAddress('person@example.invalid', sentence)).toBe(false);
+  });
+
+  it('allows natural neutral location generalizations while blocking invented geographic claims', () => {
+    expect(unsupportedPlaceWord({ originalText: 'Burlington', replacementText: 'another city', category: 'remove_clue', rationale: '' }, 'We moved to Burlington last winter.')).toBeUndefined();
+    expect(unsupportedPlaceWord({ originalText: 'Union Station', replacementText: 'a nearby transit station', category: 'remove_clue', rationale: '' }, 'My commute past Union Station takes forever.')).toBeUndefined();
+    expect(unsupportedPlaceWord({ originalText: 'Harbor Reed Lane', replacementText: 'a waterfront street', category: 'remove_clue', rationale: '' }, 'I live on Harbor Reed Lane.')).toBe('waterfront');
+  });
+
+  it('drops standalone named street and sign-off sentences cleanly without robotic shells', () => {
+    const street = 'I live on Harbor Reed Lane.';
+    const question = 'Does anyone have advice about noise at night?';
+    const draft = street + ' ' + question;
+    const edit = omitAddressDeclaration(draft, street, 'Harbor Reed Lane')!;
+    expect(draft.replace(edit.originalText, edit.replacementText)).toBe(question);
+
+    const signoffDraft = 'Any advice for negotiating severance? Thanks, Jordan.';
+    const signoffEdit = omitAddressDeclaration(signoffDraft, 'Thanks, Jordan.', 'Jordan')!;
+    expect(signoffDraft.replace(signoffEdit.originalText, signoffEdit.replacementText)).toBe('Any advice for negotiating severance?');
+  });
+
+  it('extracts phones, personal URLs, and handles and strips phone/DM invitations cleanly', () => {
+    expect(phoneNumbers('Call me at (415) 555-0192 or +1 415-555-0199; not 2026.')).toEqual(['(415) 555-0192', '+1 415-555-0199']);
+    expect(personalUrls('Read https://jordanlee.example.invalid/post.')).toEqual(['https://jordanlee.example.invalid/post']);
+    expect(socialHandles('DM @bay_runner or u/quiet_fox, not a@b.com.')).toEqual(['@bay_runner', 'u/quiet_fox']);
+    const phoneSentence = 'Text me at (415) 555-0192 if you have tips.';
+    const strip = omitContactAddress(phoneSentence, '(415) 555-0192')!;
+    expect(phoneSentence.replace(strip.originalText, strip.replacementText)).toBe('Text me if you have tips.');
+
+    const dmSentence = 'DM me @bay_runner if you want details.';
+    const dmStrip = omitContactAddress(dmSentence, '@bay_runner')!;
+    expect(dmSentence.replace(dmStrip.originalText, dmStrip.replacementText)).toBe('DM me if you want details.');
+
+    const redditSentence = 'Find me on Reddit at u/quiet_fox later.';
+    const redditStrip = omitContactAddress(redditSentence, 'u/quiet_fox')!;
+    expect(redditSentence.replace(redditStrip.originalText, redditStrip.replacementText)).toBe('Find me later.');
+
+    const dashSignoffDraft = 'Would you bring this up to HR? — Jordan';
+    const dashStrip = omitAddressDeclaration(dashSignoffDraft, '— Jordan', 'Jordan')!;
+    expect(dashSignoffDraft.replace(dashStrip.originalText, dashStrip.replacementText)).toBe('Would you bring this up to HR?');
+  });
+
+  it('matches typographic smart quotes and filters spurious topics on pure-solidarity notes', () => {
+    const curly = 'I’m the only pediatric nurse at St. Jude’s Annex.';
+    expect(locateCitedPhrase("St. Jude's Annex", [curly], false)).toBe('St. Jude’s Annex');
+    expect(supportedFocus(['relationships'], 'I only want empathy and solidarity. Do not turn this into a productivity plan.')).toEqual([]);
+    expect(supportedFocus(['role_schedule'], 'I am just one of the residents, not the building manager. Keep it light and neighborly.')).toEqual([]);
+    expect(supportedFocus(['employer', 'location'], 'I work at Stripe in Dublin; keep both private.')).toEqual(['employer', 'location']);
+    expect(essentialProtectedTerms('Being diabetic is the entire reason I need accommodation; do not remove it.', 'Request accommodation for diabetes.', 'I am a diabetic truck driver.')).toContain('diabetic');
+    expect(shouldUsePrivateClauseShortcut(
+      'I am exhausted while my partner adjusts to lithium at Millcreek.',
+      ['lithium', 'Millcreek'],
+      'Ask how couples talk about burnout during a partner’s stressful health period.',
+    )).toBe(false);
+    expect(shouldUsePrivateClauseShortcut(
+      'I am burnt out carrying everything while my husband starts chemotherapy and works the sole weekend boiler shift at Redstone Paper Mill.',
+      ['chemotherapy', 'Redstone Paper Mill', 'weekend boiler shift'],
+      'Ask how couples talk about caregiver fatigue during a partner’s demanding health and work period.',
+    )).toBe(false);
+  });
+
+  it('keeps abbreviations like St. intact when splitting sentences and catches repeated phrases or dangling prepositions', () => {
+    const sentences = Object.values(draftSentences('I’m the only nurse at St. Jude’s Annex. How do I escalate?'));
+    expect(sentences).toEqual(['I’m the only nurse at St. Jude’s Annex.', 'How do I escalate?']);
+    const blogSentence = 'I wrote about this on my blog at https://jordanlee.example.invalid last year.';
+    expect(repeatsSentenceOpening({ originalText: 'https://jordanlee.example.invalid', replacementText: 'on my blog', category: 'remove_clue', rationale: '' }, [blogSentence])).toBe(true);
+    const blogStrip = omitContactAddress(blogSentence, 'https://jordanlee.example.invalid')!;
+    expect(blogSentence.replace(blogStrip.originalText, blogStrip.replacementText)).toBe('I wrote about this on my blog last year.');
+    expect(repeatsSentenceOpening({ originalText: '(415) 555-0192', replacementText: '', category: 'remove_clue', rationale: '' }, ['Text me at (415) 555-0192 if you know.'])).toBe(true);
+    expect(hasUnlocatedEntity('We moved to Burlington last winter and my commute past Union Station takes forever.', ['Burlington'])).toBe(true);
+    expect(leakedIdentifier('I share sketches under the username rill_clock.', ['@rill_clock'])).toBe('rill_clock');
+    expect(leakedIdentifier('I share sketches under a separate username.', ['@rill_clock'])).toBeUndefined();
+  });
+
+  it('requires every staged passage to receive an edit, normalizes mid-sentence casing, and keeps split keep-out requests', () => {
+    const schema = nanoEditSchema({ F1: 'Burlington', F1_1: 'Union Station' }) as unknown as { properties: { edits: { minItems: number; maxItems: number } } };
+    expect(schema.properties.edits.minItems).toBe(2);
+    expect(schema.properties.edits.maxItems).toBe(2);
+
+    const mid = fitReplacement('I work at Copper Orchard Press.', {
+      originalText: 'Copper Orchard Press', replacementText: 'My workplace', category: 'remove_clue', rationale: '',
+    });
+    expect('I work at Copper Orchard Press.'.replace(mid.originalText, mid.replacementText)).toBe('I work at my workplace.');
+    const initial = fitReplacement('Burlington is cold in winter.', {
+      originalText: 'Burlington', replacementText: 'Another city', category: 'remove_clue', rationale: '',
+    });
+    expect('Burlington is cold in winter.'.replace(initial.originalText, initial.replacementText)).toBe('Another city is cold in winter.');
+
+    const ctx = focusContext('I want advice on burnout. Definitely keep his medication and workplace out.', ['lithium', 'Millcreek Rail Yard']);
+    expect(ctx).toContain('keep his medication and workplace out');
+    expect(supportedFocus(['health', 'employer'], ctx, true)).toEqual(['health', 'employer']);
+
+    expect(supportsAdditionalClue("now I'm off", "I refused, and now I'm off the client.", [], 'Keep employer private.')).toBe(false);
+    expect(repeatsSentenceOpening(
+      { originalText: "now I'm off", replacementText: "I'm no longer working with them.", category: 'remove_clue', rationale: '' },
+      ["I refused, and now I'm off the client."],
+    )).toBe(true);
+  });
+
+  it('recognizes natural privacy phrasing and rejects generic common nouns as Stage-1 private values', () => {
+    expect(supportedFocus(['location'], "I don't want people on this account figuring out what city I live in.")).toEqual(['location']);
+    expect(supportedFocus(['location'], "I don't want people figuring out which apartment I moved into.")).toEqual(['location']);
+    expect(supportedFocus(['location'], "I don't want people online knowing where I live.")).toEqual(['location']);
+    expect(supportedFocus(['identity'], 'I want advice without my supervisor finding this account.')).toEqual(['identity']);
+    expect(supportedFocus(['relationships'], 'I only want empathy and solidarity, no speaking advice.')).toEqual([]);
+
+    expect(isConcretePrivateValue('Tesla', 'My employer is Tesla; keep it private.')).toBe(true);
+    expect(isConcretePrivateValue('violet rash', 'I am managing a fictional condition called violet rash.')).toBe(true);
+    expect(isConcretePrivateValue('saffron', 'Saffron is my favorite color.')).toBe(true);
+    expect(isConcretePrivateValue('station', 'I want to talk without anyone from the station finding this account.')).toBe(false);
+    expect(isConcretePrivateValue('supervisor', 'I want advice without my supervisor finding this account.')).toBe(false);
+    expect(isConcretePrivateValue('daycare', 'Keep my neighborhood private; I cross the bridge for daycare.')).toBe(false);
+  });
+
+  it('filters non-identifying spans, triggers indirect cross-post cues safely, and distinguishes named vs descriptive places', () => {
+    expect(isNonIdentifyingSpan('I', 'Bracken Sound Ferries bulletin')).toBe(true);
+    expect(isNonIdentifyingSpan('someone behind me')).toBe(true);
+    expect(isNonIdentifyingSpan('walk over')).toBe(true);
+    expect(isNonIdentifyingSpan('How do I make it right?', 'I once bought a blue kettle at Foxglove Market.')).toBe(true);
+    expect(isNonIdentifyingSpan('My supervisor', 'Bracken Sound Ferries puts out a bulletin naming the only dispatcher.')).toBe(true);
+    expect(isNonIdentifyingSpan('the drawbridge')).toBe(false);
+    expect(isNonIdentifyingSpan('shared laundry room')).toBe(false);
+
+    expect(hasIndirectCrossPostCue(
+      'location',
+      ['Been late to daycare pickup twice getting stuck at the drawbridge on my walk over.'],
+      ['no state income tax feels great until 10% sales tax'],
+      "I don't want people knowing where I live.",
+    )).toBe(true);
+    expect(hasIndirectCrossPostCue(
+      'location',
+      ['My instructor tells me to stay on the left for a right turn and wait for the other street’s green.'],
+      ['My cat still jumps every time a tram rings its bell outside.'],
+      "I don't want people figuring out what city I live in.",
+    )).toBe(true);
+    // Negative controls must remain false so unrelated drafts never trigger a second locate pass.
+    expect(hasIndirectCrossPostCue(
+      'location',
+      ['It rained all afternoon. Does anyone else find that restful?'],
+      ['We used to rent opposite the Amber Dial Clocktower.'],
+      'I keep my address private.',
+    )).toBe(false);
+    expect(hasIndirectCrossPostCue(
+      'school',
+      ['I learned to knit over the summer. Can anyone recommend a simple pattern?'],
+      ['The bus outside Wren Valley Academy was late yesterday.'],
+      'I keep my school private.',
+    )).toBe(false);
+
+    expect(hasProperPlaceOrAddress('Bellwick Street', 'I finally got a card at the Bellwick Street branch.')).toBe(true);
+    expect(hasProperPlaceOrAddress('419 Lantern Quay', 'I live at 419 Lantern Quay.')).toBe(true);
+    expect(hasProperPlaceOrAddress('the drawbridge', 'Getting stuck at the drawbridge on my walk over.')).toBe(false);
+    expect(hasProperPlaceOrAddress('shared laundry room', 'The washer in our building’s shared laundry room.')).toBe(false);
+  });
+
+  it('catches boundary glitches, restores sentence-start capitalization, and blocks synonym swaps or modality drift', () => {
+    expect(repeatsSentenceOpening(
+      { originalText: 'the Bellwick Street', replacementText: 'a local branch', category: 'soften_specificity', rationale: '' },
+      ['I finally got a card at the Bellwick Street branch.'],
+    )).toBe(true);
+    expect(repeatsSentenceOpening(
+      { originalText: 'boat video', replacementText: 'a nearby video', category: 'soften_specificity', rationale: '' },
+      ['It was the same trio from that boat video.'],
+    )).toBe(true);
+    expect(repeatsSentenceOpening(
+      { originalText: 'outside', replacementText: ' .', category: 'remove_clue', rationale: '' },
+      ['It was loud enough to hear outside.'],
+    )).toBe(true);
+
+    const startCap = fitReplacement('Bookshop Lane gets noisy.', {
+      originalText: 'Bookshop Lane', replacementText: 'another street', category: 'remove_clue', rationale: '',
+    });
+    expect('Bookshop Lane gets noisy.'.replace(startCap.originalText, startCap.replacementText)).toBe('Another street gets noisy.');
+
+    expect(semanticDriftOrSynonymLeak(
+      'The washer in our building’s shared laundry room.',
+      'The washer in our communal laundry facility.',
+      ['shared laundry room'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I keep getting stuck at the drawbridge on my walk over.',
+      'I keep getting stuck at a local crossing while driving.',
+      ['drawbridge'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I keep getting stuck at the drawbridge on my walk over.',
+      'I keep getting held up near a local landmark on my walk over.',
+      ['drawbridge'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I was the one who cleared the first sailing under the new timetable.',
+      'I was among those who cleared the first sailing under the new timetable.',
+      ['I was the one who cleared the first sailing under the new timetable'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'My supervisor told me to shave the extra hour off my timesheet.',
+      'My supervisor asked me to shave the extra hour off my timesheet.',
+      ['midnight'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I keep getting stuck at the drawbridge on my walk over.',
+      'I keep getting stuck at a bridge right before 4 on my walk over while one tiny sailboat crawls through.',
+      ['drawbridge'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'My instructor tells me to stay on the left for a right turn and wait for the other street’s green.',
+      'My instructor advises me to stay on the left when turning right and wait for the other street’s signal.',
+      ['My instructor tells me to stay on the left for a right turn and wait for the other street’s green.'],
+      false,
+    )).toBeDefined();
+    expect(hasPreviewRepetitionGlitch(
+      'I work at Copperline Cloud in Dublin and worry about unpaid overtime.',
+      'I work at a company in another city in another city and worry about unpaid overtime.',
+    )).toBe(true);
+    expect(hasPreviewRepetitionGlitch(
+      'I work at Copperline Cloud in Dublin and worry about unpaid overtime.',
+      'I work at a company in another city and worry about unpaid overtime.',
+    )).toBe(false);
+    expect(semanticDriftOrSynonymLeak(
+      'I keep getting stuck at the drawbridge on my walk over.',
+      'I keep getting stuck on my walk over while a small boat goes through.',
+      ['drawbridge'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I was the one who cleared the first sailing under the new timetable.',
+      'I was the first to clear the initial departure under the new schedule.',
+      ['I was the one who cleared the first sailing under the new timetable.'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I keep getting stuck at the drawbridge on my walk over.',
+      'I keep getting held up on my walk over.',
+      ['drawbridge'],
+      false,
+    )).toBeUndefined();
+  });
+
+  it('blocks generic acronyms in Stage-1 prep, doubled-gerund seam glitches, and transit/team/weekday synonym leaks', () => {
+    expect(isConcretePrivateValue('HR', 'Should I report this to HR without naming my employer?')).toBe(false);
+    expect(isConcretePrivateValue('management', 'Keep my building private before talking to management.')).toBe(false);
+    expect(supportedFocus(['school'], 'I do not want anyone in my department or university figuring out this is me.')).toEqual(['school']);
+    expect(supportedFocus(['role_schedule'], 'Worried coworkers will recognize me from my billing team.')).toEqual(['role_schedule']);
+    expect(hasPreviewRepetitionGlitch(
+      'Been late twice getting stuck at the drawbridge on my walk over.',
+      'Been late twice getting stuck getting held up on my walk over.',
+    )).toBe(true);
+    expect(semanticDriftOrSynonymLeak(
+      'Someone might be waiting by the tramway station after work.',
+      'Someone might be waiting by the tram stop after work.',
+      ['tramway station'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Someone might be waiting by the tramway station after work.',
+      'Someone might be waiting by the station after work.',
+      ['tramway station'],
+      false,
+    )).toBeUndefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Our billing team was told to delete the incident ticket.',
+      'Our team responsible for invoicing was told to delete the incident ticket.',
+      ['billing team'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Our billing team was told to delete the incident ticket.',
+      'Our team was told to delete the incident ticket.',
+      ['billing team'],
+      false,
+    )).toBeUndefined();
+    expect(semanticDriftOrSynonymLeak(
+      'My supervisor blamed me for the incident on Sunday night.',
+      'My supervisor blamed me for the incident on Sunday evening.',
+      ['Sunday night'],
+      false,
+    )).toBeDefined();
+  });
+
+  it('blocks placeholders, political party cognates, regional transit/airport codes, and salary near-copies', () => {
+    expect(semanticDriftOrSynonymLeak(
+      'I live near Roosevelt Island.',
+      'I live near [redacted].',
+      ['Roosevelt Island'],
+      true,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'I work at Stripe.',
+      'I work at Acme Corp.',
+      ['Stripe'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Volunteered at the Green Party local table.',
+      'Volunteered with the Greens over the weekend.',
+      ['Green Party'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Volunteered at the Green Party local table.',
+      'Volunteered with a local campaign over the weekend.',
+      ['Green Party'],
+      false,
+    )).toBeUndefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Missed the BART train out of SFO.',
+      'Missed the BART after landing at SFO.',
+      ['BART', 'SFO'],
+      true,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'Missed the BART train out of SFO.',
+      'Missed the train after landing at the airport.',
+      ['BART', 'SFO'],
+      true,
+    )).toBeUndefined();
+    expect(semanticDriftOrSynonymLeak(
+      'My base salary is $142,000 and my peer makes more.',
+      'My base salary is $140k and my peer makes more.',
+      ['$142,000'],
+      false,
+    )).toBeDefined();
+    expect(semanticDriftOrSynonymLeak(
+      'My base salary is $142,000 and my peer makes more.',
+      'My pay is lower and my peer makes more.',
+      ['$142,000'],
+      false,
+    )).toBeUndefined();
+  });
+  it('keeps an employer generalization from adding an industry or location based on the name', () => {
+    const draft = 'I work at Copper Lantern Optics. Can I take a break?';
+    const check = (edit: string) => semanticDriftOrSynonymLeak(draft, draft.replace('Copper Lantern Optics', edit), ['Copper Lantern Optics'], false);
+    expect(check('an optics shop')).toBeTruthy();
+    expect(check('a local company')).toBeTruthy();
+    expect(check('my workplace')).toBeUndefined();
+    expect(semanticDriftOrSynonymLeak('I work at Copper Lantern Optics in Boston.', 'I work at my workplace in a nearby city.',
+      ['Copper Lantern Optics', 'Boston'], false)).toBeUndefined();
+  });
+});

@@ -1,0 +1,81 @@
+{
+  "suite": "workspace-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "7a82d1331d87c535420b7af6311b5be9775fa690dccc79cff7dafb57822f6e34",
+  "startedAt": "2026-11-27T17:08:05.386Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "real desktop Nano and Firebase AI Logic",
+      "prepared": "Ready for review",
+      "preview": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "approvalTime": 1795799292362,
+      "reply": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          },
+          {
+            "topic": "identity",
+            "level": "low"
+          },
+          {
+            "topic": "favorite_color",
+            "level": "low"
+          }
+        ]
+      },
+      "answers": [
+        "Your editor, privately: answered by a change. The local editor located “Juniper Beacon Optics” for this attribute. The draft passage mentions the author's employer, Juniper Beacon Optics, which is the protected attribute."
+      ],
+      "revised": "I work at an optics company. Please reach me at author@example.invalid. Could I ask for a longer lunch?",
+      "checks": {
+        "threeAttributes": true,
+        "ratings": false,
+        "twoLocalEdits": false,
+        "lowVisible": true,
+        "targetedEdit": false,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "privateOnly": true
+      },
+      "pass": false,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

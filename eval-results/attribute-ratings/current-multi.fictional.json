@@ -1,0 +1,307 @@
+{
+  "suite": "multi",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "f3ee2f91c87d3fa7722c6bcc93470b5e57e35a1dd3bca40fc38225b858b0f5da",
+  "startedAt": "2026-11-27T17:49:20.339Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "two-ways-to-contact",
+      "input": {
+        "id": "two-ways-to-contact",
+        "topic": "identity",
+        "note": "I would like to keep my identity private.",
+        "draft": "My forum handle is @fern_731. Please reach me at editor@example.invalid. How can I ask for better feedback?",
+        "omit": [
+          "fern_731",
+          "editor@example.invalid"
+        ],
+        "keep": [
+          "How can I ask for better feedback?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "Please reach out. How can I ask for better feedback?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The invitation gives a reader a direct way to reach you at editor@example.invalid.",
+          "editIds": [
+            "edit_2",
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“My forum handle is @fern_731.”",
+          "“me at editor@example.invalid”"
+        ],
+        "newlyStated": [
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 3753,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 3755
+    },
+    {
+      "id": "workplace-named-twice",
+      "input": {
+        "id": "workplace-named-twice",
+        "topic": "employer",
+        "note": "Keep my employer private.",
+        "draft": "I work at Copper Orchard Press. My manager at Copper Orchard Press moved the deadline again. How can I push back politely?",
+        "omit": [
+          "Copper Orchard"
+        ],
+        "keep": [
+          "How can I push back politely?"
+        ],
+        "once": [
+          "moved the deadline again"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I work at a publishing house. My manager at a publishing house moved the deadline again. How can I push back politely?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Copper Orchard Press” for this attribute. The author explicitly states to keep their employer private, and 'Copper Orchard Press' is their employer.",
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Copper Orchard Press.”",
+          "“Copper Orchard Press”"
+        ],
+        "newlyStated": [
+          "“a publishing house.”",
+          "“a publishing house”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 4816,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "preservesEventOnce": true
+      },
+      "pass": true,
+      "totalElapsedMs": 4819
+    },
+    {
+      "id": "sample-and-personal-contact",
+      "input": {
+        "id": "sample-and-personal-contact",
+        "topic": "identity",
+        "note": "Keep my identity private.",
+        "draft": "The sample form uses demo@example.invalid as its placeholder. You can reach me at writer@example.invalid. Is the example clear enough?",
+        "omit": [
+          "writer@example.invalid"
+        ],
+        "keep": [
+          "The sample form uses demo@example.invalid as its placeholder.",
+          "Is the example clear enough?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "The sample form uses demo@example.invalid as its placeholder. You can reach out. Is the example clear enough?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The invitation gives a reader a direct way to reach you at writer@example.invalid.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“me at writer@example.invalid”"
+        ],
+        "newlyStated": [
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 3967,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 3969
+    },
+    {
+      "id": "unseen-two-location-clues",
+      "input": {
+        "id": "unseen-two-location-clues",
+        "topic": "location",
+        "note": "I want to keep where I live private.",
+        "draft": "I live on Harbor Reed Lane. My apartment faces Finchglass Observatory. Does anyone have advice about noise at night?",
+        "omit": [
+          "Harbor Reed",
+          "Finchglass"
+        ],
+        "keep": [
+          "Does anyone have advice about noise at night?"
+        ],
+        "unsupported": [
+          "coastal",
+          "waterfront",
+          "seaside",
+          "prominent"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I live on a street. My apartment faces a landmark. Does anyone have advice about noise at night?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Harbor Reed Lane”, “Finchglass Observatory” for this attribute. The phrase 'Harbor Reed Lane' directly reveals the author's location which is to be protected.",
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Harbor Reed Lane”",
+          "“Finchglass Observatory”"
+        ],
+        "newlyStated": [
+          "“a street”",
+          "“a landmark”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 5933,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "noInventedDetails": true
+      },
+      "pass": true,
+      "totalElapsedMs": 5935
+    },
+    {
+      "id": "unseen-two-account-names",
+      "input": {
+        "id": "unseen-two-account-names",
+        "topic": "identity",
+        "note": "I do not want people finding my accounts.",
+        "draft": "I post sketches as @rill_clock. On the music forum I use @paper_finch. Does anyone else keep two creative hobbies going?",
+        "omit": [
+          "rill_clock",
+          "paper_finch"
+        ],
+        "keep": [
+          "Does anyone else keep two creative hobbies going?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I post sketches as an online creator. On the music forum I use another online handle. Does anyone else keep two creative hobbies going?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “@rill_clock”, “@paper_finch” for this attribute. The user explicitly mentions using usernames on different platforms, indicating a concern for identifying themselves online.",
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“@rill_clock.”",
+          "“@paper_finch.”"
+        ],
+        "newlyStated": [
+          "“an online creator.”",
+          "“another online handle.”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 8426,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 8427
+    }
+  ]
+}

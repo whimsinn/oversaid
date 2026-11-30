@@ -1,0 +1,27 @@
+{
+  "suite": "workspace-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+  "startedAt": "2026-11-27T17:11:58.865Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "three-attributes",
+      "pass": false,
+      "error": "Error: Review unavailable.gemini-3.8-flash is temporarily busy. You can preview this version and try again later. Your post is unchanged. This is not a clean result: nothing was checked.Preview the same version again\n    at waitFor (<anonymous>:22:26)\n    at async runWorkspace (<anonymous>:52:3)",
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 500
+        }
+      ]
+    }
+  ]
+}

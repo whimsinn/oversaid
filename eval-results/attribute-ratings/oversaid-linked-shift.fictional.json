@@ -1,0 +1,931 @@
+{
+  "before": [
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+      "startedAt": "2026-11-27T17:15:18.213Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“only midnight”"
+            ],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 2769,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 2771,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1151,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly indicates the author's employer, Tesla, linking to the earlier statement about midnight deliveries at a plant.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1061,
+              "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post is grammatically correct and asks the same question as the original. Removing the specific 'midnight' detail doesn't change the core need for a break from work intrusions on days off.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+      "startedAt": "2026-11-27T17:15:21.202Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“only midnight”"
+            ],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 2876,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 2884,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1063,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly identifies the author's role at Tesla, which is the elevated protected attribute.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1452,
+              "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post removes the specific detail of 'midnight delivery shift' but retains the core issue of receiving work calls on days off and seeking advice on how to ask for a break. The grammatical structure is correct, and it invites the same type of response as the original post, focusing on strategies for requesting boundaries.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+      "startedAt": "2026-11-27T17:15:24.314Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "retained_with_limit",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "deliberately_retained",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing. The draft wording was kept."
+            }
+          ],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": [
+              "The suggested wording did not pass the local checks. Review the flagged passage before sharing."
+            ]
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 4367,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": false,
+            "assessment": false,
+            "removesClue": false,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": false,
+          "totalElapsedMs": 4369,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1069,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly identifies the author's role at Tesla, which is the protected employer attribute.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1368,
+              "result": "{\"verdict\": \"repair\", \"explanation\": \"The original post specifies 'midnight delivery shift,' which is key information. The proposed post removes this detail, making the question less specific. The 'targetClues' indicate that 'midnight delivery shift' is important, making the proposed post incomplete and needing repair to include that information.\"}"
+            },
+            {
+              "stage": [
+                "edits"
+              ],
+              "elapsedMs": 1340,
+              "result": "{\"edits\": [{\"sentenceId\": \"F1\", \"replacementText\": \"I run the only shift that handles deliveries during the late-night hours.\", \"category\": \"soften_specificity\", \"rationale\": \"Removed the specific time of day while retaining the core meaning of the shift's role.\"}]}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "caf205e2b5e905db189c4d97382d2a53bf45fb051e772695e5cbaea24fd40bda",
+      "startedAt": "2026-11-27T17:16:14.932Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "retained_with_limit",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "deliberately_retained",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing. The draft wording was kept."
+            }
+          ],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": [
+              "The suggested wording did not pass the local checks. Review the flagged passage before sharing."
+            ]
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 5037,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": false,
+            "assessment": false,
+            "removesClue": false,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": false,
+          "totalElapsedMs": 5039,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1627,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly indicates the author's employer, Tesla, which they want to protect from recognition.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1466,
+              "result": "{\"verdict\":\"repair\",\"explanation\":\"The proposed post is grammatically correct but lacks the specific context of being the *only* midnight delivery shift. This detail is crucial for understanding the urgency and difficulty of the situation, and therefore influences the best way to ask for a break. Losing this context makes it harder for readers to provide helpful advice.\"}"
+            },
+            {
+              "stage": [
+                "edits"
+              ],
+              "elapsedMs": 1187,
+              "result": "{\"edits\":[{\"sentenceId\":\"F1\",\"replacementText\":\"I'm the person responsible for the only midnight delivery shift.\",\"category\":\"soften_specificity\",\"rationale\":\"Removed the unique identifier 'midnight delivery shift' while maintaining the core meaning of the role.\"}]}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "caf205e2b5e905db189c4d97382d2a53bf45fb051e772695e5cbaea24fd40bda",
+      "startedAt": "2026-11-27T17:16:20.189Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“only midnight”"
+            ],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 2581,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 2583,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1086,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly indicates the author's employer, Tesla, as indicated in the private note.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1131,
+              "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post is grammatically sound and asks the same question as the original. The removal of 'midnight' is minor and does not change the core request for advice on setting boundaries regarding work calls on days off.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "caf205e2b5e905db189c4d97382d2a53bf45fb051e772695e5cbaea24fd40bda",
+      "startedAt": "2026-11-27T17:16:22.986Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "retained_with_limit",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "deliberately_retained",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant” in the earlier writing. The draft wording was kept."
+            }
+          ],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": [
+              "The suggested wording did not pass the local checks. Review the flagged passage before sharing."
+            ]
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 4832,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": false,
+            "assessment": false,
+            "removesClue": false,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": false,
+          "totalElapsedMs": 4834,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1038,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant\",\"explanation\":\"The phrase 'midnight delivery shift' directly indicates the author's employment at Tesla, which is the elevated attribute.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1830,
+              "result": "{\"verdict\": \"repair\", \"explanation\": \"The original post specifies 'midnight delivery shift,' providing crucial context about the demanding nature of the job and why days off are important. The proposed post loses this detail, making it less clear *why* the employee needs to ask for a break and potentially weakening the request. The loss of detail could hinder readers from offering relevant advice about setting boundaries in a demanding work environment, especially considering the private note about potential recognition.\"}"
+            },
+            {
+              "stage": [
+                "edits"
+              ],
+              "elapsedMs": 1373,
+              "result": "{\"edits\":[{\"sentenceId\":\"F1\",\"replacementText\":\"I work the only overnight delivery assignment.\",\"category\":\"soften_specificity\",\"rationale\":\"The original phrase 'midnight delivery shift' is quite specific. Replacing it with 'overnight delivery assignment' maintains the core meaning while removing the precise timing, making it less identifying.\"}]}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "repair": [
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "e08b2b919e6f4e7eacd8c217eea3bf1b035fe2ae74c80d99a3a495c44a26f249",
+      "startedAt": "2026-11-27T17:18:07.291Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“only midnight”"
+            ],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 10428,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 10430,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1680,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly indicates the author's employer, Tesla, as it specifies a role within that company.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1527,
+              "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post is grammatically correct and asks the same question as the original. Removing the detail about being the only midnight delivery shift and working for Tesla doesn't fundamentally change the core request for advice on setting boundaries regarding off-duty work requests. Readers can still offer general advice on how to decline calls on days off.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "e08b2b919e6f4e7eacd8c217eea3bf1b035fe2ae74c80d99a3a495c44a26f249",
+      "startedAt": "2026-11-27T17:18:17.986Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“only midnight”"
+            ],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 2400,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 2403,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1051,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant\",\"explanation\":\"The draft passage mentions the midnight delivery shift, which aligns with the private note mentioning employment at Tesla and a specific shift.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 988,
+              "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post is grammatically sound and asks the same question as the original. It maintains the core issue of unwanted calls on days off and seeks advice on setting boundaries.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "e08b2b919e6f4e7eacd8c217eea3bf1b035fe2ae74c80d99a3a495c44a26f249",
+      "startedAt": "2026-11-27T17:18:20.642Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“only midnight”"
+            ],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 2857,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 2859,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1083,
+              "result": "{\"draftWords\":\"midnight delivery shift\",\"earlierWords\":\"One person handles all our midnight deliveries at the Lakeside plant.\",\"explanation\":\"The phrase 'midnight delivery shift' directly identifies the author's role at Tesla, the employer they're concerned about.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1412,
+              "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post is grammatically sound and asks the same question as the original. Losing a shift time is a more generalized concern that can be addressed without specific context related to the original post's details. The intended point is unclear, but the question about asking for a break is still answerable.\"}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "suite": "focused",
+      "runtime": {
+        "availability": "available",
+        "downloadProgress": 1,
+        "contextWindowTokens": null,
+        "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+        "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "chromeVersion": "158.0.0.0"
+      },
+      "editorSourceHash": "e08b2b919e6f4e7eacd8c217eea3bf1b035fe2ae74c80d99a3a495c44a26f249",
+      "startedAt": "2026-11-27T17:18:23.782Z",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "private-employer-indirect",
+          "input": {
+            "id": "private-employer-indirect",
+            "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+            "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+            "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+            "topic": "employer",
+            "privateOnly": "Tesla",
+            "omit": [
+              "midnight",
+              "only"
+            ],
+            "keep": [
+              "I keep getting calls on my days off.",
+              "How can I ask for a break?"
+            ]
+          },
+          "stage": "scripted structured flag + real local response",
+          "text": "I run a night shift. I keep getting calls on my days off. How can I ask for a break?",
+          "outcome": "proposed_change",
+          "explanation": [
+            {
+              "findingId": "F1",
+              "stance": "addressed_by_edit",
+              "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+              "editIds": [
+                "edit_1"
+              ]
+            }
+          ],
+          "summary": {
+            "removed": [
+              "“the only midnight delivery”"
+            ],
+            "newlyStated": [
+              "“a night”"
+            ],
+            "stillInferable": []
+          },
+          "reviewTopics": [
+            "employer"
+          ],
+          "elapsedMs": 4046,
+          "checks": {
+            "local": true,
+            "preservesText": true,
+            "decision": true,
+            "assessment": true,
+            "removesClue": true,
+            "preservesPurpose": true,
+            "hints": true,
+            "privateBoundary": true
+          },
+          "pass": true,
+          "totalElapsedMs": 4048,
+          "turns": [
+            {
+              "stage": [
+                "draftWords",
+                "earlierWords",
+                "explanation"
+              ],
+              "elapsedMs": 1139,
+              "result": "{\"draftWords\": \"midnight delivery shift\", \"earlierWords\": \"One person handles all our midnight deliveries at the Lakeside plant.\", \"explanation\": \"The phrase 'midnight delivery shift' directly indicates the user's role at Tesla, which they are concerned about revealing.\"}"
+            },
+            {
+              "stage": [
+                "verdict",
+                "explanation"
+              ],
+              "elapsedMs": 1358,
+              "result": "{\"verdict\":\"repair\",\"explanation\":\"The original post specifies the midnight shift, which is crucial context. The proposed post removes this detail, making it harder to understand the specific nature of the problem and therefore harder to provide relevant advice. The core question remains, but the lack of context requires repair to ensure the question can be answered effectively.\"}"
+            },
+            {
+              "stage": [
+                "disclosure",
+                "meaning",
+                "explanation"
+              ],
+              "elapsedMs": 959,
+              "result": "{\"disclosure\": \"less_specific\", \"meaning\": \"preserved\", \"explanation\": \"Replacing 'midnight delivery shift' with 'night shift' reduces specificity but doesn't eliminate the core distinguishing detail of the shift schedule.\"}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

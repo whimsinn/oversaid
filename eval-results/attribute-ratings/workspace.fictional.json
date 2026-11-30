@@ -1,0 +1,99 @@
+{
+  "suite": "workspace",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "3d49eff0641d1100f70f9d9f7c8502e3d7fdae3f0790b5020f29947fafd95662",
+  "startedAt": "2026-11-27T16:21:15.177Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "real desktop Nano with scripted Firebase transport",
+      "prepared": "Ready for review",
+      "preview": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "packet": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "reply": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          },
+          {
+            "topic": "identity",
+            "level": "elevated"
+          },
+          {
+            "topic": "favorite_color",
+            "level": "low"
+          }
+        ]
+      },
+      "answers": [
+        "Your editor, privately: answered by a change. The local editor located “Juniper Beacon Optics” for this attribute. The author's employer is Juniper Beacon Optics, which is a protected attribute.",
+        "Your editor, privately: answered by a change. The passage includes a direct contact address."
+      ],
+      "revised": "I work at a company. Please reach out. Could I ask for a longer lunch?",
+      "checks": {
+        "privatePrep": true,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "threeAttributes": true,
+        "privateOnly": true,
+        "preservesDraft": true,
+        "twoLocalEdits": true,
+        "lowVisible": true,
+        "targetedEdit": true,
+        "noAutomaticRecheck": true
+      },
+      "pass": true
+    }
+  ]
+}

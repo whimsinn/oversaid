@@ -1,0 +1,155 @@
+import { describe, expect, it, vi } from 'vitest';
+import { DriveWriter } from '../driveWriter';
+import {
+  addAliasToLibrary,
+  aliasToExcerpts,
+  computeLibraryContentSignature,
+  createDefaultLibrary,
+  DriveAuthExpiredError,
+  excerptsToSavedWritings,
+  loadLibraryFromDrive,
+  parseLibraryJson,
+  removeAliasFromLibrary,
+  saveLibraryToDrive,
+  updateAliasWritings,
+} from '../driveLibrary';
+
+describe('Google Drive appDataFolder alias library', () => {
+  it('rejects ambiguous identities and malformed post lists before replacing a library', () => {
+    const parse = (...aliases: unknown[]) => parseLibraryJson({ version: 1, aliases });
+    expect(() => parse({ id: 'one' }, { id: ' one ' })).toThrow('same ID');
+    expect(() => parse({ writings: { text: 'legacy?' } })).toThrow('must be a list');
+    const writings = [{ id: 'post', text: 'First' }, { id: 'post', text: 'Second' }];
+    expect(() => parse({ writings })).toThrow('same ID');
+    expect(parse({ writings: writings.slice(0, 1) }, { writings: writings.slice(1) }).aliases).toHaveLength(2);
+  });
+  it('can restore the previous version after a save loses its response', async () => {
+    const original = createDefaultLibrary();
+    const changed = addAliasToLibrary(original, 'Work');
+    const upload = vi.fn<typeof saveLibraryToDrive>()
+      .mockRejectedValueOnce(new Error('Connection closed'))
+      .mockResolvedValueOnce({ fileId: 'file' });
+    const writer = new DriveWriter('token', 'file', original, upload);
+    await expect(writer.save(changed)).rejects.toThrow('Connection closed');
+    await writer.save(original);
+    expect(upload).toHaveBeenLastCalledWith('token', original, 'file');
+    expect(writer.isSaved(original)).toBe(true);
+  });
+  it('serializes saves, coalesces pending versions and reuses the created Drive file', async () => {
+    const original = createDefaultLibrary();
+    const first = addAliasToLibrary(original, 'First');
+    const middle = addAliasToLibrary(first, 'Second');
+    let finish!: (result: { fileId: string }) => void;
+    const upload = vi.fn<typeof saveLibraryToDrive>()
+      .mockImplementationOnce(() => new Promise(resolve => { finish = resolve; }))
+      .mockResolvedValue({ fileId: 'created' });
+    const writer = new DriveWriter('token', null, original, upload);
+    const inFlight = writer.save(first);
+    await Promise.resolve();
+    const queued = writer.save(middle);
+    // Even a revert to the last confirmed version needs to follow the in-flight write.
+    const reverted = writer.save(original);
+    expect(upload).toHaveBeenCalledTimes(1);
+    finish({ fileId: 'created' });
+    await Promise.all([inFlight, queued, reverted]);
+    expect(upload.mock.calls).toEqual([['token', first, null], ['token', original, 'created']]);
+    expect(writer.isSaved(original)).toBe(true);
+  });
+  it('defaults saved writings to selected=true unless explicitly excluded and never stores private fields', () => {
+    let lib = createDefaultLibrary('2026-11-27T12:00:00Z');
+    lib = addAliasToLibrary(lib, 'Work throwaway', '2026-11-27T12:01:00Z');
+    const activeId = lib.activeAliasId;
+    lib = updateAliasWritings(
+      lib,
+      activeId,
+      [
+        { id: 'w1', sourceId: 'E1', localLabel: 'First post', text: 'Posted about shifts.', suppliedDate: '2026-10', selected: true },
+        { id: 'w2', sourceId: 'E2', localLabel: 'Excluded post', text: 'Unrelated hobby.', suppliedDate: '2026-09', selected: false },
+      ],
+      '2026-11-27T12:02:00Z',
+    );
+    const active = lib.aliases.find((a) => a.id === activeId)!;
+    const excerpts = aliasToExcerpts(active);
+    expect(excerpts).toHaveLength(2);
+    expect(excerpts[0]!.selected).toBe(true);
+    expect(excerpts[1]!.selected).toBe(false);
+    expect(excerptsToSavedWritings(excerpts).map((w) => w.excluded)).toEqual([false, true]);
+
+    const parsed = parseLibraryJson(JSON.parse(JSON.stringify(lib)));
+    expect(parsed.aliases).toHaveLength(2);
+    expect(removeAliasFromLibrary(parsed, activeId).aliases).toHaveLength(1);
+  });
+
+  it('loads and saves library files strictly inside Google Drive appDataFolder', async () => {
+    const mockFetch = vi.fn<typeof fetch>();
+    // 1. Empty Drive folder returns default library
+    mockFetch.mockResolvedValueOnce(Response.json({ files: [] }));
+    const initial = await loadLibraryFromDrive('token_123', mockFetch);
+    expect(initial.fileId).toBeNull();
+    expect(initial.library.aliases).toHaveLength(1);
+    expect(String(mockFetch.mock.calls[0]![0])).toContain('spaces=appDataFolder');
+
+    // 2. Creating a new library uses multipart upload with parents:['appDataFolder']
+    mockFetch.mockResolvedValueOnce(Response.json({ ids: ['file_abc'] }))
+      .mockRejectedValueOnce(new TypeError('Response lost after upload'))
+      .mockResolvedValueOnce(new Response('', { status: 409 }));
+    const created = await saveLibraryToDrive('token_123', initial.library, null, mockFetch, 0);
+    expect(created.fileId).toBe('file_abc');
+    expect(String(mockFetch.mock.calls[1]![0])).toContain('/generateIds?count=1&space=appDataFolder');
+    const createInit = mockFetch.mock.calls[2]![1]!;
+    expect(mockFetch.mock.calls[3]![1]?.body).toBe(createInit.body);
+    expect(String(createInit.body)).toContain('"id":"file_abc"');
+    expect(createInit.method).toBe('POST');
+    expect(String(createInit.body)).toContain('"parents":["appDataFolder"]');
+
+    // 3. Updating existing library uses PATCH
+    mockFetch.mockResolvedValueOnce(Response.json({ id: 'file_abc' }));
+    const updated = await saveLibraryToDrive('token_123', initial.library, 'file_abc', mockFetch);
+    expect(updated.fileId).toBe('file_abc');
+    expect(mockFetch.mock.calls[4]![1]!.method).toBe('PATCH');
+
+    // 4. Expired token throws DriveAuthExpiredError
+    mockFetch.mockResolvedValueOnce(new Response('Unauthorized', { status: 401 }));
+    await expect(loadLibraryFromDrive('expired_tok', mockFetch, 0)).rejects.toBeInstanceOf(DriveAuthExpiredError);
+  });
+
+  it('retries transient 503 Drive errors and recreates the appDataFolder file on 404 PATCH', async () => {
+    const mockFetch = vi.fn<typeof fetch>();
+    const lib = createDefaultLibrary('2026-11-27T12:00:00Z');
+
+    // Transient 503 on list succeeds on retry
+    mockFetch
+      .mockResolvedValueOnce(new Response('Temporarily unavailable', { status: 503 }))
+      .mockResolvedValueOnce(Response.json({ files: [] }));
+    const loaded = await loadLibraryFromDrive('token_123', mockFetch, 0);
+    expect(loaded.fileId).toBeNull();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+
+    // 404 on PATCH (deleted on another device) seamlessly falls back to multipart POST recreate
+    mockFetch
+      .mockResolvedValueOnce(new Response('Not found', { status: 404 }))
+      .mockResolvedValueOnce(Response.json({ ids: ['file_recreated'] }))
+      .mockResolvedValueOnce(Response.json({ id: 'file_recreated' }));
+    const saved = await saveLibraryToDrive('token_123', lib, 'stale_file_id', mockFetch, 0);
+    expect(saved.fileId).toBe('file_recreated');
+    expect(mockFetch.mock.calls[2]![1]!.method).toBe('PATCH');
+    expect(mockFetch.mock.calls[4]![1]!.method).toBe('POST');
+
+    // Timestamp-free content signature stays identical across different updatedAt ticks (no sync loops)
+    const sample = [
+      { id: 'w1', sourceId: 'E1', localLabel: 'First', text: 'Same post.', suppliedDate: '2025-09', selected: true },
+    ];
+    const libT1 = updateAliasWritings(lib, lib.activeAliasId, sample, '2026-11-29T10:00:00Z');
+    const libT2 = updateAliasWritings(lib, lib.activeAliasId, sample, '2026-11-29T10:05:00Z');
+    expect(computeLibraryContentSignature(libT1.aliases)).toBe(computeLibraryContentSignature(libT2.aliases));
+    const libChanged = updateAliasWritings(
+      lib,
+      lib.activeAliasId,
+      [{ ...sample[0]!, selected: false }],
+      '2026-11-29T10:05:00Z',
+    );
+    expect(computeLibraryContentSignature(libChanged.aliases)).not.toBe(
+      computeLibraryContentSignature(libT1.aliases),
+    );
+  });
+});

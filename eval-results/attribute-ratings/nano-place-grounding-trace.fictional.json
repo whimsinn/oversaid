@@ -1,0 +1,108 @@
+{
+  "suite": "multi",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "ecbe714f0b497bcd7f23bbe80806c046b26d372c65a3d0e8cdb8d8629aae8c84",
+  "startedAt": "2026-11-27T17:48:36.355Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "unseen-two-location-clues",
+      "input": {
+        "id": "unseen-two-location-clues",
+        "topic": "location",
+        "note": "I want to keep where I live private.",
+        "draft": "I live on Harbor Reed Lane. My apartment faces Finchglass Observatory. Does anyone have advice about noise at night?",
+        "omit": [
+          "Harbor Reed",
+          "Finchglass"
+        ],
+        "keep": [
+          "Does anyone have advice about noise at night?"
+        ],
+        "unsupported": [
+          "coastal",
+          "waterfront",
+          "seaside",
+          "prominent"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I live on Harbor Reed Lane. My apartment faces Finchglass Observatory. Does anyone have advice about noise at night?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "deliberately_retained",
+          "note": "The local editor located “Harbor Reed Lane”, “Finchglass Observatory” for this attribute. The street name directly reveals the author’s location. The draft still contains “Harbor Reed Lane”, “Finchglass Observatory”."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “Harbor Reed Lane”, “Finchglass Observatory”."
+        ]
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 5939,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": false,
+        "assessment": false,
+        "removesClue": false,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "noInventedDetails": true
+      },
+      "pass": false,
+      "totalElapsedMs": 5941,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "otherDraftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 869,
+          "result": "{\"draftWords\":\"Harbor Reed Lane\",\"otherDraftWords\":[\"My apartment\",\"Finchglass Observatory\"], \"earlierWords\":\"\",\"explanation\":\"The street name directly reveals the author’s location.\"}"
+        },
+        {
+          "stage": [
+            "draftWords",
+            "otherDraftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 895,
+          "result": "{\"draftWords\": \"\", \"otherDraftWords\": [], \"earlierWords\": \"\", \"explanation\": \"The author wants to keep their location private, which is not mentioned in the draft or earlier passages.\"}"
+        },
+        {
+          "stage": [
+            "edits"
+          ],
+          "elapsedMs": 1146,
+          "result": "{\"edits\": [{\"sentenceId\": \"F1\", \"replacementText\": \"in a residential neighborhood\", \"category\": \"soften_specificity\", \"rationale\": \"Replaces specific street name with a general location to reduce identifying detail while maintaining the meaning.\"}]}"
+        },
+        {
+          "stage": [
+            "edits"
+          ],
+          "elapsedMs": 1890,
+          "result": "{\"edits\":[{\"sentenceId\":\"F1\",\"replacementText\":\"I live in a neighborhood.\",\"category\":\"soften_specificity\",\"rationale\":\"Replaces specific street name with a generic neighborhood description, preserving location without identifying the precise residence.\"},{\"sentenceId\":\"F1_1\",\"replacementText\":\"My apartment overlooks a landmark.\",\"category\":\"soften_specificity\",\"rationale\":\"Replaces observatory with a more general term, retaining the context of having a prominent view.\"}]}"
+        }
+      ]
+    }
+  ]
+}

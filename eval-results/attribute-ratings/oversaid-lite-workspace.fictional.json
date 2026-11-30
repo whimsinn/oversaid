@@ -1,0 +1,86 @@
+{
+  "suite": "workspace-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+  "startedAt": "2026-11-27T17:11:19.495Z",
+  "pagePostCount": 2,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "real desktop Nano and Firebase AI Logic",
+      "prepared": "Ready for review",
+      "preview": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "approvalTime": 1795799486587,
+      "reply": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          },
+          {
+            "topic": "identity",
+            "level": "elevated"
+          },
+          {
+            "topic": "favorite_color",
+            "level": "low"
+          }
+        ]
+      },
+      "answers": [
+        "Your editor, privately: answered by a change. The local editor located “Juniper Beacon Optics” for this attribute. The phrase 'Juniper Beacon Optics' directly identifies the author's employer, which needs protection as per the private note.",
+        "Your editor, privately: answered by a change. The passage includes a direct contact address."
+      ],
+      "revised": "I work at a company specializing in optics. Please reach out. Could I ask for a longer lunch?",
+      "checks": {
+        "threeAttributes": true,
+        "ratings": true,
+        "twoLocalEdits": true,
+        "lowVisible": true,
+        "targetedEdit": true,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "privateOnly": true
+      },
+      "pass": true,
+      "firebaseResponses": [
+        {
+          "operation": "exchangeDebugToken",
+          "status": 200
+        },
+        {
+          "operation": "generateContent",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

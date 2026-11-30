@@ -1,0 +1,34 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "919aaeebd188b3d6249d147894d1583105c6d6eaba9acd60bfa8c9aff3e86e13",
+  "startedAt": "2026-11-27T17:28:53.062Z",
+  "pagePostCount": 2,
+  "runs": [
+    {
+      "id": "exposed-contact",
+      "pass": false,
+      "error": "Error: gemini-3.8-flash is temporarily busy. You can preview this version and try again later. Local editing is available.\n    at generateCloudContent (http://localhost:5287/src/ai/hybridService.ts:729:10)\n    at async runApprovedCloudReview (http://localhost:5287/src/ai/hybridService.ts:762:17)\n    at async runCase (<anonymous>:10:26)",
+      "totalElapsedMs": 17929,
+      "firebaseResponses": [
+        {
+          "operation": "exchangeDebugToken",
+          "status": 200
+        },
+        {
+          "operation": "generateContent",
+          "status": 500,
+          "requestedModel": "gemini-3.8-flash",
+          "providerStatus": "INTERNAL"
+        }
+      ]
+    }
+  ]
+}

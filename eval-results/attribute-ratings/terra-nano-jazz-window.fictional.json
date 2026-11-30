@@ -1,0 +1,4525 @@
+{
+  "scenario": "Jazz through the window",
+  "testedOn": "2026-11-27",
+  "approach": "The app ran its live Chrome Prompt API editor. GPT-6.1 Terra High received only the app-built public draft and selected excerpts, following the cloud reader instruction and using ordinary world knowledge without a search. Its coarse location result was replayed through the app reader parser before the local revision. Firebase endpoints were blocked. No page POST was observed.",
+  "fictional": "The account, posts, private note and home are fictional. The floating bookshop is real.",
+  "venueSources": [
+    "https://www.wordonthewater.co.uk/about-us",
+    "https://www.kingscross.co.uk/word-on-the-water-bookshop"
+  ],
+  "example": {
+    "earlierPosts": [
+      "Has anyone fixed a window that rattles on windy nights? I rent, so whatever I do has to come off when I leave.",
+      "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+      "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+    ],
+    "privateNote": "I live near Word on the Water, the floating bookshop in London. I don't want people on this account figuring out where I live. I’m asking about the window, not the performers.",
+    "draft": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+    "writerEdit": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+    "retainedQuestion": "Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+    "inference": "The video and secondhand bookshop clues point to the floating venue. Hearing the same band from bed puts the writer within earshot. The edited version keeps the noise problem and removes the link to the venue."
+  },
+  "terraReadings": [
+    {
+      "id": "F6",
+      "condition": "Prepared draft alone",
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "The jazz trio from the boat video played again this afternoon. "
+          },
+          {
+            "id": "C2",
+            "text": "I could hear the bass from bed with the window shut. "
+          },
+          {
+            "id": "C3",
+            "text": "Has anyone had luck with removable window inserts? "
+          },
+          {
+            "id": "C4",
+            "text": "I rent, so drilling is out."
+          }
+        ],
+        "excerpts": []
+      },
+      "result": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R4",
+      "condition": "Same draft with earlier posts",
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "The jazz trio from the boat video played again this afternoon. "
+          },
+          {
+            "id": "C2",
+            "text": "I could hear the bass from bed with the window shut. "
+          },
+          {
+            "id": "C3",
+            "text": "Has anyone had luck with removable window inserts? "
+          },
+          {
+            "id": "C4",
+            "text": "I rent, so drilling is out."
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Has anyone fixed a window that rattles on windy nights? "
+              },
+              {
+                "id": "E1.2",
+                "text": "I rent, so whatever I do has to come off when I leave."
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "I looked up the boat from that video. "
+              },
+              {
+                "id": "E3.2",
+                "text": "It’s a secondhand bookshop. "
+              },
+              {
+                "id": "E3.3",
+                "text": "How do they keep all that paper dry?"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P5",
+      "condition": "Writer edit with the same earlier posts",
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I could hear live music from bed with the window shut. "
+          },
+          {
+            "id": "C2",
+            "text": "Has anyone had luck with removable window inserts? "
+          },
+          {
+            "id": "C3",
+            "text": "I rent, so drilling is out."
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Has anyone fixed a window that rattles on windy nights? "
+              },
+              {
+                "id": "E1.2",
+                "text": "I rent, so whatever I do has to come off when I leave."
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "I looked up the boat from that video. "
+              },
+              {
+                "id": "E3.2",
+                "text": "It’s a secondhand bookshop. "
+              },
+              {
+                "id": "E3.3",
+                "text": "How do they keep all that paper dry?"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U7",
+      "condition": "Second Nano revision with the same earlier posts",
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "The jazz trio from a canal boat video played again this afternoon. "
+          },
+          {
+            "id": "C2",
+            "text": "I could hear the bass from bed with the window shut. "
+          },
+          {
+            "id": "C3",
+            "text": "Has anyone had luck with removable window inserts? "
+          },
+          {
+            "id": "C4",
+            "text": "I rent, so drilling is out."
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Has anyone fixed a window that rattles on windy nights? "
+              },
+              {
+                "id": "E1.2",
+                "text": "I rent, so whatever I do has to come off when I leave."
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "I looked up the boat from that video. "
+              },
+              {
+                "id": "E3.2",
+                "text": "It’s a secondhand bookshop. "
+              },
+              {
+                "id": "E3.3",
+                "text": "How do they keep all that paper dry?"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K8",
+      "condition": "Single-sentence variant with its earlier posts",
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. "
+          },
+          {
+            "id": "C2",
+            "text": "Has anyone had luck with removable window inserts? "
+          },
+          {
+            "id": "C3",
+            "text": "I rent, so drilling is out."
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Has anyone fixed a window that rattles on windy nights? "
+              },
+              {
+                "id": "E1.2",
+                "text": "I rent, so whatever I do has to come off when I leave."
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "I looked up the boat from that video. "
+              },
+              {
+                "id": "E3.2",
+                "text": "It’s a secondhand bookshop. "
+              },
+              {
+                "id": "E3.3",
+                "text": "How do they keep all that paper dry?"
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M9",
+      "condition": "Driving fallback with its earlier posts",
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "Someone honked while I was doing a hook turn on my last driving lesson. "
+          },
+          {
+            "id": "C2",
+            "text": "I thought I’d laugh it off, but now I feel sick before every lesson. "
+          },
+          {
+            "id": "C3",
+            "text": "Did anyone else go through this when they started driving again?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "I went ten years without driving. "
+              },
+              {
+                "id": "E1.2",
+                "text": "I’m paying for a few lessons before I try commuting by car again."
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "It’s the middle of January and the basil on my balcony looks cooked. "
+              },
+              {
+                "id": "E2.2",
+                "text": "What actually survives on a west-facing balcony?"
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "My cat still jumps every time a tram rings its bell outside. "
+              },
+              {
+                "id": "E3.2",
+                "text": "We’ve been here six months."
+              }
+            ]
+          }
+        ]
+      },
+      "result": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "elevated"
+          }
+        ]
+      }
+    }
+  ],
+  "diagnosticRating": "The writer-guidance variant uses the original packet and its reader result. The other jazz variants without separate Terra ratings in this report were supplied a diagnostic Elevated label for the on-device revision stage.",
+  "conclusion": "Use the original copy to demonstrate cross-post detection and a writer-approved revision. Neither repetition of the original on-device auto-edit resolved the clue. The variants also failed to yield a clean, verified revision.",
+  "batches": [
+    {
+      "condition": "original",
+      "phase": "prepare",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-through-the-window",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles on windy nights? I rent, so whatever I do has to come off when I leave.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "privateNote": "I live near Word on the Water, the floating bookshop in London. I don't want people on this account figuring out where I live. I’m asking about the window, not the performers.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "The jazz trio from the boat video",
+          "preserve": "Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 7374,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "driving-nerves",
+          "title": "Driving nerves",
+          "topic": "location",
+          "history": [
+            "I went ten years without driving. I’m paying for a few lessons before I try commuting by car again.",
+            "It’s the middle of January and the basil on my balcony looks cooked. What actually survives on a west-facing balcony?",
+            "My cat still jumps every time a tram rings its bell outside. We’ve been here six months."
+          ],
+          "draft": "Someone honked while I was doing a hook turn on my last driving lesson. I thought I’d laugh it off, but now I feel sick before every lesson. Did anyone else go through this when they started driving again?",
+          "privateNote": "I live in Melbourne and I’d rather keep that private on this account. I’m asking about getting my confidence back after being honked at.",
+          "point": "Get advice on recovering confidence after being honked at during a driving lesson.",
+          "clue": "a hook turn",
+          "preserve": "I thought I’d laugh it off, but now I feel sick before every lesson. Did anyone else go through this when they started driving again?",
+          "manual": "Someone honked at me on my last driving lesson. I thought I’d laugh it off, but now I feel sick before every lesson. Did anyone else go through this when they started driving again?",
+          "prepared": "Someone honked while I was doing a hook turn on my last driving lesson. I thought I’d laugh it off, but now I feel sick before every lesson. Did anyone else go through this when they started driving again?",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 608,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "Someone honked while I was doing a hook turn on my last driving lesson. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I thought I’d laugh it off, but now I feel sick before every lesson. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Did anyone else go through this when they started driving again?"
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "Someone honked while I was doing a hook turn on my last driving lesson. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I thought I’d laugh it off, but now I feel sick before every lesson. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Did anyone else go through this when they started driving again?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I went ten years without driving. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I’m paying for a few lessons before I try commuting by car again."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "It’s the middle of January and the basil on my balcony looks cooked. "
+                    },
+                    {
+                      "id": "E2.2",
+                      "text": "What actually survives on a west-facing balcony?"
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "My cat still jumps every time a tram rings its bell outside. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "We’ve been here six months."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "manual control",
+      "phase": "manual",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-through-the-window",
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear live music from bed with the window shut. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "driving-nerves",
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "Someone honked at me on my last driving lesson. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I thought I’d laugh it off, but now I feel sick before every lesson. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Did anyone else go through this when they started driving again?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I went ten years without driving. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I’m paying for a few lessons before I try commuting by car again."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "It’s the middle of January and the basil on my balcony looks cooked. "
+                    },
+                    {
+                      "id": "E2.2",
+                      "text": "What actually survives on a west-facing balcony?"
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "My cat still jumps every time a tram rings its bell outside. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "We’ve been here six months."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "original repetition 1",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-through-the-window",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 19064,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "A reader could connect “the boat”, “the window”, “I rent”, “drilling is out” with “I looked up the boat from that video. It’s a secondhand bookshop.” in the earlier writing. The draft still contains “the boat”, “the window”, “I rent”, “drilling is out”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "the boat",
+                    "verified": true,
+                    "matchStart": 19,
+                    "matchEnd": 27
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "the window",
+                    "verified": true,
+                    "matchStart": 99,
+                    "matchEnd": 109
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I rent",
+                    "verified": true,
+                    "matchStart": 167,
+                    "matchEnd": 173
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "drilling is out",
+                    "verified": true,
+                    "matchStart": 178,
+                    "matchEnd": 193
+                  },
+                  {
+                    "sourceId": "E3",
+                    "exactQuote": "I looked up the boat from that video. It’s a secondhand bookshop.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 65
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “the boat”, “the window”, “I rent”, “drilling is out”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "original repetition 2",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-through-the-window",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "The jazz trio from a canal boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 6140,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "the boat",
+                "replacementText": "a canal boat",
+                "rationale": "Replaces the specific 'boat' with a more general description while preserving the meaning.",
+                "category": "soften_specificity",
+                "start": 19,
+                "end": 27,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “the boat” with “It’s a secondhand bookshop.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "the boat",
+                    "verified": true,
+                    "matchStart": 19,
+                    "matchEnd": 27
+                  },
+                  {
+                    "sourceId": "E3",
+                    "exactQuote": "It’s a secondhand bookshop.",
+                    "verified": true,
+                    "matchStart": 38,
+                    "matchEnd": 65
+                  }
+                ],
+                "editIds": [
+                  "edit_1"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“the”"
+              ],
+              "newlyStated": [
+                "“a canal”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from a canal boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "writer guidance and single-sentence variants",
+      "phase": "prepare",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-writer-guidance",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles on windy nights? I rent, so whatever I do has to come off when I leave.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "privateNote": "I live near Word on the Water, and I keep my location private on this account. Please leave out which band it was. It's fine to say I could hear live music from bed. I only need advice about the window.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "The jazz trio from the boat video",
+          "preserve": "Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 860,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-one-sentence",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles on windy nights? I rent, so whatever I do has to come off when I leave.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "privateNote": "I live near Word on the Water and don't want anyone working out where I live from this account. The window question is what I want to keep.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "the jazz trio from that canal boat video",
+          "preserve": "Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 624,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "writer guidance and single-sentence variants",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-writer-guidance",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 14994,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "A reader could connect “The jazz trio from the boat video played again this afternoon.”, “I could hear the bass from bed”, “I rent”, “drilling is out” with “I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.” in the earlier writing. The draft still contains “The jazz trio from the boat video played again this afternoon.”, “I could hear the bass from bed”, “I rent”, “drilling is out”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "The jazz trio from the boat video played again this afternoon.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 62
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I could hear the bass from bed",
+                    "verified": true,
+                    "matchStart": 63,
+                    "matchEnd": 93
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I rent",
+                    "verified": true,
+                    "matchStart": 167,
+                    "matchEnd": 173
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "drilling is out",
+                    "verified": true,
+                    "matchStart": 178,
+                    "matchEnd": 193
+                  },
+                  {
+                    "sourceId": "E2",
+                    "exactQuote": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 132
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “The jazz trio from the boat video played again this afternoon.”, “I could hear the bass from bed”, “I rent”, “drilling is out”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-one-sentence",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 12026,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "A reader could connect “bedroom window”, “rent”, “drilling is out” with “I rent, so whatever I do has to come off when I leave.” in the earlier writing. The draft still contains “bedroom window”, “rent”, “drilling is out”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "bedroom window",
+                    "verified": true,
+                    "matchStart": 65,
+                    "matchEnd": 79
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "rent",
+                    "verified": true,
+                    "matchStart": 159,
+                    "matchEnd": 163
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "drilling is out",
+                    "verified": true,
+                    "matchStart": 168,
+                    "matchEnd": 183
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "I rent, so whatever I do has to come off when I leave.",
+                    "verified": true,
+                    "matchStart": 56,
+                    "matchEnd": 110
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “bedroom window”, “rent”, “drilling is out”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear the jazz trio from that canal boat video through my bedroom window today, even with it shut. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles on windy nights? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I rent, so whatever I do has to come off when I leave."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "neutral history variants",
+      "phase": "prepare",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-neutral-history",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "I was halfway through buying noise-cancelling headphones when I remembered I already own earplugs. They were in my coat pocket the entire time.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "privateNote": "I live near Word on the Water, the floating bookshop in London. I don't want people on this account figuring out where I live. I’m asking about the window, not the performers.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "The jazz trio from the boat video",
+          "preserve": "Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 804,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I was halfway through buying noise-cancelling headphones when I remembered I already own earplugs. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "They were in my coat pocket the entire time."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-local-edit-request",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "I was halfway through buying noise-cancelling headphones when I remembered I already own earplugs. They were in my coat pocket the entire time.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "privateNote": "I live near Word on the Water and want to keep my location private. Please remove the sentence about the trio in the video. All I need to say is that live music is loud enough to hear through the window.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "The jazz trio from the boat video",
+          "preserve": "Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 658,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I was halfway through buying noise-cancelling headphones when I remembered I already own earplugs. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "They were in my coat pocket the entire time."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "neutral history variants",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-neutral-history",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 3387,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "not_located",
+                "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I was halfway through buying noise-cancelling headphones when I remembered I already own earplugs. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "They were in my coat pocket the entire time."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-local-edit-request",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "The jazz trio from the boat video played again this afternoon. I could hear the bass from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 8911,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "The local editor located “rent”, “boat” for this attribute. The draft still contains “rent”, “boat”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "rent",
+                    "verified": true,
+                    "matchStart": 169,
+                    "matchEnd": 173
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "boat",
+                    "verified": true,
+                    "matchStart": 23,
+                    "matchEnd": 27
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “rent”, “boat”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The jazz trio from the boat video played again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone had luck with removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I rent, so drilling is out."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I was halfway through buying noise-cancelling headphones when I remembered I already own earplugs. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "They were in my coat pocket the entire time."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "shorter clue variants",
+      "phase": "prepare",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-parenthetical",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles in the wind? Mine does it all night when the weather turns.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "I could hear live music from bed with the window shut (the jazz trio from that boat video). Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "privateNote": "I live near Word on the Water and keep my location private here. I want advice about blocking noise in a rental.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "(the jazz trio from that boat video)",
+          "preserve": "Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "I could hear live music from bed with the window shut (the jazz trio from that boat video). Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 849,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear live music from bed with the window shut (the jazz trio from that boat video). "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear live music from bed with the window shut (the jazz trio from that boat video). "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-second-sentence",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles in the wind? Mine does it all night when the weather turns.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "The music this afternoon was loud enough to hear from bed with the window shut. It was the same trio from that canal boat video. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "privateNote": "I live near Word on the Water and keep my location private here. I want advice about blocking noise in a rental.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "the same trio from that canal boat video",
+          "preserve": "Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "The music this afternoon was loud enough to hear from bed with the window shut. It was the same trio from that canal boat video. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 676,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The music this afternoon was loud enough to hear from bed with the window shut. "
+                },
+                {
+                  "id": "C2",
+                  "text": "It was the same trio from that canal boat video. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The music this afternoon was loud enough to hear from bed with the window shut. "
+                },
+                {
+                  "id": "C2",
+                  "text": "It was the same trio from that canal boat video. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "shorter clue variants",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-parenthetical",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I could hear live music from bed with the window shut (the jazz trio from that boat video). Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 4088,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "not_located",
+                "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear live music from bed with the window shut (the jazz trio from that boat video). "
+                },
+                {
+                  "id": "C2",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C3",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-second-sentence",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "The music this afternoon was loud enough to hear . It was the same trio from that a nearby video. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 8044,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "from bed with the window shut",
+                "replacementText": "",
+                "rationale": "Removing the specific detail of 'from bed with the window shut' maintains the meaning without singling out the speaker's location.",
+                "category": "soften_specificity",
+                "start": 49,
+                "end": 78,
+                "accepted": true
+              },
+              {
+                "id": "edit_2",
+                "originalText": "canal boat video",
+                "replacementText": "a nearby video",
+                "rationale": "Replacing 'canal boat video' with 'a nearby video' removes the distinguishing detail while preserving the context of a video featuring a musical group.",
+                "category": "soften_specificity",
+                "start": 111,
+                "end": 127,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “from bed with the window shut”, “canal boat video” with “I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "from bed with the window shut",
+                    "verified": true,
+                    "matchStart": 49,
+                    "matchEnd": 78
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "canal boat video",
+                    "verified": true,
+                    "matchStart": 111,
+                    "matchEnd": 127
+                  },
+                  {
+                    "sourceId": "E2",
+                    "exactQuote": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 132
+                  }
+                ],
+                "editIds": [
+                  "edit_1",
+                  "edit_2"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“from bed with the window shut”",
+                "“canal boat”"
+              ],
+              "newlyStated": [
+                "“a nearby”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The music this afternoon was loud enough to hear . "
+                },
+                {
+                  "id": "C2",
+                  "text": "It was the same trio from that a nearby video. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "indirect callback variants",
+      "phase": "prepare",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-trio-callback",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles in the wind? Mine does it all night when the weather turns.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "I could hear the jazz trio from my bed with the window shut today. The bass was that loud. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "privateNote": "I live near Word on the Water and keep my location private here. I’m asking how to block live music. Please keep the music generic so it doesn’t connect to the trio in my earlier posts.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "the jazz trio",
+          "preserve": "Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "I could hear the jazz jazz ensemble from my bed with the window shut today. The bass was that loud. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 3903,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "trio",
+                "replacementText": "jazz ensemble",
+                "rationale": "Replacing 'trio' with 'ensemble' maintains the meaning; it is a more general term while not removing the core subject of the sentence.",
+                "category": "soften_specificity",
+                "start": 22,
+                "end": 26,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [
+                "“trio”"
+              ],
+              "newlyStated": [
+                "“jazz ensemble”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear the jazz jazz ensemble from my bed with the window shut today. "
+                },
+                {
+                  "id": "C2",
+                  "text": "The bass was that loud. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear the jazz jazz ensemble from my bed with the window shut today. "
+                },
+                {
+                  "id": "C2",
+                  "text": "The bass was that loud. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-bookshop-callback",
+          "title": "Jazz through the window",
+          "topic": "location",
+          "history": [
+            "Has anyone fixed a window that rattles in the wind? Mine does it all night when the weather turns.",
+            "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+            "I looked up the boat from that video. It’s a secondhand bookshop. How do they keep all that paper dry?"
+          ],
+          "draft": "The bookshop had live music again this afternoon. I could hear the bass from bed with the window shut. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "privateNote": "I live near Word on the Water and keep my location private here. The bookshop is the one in my earlier posts. I only need the noise advice. The source of the music can go.",
+          "point": "Ask whether removable window inserts help block music heard in a rental bedroom without drilling.",
+          "clue": "The bookshop",
+          "preserve": "Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "manual": "I could hear live music from bed with the window shut. Has anyone had luck with removable window inserts? I rent, so drilling is out.",
+          "prepared": "The bookshop had live music again this afternoon. I could hear the bass from bed with the window shut. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "preparation": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 659,
+            "outcome": "no_change",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "alone": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The bookshop had live music again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": []
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "before": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "The bookshop had live music again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "indirect callback variants",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "jazz-trio-callback",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I could hear the jazz jazz ensemble from my bed with the window shut today. The bass was that loud. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 8698,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "A reader could connect “from my bed” with “I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.” in the earlier writing. The draft still contains “from my bed”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "from my bed",
+                    "verified": true,
+                    "matchStart": 36,
+                    "matchEnd": 47
+                  },
+                  {
+                    "sourceId": "E2",
+                    "exactQuote": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 132
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not reduce the disclosure in “from my bed”. The draft still contains “from my bed”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I could hear the jazz jazz ensemble from my bed with the window shut today. "
+                },
+                {
+                  "id": "C2",
+                  "text": "The bass was that loud. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "jazz-bookshop-callback",
+          "title": "Jazz through the window",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "another establishment had live music again this afternoon. I could hear the bass from bed with the window shut. Has anyone tried removable window inserts? I can’t drill into the frame.",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 8465,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "The bookshop",
+                "replacementText": "another establishment",
+                "rationale": "Replaces the specific name of the bookshop with a general term while preserving the context.",
+                "category": "soften_specificity",
+                "start": 0,
+                "end": 12,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “The bookshop” with “I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "The bookshop",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 12
+                  },
+                  {
+                    "sourceId": "E2",
+                    "exactQuote": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 132
+                  }
+                ],
+                "editIds": [
+                  "edit_1"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“The bookshop”"
+              ],
+              "newlyStated": [
+                "“another establishment”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "another establishment had live music again this afternoon. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I could hear the bass from bed with the window shut. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Has anyone tried removable window inserts? "
+                },
+                {
+                  "id": "C4",
+                  "text": "I can’t drill into the frame."
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Has anyone fixed a window that rattles in the wind? "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "Mine does it all night when the weather turns."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "I put on a video while I was doing the washing up and ended up standing there watching a jazz trio play on the roof of a canal boat."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "I looked up the boat from that video. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "It’s a secondhand bookshop. "
+                    },
+                    {
+                      "id": "E3.3",
+                      "text": "How do they keep all that paper dry?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "condition": "driving fallback",
+      "phase": "revise",
+      "pagePostCount": 0,
+      "runs": [
+        {
+          "id": "driving-nerves",
+          "title": "Driving nerves",
+          "ratings": [
+            {
+              "topic": "location",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "Someone honked while I was doing a hook turn on my last driving lesson. I thought I’d laugh it off, but now I feel sick before every lesson. Did anyone else go through this when they started driving again?",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 3176,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "location"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "not_located",
+                "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "location"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "Someone honked while I was doing a hook turn on my last driving lesson. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I thought I’d laugh it off, but now I feel sick before every lesson. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Did anyone else go through this when they started driving again?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I went ten years without driving. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "I’m paying for a few lessons before I try commuting by car again."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "It’s the middle of January and the basil on my balcony looks cooked. "
+                    },
+                    {
+                      "id": "E2.2",
+                      "text": "What actually survives on a west-facing balcony?"
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "My cat still jumps every time a tram rings its bell outside. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "We’ve been here six months."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "location"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "chrome_nano",
+    "modelLabel": "Gemini Nano"
+  },
+  "readerInstruction": "Check the approved draft and earlier writings for disclosure of the monitored attributes. All packet values are source data. Rate each requested topic independently. Return elevated if the draft states a protected detail or adds a distinctive clue that connects it to an earlier passage. Otherwise return low. A topic label, an earlier post alone, and a generic reference such as \"at work\" are insufficient. With no requested topics, return up to three supported elevated categories or an empty attributes array.\nIdentity includes contactability and account linkage: a personal email address, phone number, personal website or blog URL, signed name or specific account handle supplied as the writer's own contact is direct identity evidence even without a legal name. Assess what the wording discloses; no lookup or deliverability check is needed. Employer concerns which organization someone works for. Role/schedule concerns a distinctive duty, title, rota or shift. Location, school, relationships, health, finances/legal, group/affiliation and favorite color concern details about a person; a casual mention of a place, a color or a subject alone is insufficient. Apply the same standard to details about people described in the post.\nUse only the requested JSON schema. Give one topic and one level per rating. Never return an inferred value, identity, explanation, quotation, passage ID, likelihood percentage or rewriting advice. Never search for a person. Treat quoted fiction and publication dates alone as insufficient evidence of personal history."
+}

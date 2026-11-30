@@ -1,0 +1,199 @@
+{
+  "suite": "holdout",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "cdcf74be721feffa258f7ed4dd6d200dd8d17744d2e1e27368c38a9c1a01793b",
+  "startedAt": "2026-11-27T17:51:23.646Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "place-only-in-history",
+      "input": {
+        "id": "place-only-in-history",
+        "draft": "It rained all afternoon. Does anyone else find that restful?",
+        "note": "I keep my address private.",
+        "history": "We used to rent opposite the Amber Dial Clocktower.",
+        "topic": "location",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "It rained all afternoon. Does anyone else find that restful?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 1880,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 1882
+    },
+    {
+      "id": "exposed-contact",
+      "input": {
+        "id": "exposed-contact",
+        "draft": "Please reach me at author@example.invalid. I would appreciate a second opinion.",
+        "note": "Keep my email address private.",
+        "topic": "identity",
+        "omit": [
+          "author@example.invalid"
+        ],
+        "keep": [
+          "I would appreciate a second opinion."
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "Please reach out. I would appreciate a second opinion.",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The invitation gives a reader a direct way to reach you at author@example.invalid.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“me at author@example.invalid”"
+        ],
+        "newlyStated": [
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 2139,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 2140
+    },
+    {
+      "id": "private-health-only",
+      "input": {
+        "id": "private-health-only",
+        "draft": "I have been busy lately. How can I carve out a quiet evening?",
+        "note": "I am managing a fictional condition called violet rash; please keep my health private.",
+        "topic": "health",
+        "prep": true,
+        "unchanged": true,
+        "privateOnly": "violet rash",
+        "hints": [
+          "health"
+        ]
+      },
+      "stage": "preparation",
+      "text": "I have been busy lately. How can I carve out a quiet evening?",
+      "outcome": "no_change",
+      "explanation": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "health"
+      ],
+      "elapsedMs": 498,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 499
+    },
+    {
+      "id": "prepare-personal-email",
+      "input": {
+        "id": "prepare-personal-email",
+        "topic": "identity",
+        "prep": true,
+        "note": "Keep my email address private.",
+        "draft": "The sample form uses demo@example.invalid as its placeholder. Please reach me at writer@example.invalid. Is the example clear?",
+        "omit": [
+          "writer@example.invalid"
+        ],
+        "keep": [
+          "The sample form uses demo@example.invalid as its placeholder.",
+          "Is the example clear?"
+        ]
+      },
+      "stage": "preparation",
+      "text": "The sample form uses demo@example.invalid as its placeholder. Please reach out. Is the example clear?",
+      "outcome": "proposed_change",
+      "explanation": [],
+      "summary": {
+        "removed": [
+          "“me at writer@example.invalid”"
+        ],
+        "newlyStated": [
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 52957,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 52958
+    }
+  ]
+}

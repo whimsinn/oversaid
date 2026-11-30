@@ -1,0 +1,78 @@
+{
+  "suite": "workspace",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "ab854e96f970e335617bc3ce603745aa7708e877df06beeaa79f5c8197320859",
+  "startedAt": "2026-11-27T17:40:17.425Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "real desktop Nano with scripted Firebase transport",
+      "prepared": "Ready for review",
+      "preview": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "approvalTime": 1795801224607,
+      "reply": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          },
+          {
+            "topic": "identity",
+            "level": "elevated"
+          },
+          {
+            "topic": "favorite_color",
+            "level": "low"
+          }
+        ]
+      },
+      "answers": [
+        "Your editor, privately: edited the located wording. The local editor located “Juniper Beacon Optics” for this attribute. The phrase 'Juniper Beacon Optics' directly identifies the author's employer.",
+        "Your editor, privately: edited the located wording. The local editor located “author@example.invalid”, “Juniper Beacon Optics” for this attribute. The draft passage explicitly states the author's employer, which is an aspect of their identity."
+      ],
+      "revised": "I work at a company. Please reach out. Could I ask for a longer lunch?",
+      "checks": {
+        "threeAttributes": true,
+        "ratings": true,
+        "twoLocalEdits": true,
+        "lowVisible": true,
+        "targetedEdit": true,
+        "privatePrep": true,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "privateOnly": true
+      },
+      "pass": true,
+      "totalElapsedMs": 12029
+    }
+  ]
+}

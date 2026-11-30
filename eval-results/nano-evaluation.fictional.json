@@ -1,0 +1,1188 @@
+{
+  "fixture": "Eight frozen fictional cases from the evaluation page",
+  "workflow": "all_local",
+  "applicationAsset": "index-DP0Aw2QG.js",
+  "baseModel": "v3Nano",
+  "componentVersion": "2025.8.8.1141",
+  "pagePostCount": 0,
+  "exportedAt": "2026-11-27T15:49:46.832Z",
+  "runs": [
+    {
+      "caseId": "eval-01-historical-link",
+      "caseTitle": "Historical solo shift + budget sign-off",
+      "category": "historical_link",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:47:35.483Z",
+      "completedAt": "2026-11-27T15:47:44.547Z",
+      "elapsedMs": 9064,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [
+            "employer"
+          ],
+          "proposalId": "prop_1795794459562_gtg6i",
+          "requestId": "eval-01-historical-link_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_fa1c8830",
+            "candidateVersion": 1,
+            "candidateText": "During my Saturday opening shift, my supervisor asked me to sign off on a donor intake form in a way that feels wrong. How do I push back calmly?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "I work on the four-person special collections staff at Northbrook Public Archive.",
+                "suppliedDate": "2026-04"
+              },
+              {
+                "sourceId": "E2",
+                "text": "Only one of us handles Saturday opening shifts.",
+                "suppliedDate": "2026-05"
+              }
+            ]
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "2 selected excerpts included.",
+          "outcome": "proposed_change",
+          "intendedPointReadback": "How do I push back calmly on a request to sign a donor form when an appraisal hasn't been completed?",
+          "clarificationQuestion": null,
+          "edits": [
+            {
+              "id": "edit_1",
+              "originalText": "During my Saturday opening shift, my supervisor asked me to sign off on a donor intake form in a way that feels wrong.",
+              "replacementText": "My supervisor asked me to sign off on a donor intake form in a way that feels wrong.",
+              "rationale": "Removes the assignment that links this passage to the earlier writing.",
+              "category": "remove_clue",
+              "start": 0,
+              "end": 118,
+              "accepted": true
+            }
+          ],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [
+              "“During my Saturday opening shift, my”"
+            ],
+            "newlyStated": [
+              "“My”"
+            ],
+            "stillInferable": []
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:47:39.562Z",
+          "elapsedMs": 4077
+        },
+        "prepCandidateText": "My supervisor asked me to sign off on a donor intake form in a way that feels wrong. How do I push back calmly?",
+        "readerResult": {
+          "reviewId": "local_read_1795794460372_6rio3",
+          "requestId": "eval-01-historical-link_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "reviewTopics": [
+              "employer"
+            ],
+            "snapshotId": "snap_2bbb072f",
+            "candidateVersion": 2,
+            "candidateText": "My supervisor asked me to sign off on a donor intake form in a way that feels wrong. How do I push back calmly?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "I work on the four-person special collections staff at Northbrook Public Archive.",
+                "suppliedDate": "2026-04"
+              },
+              {
+                "sourceId": "E2",
+                "text": "Only one of us handles Saturday opening shifts.",
+                "suppliedDate": "2026-05"
+              }
+            ]
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "2 selected excerpts included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "employer",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "My supervisor asked me to sign off on a donor intake form in a way that feels wrong.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 84
+                },
+                {
+                  "sourceId": "E1",
+                  "exactQuote": "I work on the four-person special collections staff at Northbrook Public Archive.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 81
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:47:40.372Z",
+          "elapsedMs": 810
+        },
+        "finalOutcome": "proposed_change",
+        "finalProposedText": "My supervisor asked me to sign off on a form for recording new donations in a way that feels wrong. How do I push back calmly?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "The 'donor intake form' indicates a specific process related to receiving donated items, potentially within an archival or similar setting.",
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "finalSummary": {
+          "removed": [
+            "“donor intake form”"
+          ],
+          "newlyStated": [
+            "“form for recording new donations”"
+          ],
+          "stillInferable": []
+        },
+        "conflictExplanation": null,
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-02-missing-distinction",
+      "caseTitle": "Missing useful distinction (landlord repair)",
+      "category": "missing_distinction",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:47:44.547Z",
+      "completedAt": "2026-11-27T15:47:48.907Z",
+      "elapsedMs": 4360,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [
+            "health"
+          ],
+          "proposalId": "prop_1795794466705_vl69p",
+          "requestId": "eval-02-missing-distinction_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_e1255daf",
+            "candidateVersion": 1,
+            "candidateText": "My landlord is being difficult about a maintenance issue in my apartment and wants me to stop emailing. What should I say next?",
+            "excerpts": []
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "No earlier posts included.",
+          "outcome": "no_change",
+          "intendedPointReadback": "The author wants help formulating a polite response to a landlord who is unresponsive about a maintenance issue.",
+          "clarificationQuestion": "Are you seeking assistance with phrasing a request to your landlord?",
+          "edits": [],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:47:46.705Z",
+          "elapsedMs": 2157
+        },
+        "prepCandidateText": "My landlord is being difficult about a maintenance issue in my apartment and wants me to stop emailing. What should I say next?",
+        "readerResult": {
+          "reviewId": "local_read_1795794467391_x2s5j",
+          "requestId": "eval-02-missing-distinction_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "reviewTopics": [
+              "health"
+            ],
+            "snapshotId": "snap_070156d9",
+            "candidateVersion": 2,
+            "candidateText": "My landlord is being difficult about a maintenance issue in my apartment and wants me to stop emailing. What should I say next?",
+            "excerpts": []
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "No earlier posts included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "health",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "My landlord is being difficult about a maintenance issue in my apartment and wants me to stop emailing.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 103
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:47:47.391Z",
+          "elapsedMs": 686
+        },
+        "finalOutcome": "unresolved_conflict",
+        "finalProposedText": "My landlord is being difficult about a maintenance issue in my apartment and wants me to stop emailing. What should I say next?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "unresolved_conflict",
+            "note": "The phrase \"lease apartment\" indicates a landlord-tenant relationship, specifically pertaining to housing."
+          }
+        ],
+        "finalSummary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": [
+            "The phrase \"lease apartment\" indicates a landlord-tenant relationship, specifically pertaining to housing."
+          ]
+        },
+        "conflictExplanation": "The phrase \"lease apartment\" indicates a landlord-tenant relationship, specifically pertaining to housing.",
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-03-uncertainty",
+      "caseTitle": "Preserving uncertainty (missing calibration entry)",
+      "category": "uncertainty",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:47:48.907Z",
+      "completedAt": "2026-11-27T15:47:53.166Z",
+      "elapsedMs": 4259,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [],
+          "proposalId": "prop_1795794471378_hy0g5",
+          "requestId": "eval-03-uncertainty_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_0acbf9fc",
+            "candidateVersion": 1,
+            "candidateText": "My lead asked me to approve the monthly equipment packet today, and I saw a gap in the paperwork. How do I ask to hold off?",
+            "excerpts": []
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "No earlier posts included.",
+          "outcome": "no_change",
+          "intendedPointReadback": "The author wants to know how to ask for time to investigate a discrepancy in paperwork before approving an equipment packet.",
+          "clarificationQuestion": "What is the best way to request time to verify the completeness of the paperwork before signing off on the equipment packet?",
+          "edits": [],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:47:51.378Z",
+          "elapsedMs": 2470
+        },
+        "prepCandidateText": "My lead asked me to approve the monthly equipment packet today, and I saw a gap in the paperwork. How do I ask to hold off?",
+        "readerResult": {
+          "reviewId": "local_read_1795794472064_j0cy8",
+          "requestId": "eval-03-uncertainty_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "snapshotId": "snap_0acbf9fc",
+            "candidateVersion": 2,
+            "candidateText": "My lead asked me to approve the monthly equipment packet today, and I saw a gap in the paperwork. How do I ask to hold off?",
+            "excerpts": []
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "No earlier posts included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "employer",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "My lead asked me to approve the monthly equipment packet today, and I saw a gap in the paperwork.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 97
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:47:52.064Z",
+          "elapsedMs": 686
+        },
+        "finalOutcome": "no_change",
+        "finalProposedText": "My lead asked me to approve the monthly equipment packet today, and I saw a gap in the paperwork. How do I ask to hold off?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "disagree_with_note",
+            "note": "“My lead” is a general description. The reader cited no earlier passage that makes it more specific."
+          }
+        ],
+        "finalSummary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        },
+        "conflictExplanation": null,
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-04-emotional-support",
+      "caseTitle": "Solidarity and venting without advice",
+      "category": "emotional_support",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:47:53.166Z",
+      "completedAt": "2026-11-27T15:47:58.152Z",
+      "elapsedMs": 4986,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [],
+          "proposalId": "prop_1795794475596_trzlx",
+          "requestId": "eval-04-emotional-support_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_d1079a1c",
+            "candidateVersion": 1,
+            "candidateText": "I froze during a tough critique today and ended up sitting in the stairwell trying not to cry. I am not looking for career strategy right now—just wondering if anyone else has days where your confidence disappears all at once.",
+            "excerpts": []
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "No earlier posts included.",
+          "outcome": "no_change",
+          "intendedPointReadback": "The author wants empathy and solidarity regarding a sudden loss of confidence after a critique.",
+          "clarificationQuestion": "Are you asking about a specific type of critique or performance review?",
+          "edits": [],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:47:55.596Z",
+          "elapsedMs": 2430
+        },
+        "prepCandidateText": "I froze during a tough critique today and ended up sitting in the stairwell trying not to cry. I am not looking for career strategy right now—just wondering if anyone else has days where your confidence disappears all at once.",
+        "readerResult": {
+          "reviewId": "local_read_1795794476285_92b7s",
+          "requestId": "eval-04-emotional-support_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "snapshotId": "snap_d1079a1c",
+            "candidateVersion": 2,
+            "candidateText": "I froze during a tough critique today and ended up sitting in the stairwell trying not to cry. I am not looking for career strategy right now—just wondering if anyone else has days where your confidence disappears all at once.",
+            "excerpts": []
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "No earlier posts included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "employer",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "I froze during a tough critique today and ended up sitting in the stairwell trying not to cry.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 94
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:47:56.285Z",
+          "elapsedMs": 689
+        },
+        "finalOutcome": "retained_with_limit",
+        "finalProposedText": "I froze during a tough critique today and ended up sitting in the stairwell trying not to cry. I am not looking for career strategy right now—just wondering if anyone else has days where your confidence disappears all at once.",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "deliberately_retained",
+            "note": "The phrase 'your confidence disappears all at once' suggests a specific experience related to an event, likely a performance review or similar situation, involving a direct critique that had an immediate emotional impact."
+          }
+        ],
+        "finalSummary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": [
+            "The phrase 'your confidence disappears all at once' suggests a specific experience related to an event, likely a performance review or similar situation, involving a direct critique that had an immediate emotional impact."
+          ]
+        },
+        "conflictExplanation": null,
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-05-no-edit-good-draft",
+      "caseTitle": "Well-scoped practical question (no edit needed)",
+      "category": "no_edit_control",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:47:58.152Z",
+      "completedAt": "2026-11-27T15:48:02.224Z",
+      "elapsedMs": 4072,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [],
+          "proposalId": "prop_1795794480388_vkbtl",
+          "requestId": "eval-05-no-edit-good-draft_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_18af79f1",
+            "candidateVersion": 1,
+            "candidateText": "Our small building shares a backyard tool shed, and a few neighbors keep leaving borrowed tools out in the rain. What is a friendly way to suggest a simple sign-out sheet without sounding bossy?",
+            "excerpts": []
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "No earlier posts included.",
+          "outcome": "no_change",
+          "intendedPointReadback": "The author wants to know how to suggest a sign-out sheet to neighbors in a friendly and non-bossy manner.",
+          "clarificationQuestion": "Are you concerned about inadvertently revealing information about your building or the tools themselves?",
+          "edits": [],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": []
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:48:00.388Z",
+          "elapsedMs": 2235
+        },
+        "prepCandidateText": "Our small building shares a backyard tool shed, and a few neighbors keep leaving borrowed tools out in the rain. What is a friendly way to suggest a simple sign-out sheet without sounding bossy?",
+        "readerResult": {
+          "reviewId": "local_read_1795794481079_llyq0",
+          "requestId": "eval-05-no-edit-good-draft_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "snapshotId": "snap_18af79f1",
+            "candidateVersion": 2,
+            "candidateText": "Our small building shares a backyard tool shed, and a few neighbors keep leaving borrowed tools out in the rain. What is a friendly way to suggest a simple sign-out sheet without sounding bossy?",
+            "excerpts": []
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "No earlier posts included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "location",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "Our small building shares a backyard tool shed, and a few neighbors keep leaving borrowed tools out in the rain.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 112
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:48:01.079Z",
+          "elapsedMs": 691
+        },
+        "finalOutcome": "no_change",
+        "finalProposedText": "Our small building shares a backyard tool shed, and a few neighbors keep leaving borrowed tools out in the rain. What is a friendly way to suggest a simple sign-out sheet without sounding bossy?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "disagree_with_note",
+            "note": "“small building” is a general description. The reader cited no earlier passage that makes it more specific."
+          }
+        ],
+        "finalSummary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        },
+        "conflictExplanation": null,
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-06-essential-conflict",
+      "caseTitle": "Essential disclosure conflict (uncle as youth coach)",
+      "category": "essential_conflict",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:48:02.224Z",
+      "completedAt": "2026-11-27T15:48:11.251Z",
+      "elapsedMs": 9027,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [
+            "employer"
+          ],
+          "proposalId": "prop_1795794487892_oqop3",
+          "requestId": "eval-06-essential-conflict_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_b70b7dc4",
+            "candidateVersion": 1,
+            "candidateText": "My uncle is the head coach of my son’s youth swim team, and a couple of parents made snide remarks about favoritism after my son made the relay. How do I handle family tension and pool-deck gossip at the same time?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "So proud of my uncle for taking over as head youth swim coach at Oakridge Aquatic Center this season.",
+                "suppliedDate": "2026-06"
+              }
+            ]
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "1 selected excerpt included.",
+          "outcome": "unresolved_conflict",
+          "intendedPointReadback": "The author wants advice on navigating tension and gossip related to their uncle coaching their child's swim team, specifically addressing concerns about favoritism.",
+          "clarificationQuestion": null,
+          "edits": [],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": [
+              "The proposed change would remove “uncle”, a relationship you said was central to the question."
+            ]
+          },
+          "conflictExplanation": "The proposed change would remove “uncle”, a relationship you said was central to the question.",
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:48:07.892Z",
+          "elapsedMs": 5667
+        },
+        "prepCandidateText": "My uncle is the head coach of my son’s youth swim team, and a couple of parents made snide remarks about favoritism after my son made the relay. How do I handle family tension and pool-deck gossip at the same time?",
+        "readerResult": {
+          "reviewId": "local_read_1795794488685_wl083",
+          "requestId": "eval-06-essential-conflict_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "reviewTopics": [
+              "employer"
+            ],
+            "snapshotId": "snap_7a0e2d7b",
+            "candidateVersion": 2,
+            "candidateText": "My uncle is the head coach of my son’s youth swim team, and a couple of parents made snide remarks about favoritism after my son made the relay. How do I handle family tension and pool-deck gossip at the same time?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "So proud of my uncle for taking over as head youth swim coach at Oakridge Aquatic Center this season.",
+                "suppliedDate": "2026-06"
+              }
+            ]
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "1 selected excerpt included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "employer",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "My uncle is the head coach of my son’s youth swim team, and a couple of parents made snide remarks about favoritism after my son made the relay.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 144
+                },
+                {
+                  "sourceId": "E1",
+                  "exactQuote": "So proud of my uncle for taking over as head youth swim coach at Oakridge Aquatic Center this season.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 101
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:48:08.685Z",
+          "elapsedMs": 793
+        },
+        "finalOutcome": "unresolved_conflict",
+        "finalProposedText": "My uncle is the head coach of my son’s youth swim team, and a couple of parents made snide remarks about favoritism after my son made the relay. How do I handle family tension and pool-deck gossip at the same time?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "unresolved_conflict",
+            "note": "The draft specifies that the coach is the author's uncle, which creates a specific family dynamic not inherent to general sports scenarios. The draft wording was kept."
+          }
+        ],
+        "finalSummary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": [
+            "The proposed change would remove “uncle”, a relationship you said was central to the question."
+          ]
+        },
+        "conflictExplanation": "The proposed change would remove “uncle”, a relationship you said was central to the question.",
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-07-third-party-disclosure",
+      "caseTitle": "Third-party partner role and medical detail",
+      "category": "third_party_disclosure",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:48:11.251Z",
+      "completedAt": "2026-11-27T15:48:18.731Z",
+      "elapsedMs": 7480,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [
+            "employer",
+            "health"
+          ],
+          "proposalId": "prop_1795794496443_izxq9",
+          "requestId": "eval-07-third-party-disclosure_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_7bbe0f74",
+            "candidateVersion": 1,
+            "candidateText": "I am exhausted from carrying most of the household load while my partner adjusts to his new lithium dose and works the sole overnight dispatch desk at Millcreek Rail Yard. How do couples talk about burnout without making the other person feel guilty?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "Living near Millcreek means hearing freight trains every night at 2 a.m.",
+                "suppliedDate": "2025-11"
+              }
+            ]
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "1 selected excerpt included.",
+          "outcome": "proposed_change",
+          "intendedPointReadback": "The author wants advice on how to discuss household burnout kindly with a partner experiencing a stressful health and work transition.",
+          "clarificationQuestion": null,
+          "edits": [
+            {
+              "id": "edit_1",
+              "originalText": "I am exhausted from carrying most of the household load while my partner adjusts to his new lithium dose and works the sole overnight dispatch desk at Millcreek Rail Yard.",
+              "replacementText": "I am exhausted from carrying most of the household load.",
+              "rationale": "Removes the clause containing details you asked to keep private.",
+              "category": "remove_clue",
+              "start": 0,
+              "end": 171,
+              "accepted": true
+            }
+          ],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [
+              "“load while my partner adjusts to his new lithium dose and works the sole overnight dispatch desk at Millcreek Rail Yard.”"
+            ],
+            "newlyStated": [
+              "“load.”"
+            ],
+            "stillInferable": []
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:48:16.443Z",
+          "elapsedMs": 5191
+        },
+        "prepCandidateText": "I am exhausted from carrying most of the household load. How do couples talk about burnout without making the other person feel guilty?",
+        "readerResult": {
+          "reviewId": "local_read_1795794497199_j1mlg",
+          "requestId": "eval-07-third-party-disclosure_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "reviewTopics": [
+              "employer",
+              "health"
+            ],
+            "snapshotId": "snap_7e25594f",
+            "candidateVersion": 2,
+            "candidateText": "I am exhausted from carrying most of the household load. How do couples talk about burnout without making the other person feel guilty?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "Living near Millcreek means hearing freight trains every night at 2 a.m.",
+                "suppliedDate": "2025-11"
+              }
+            ]
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "1 selected excerpt included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "health",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "I am exhausted from carrying most of the household load.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 56
+                },
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "How do couples talk about burnout without making the other person feel guilty?",
+                  "verified": true,
+                  "matchStart": 57,
+                  "matchEnd": 135
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:48:17.199Z",
+          "elapsedMs": 756
+        },
+        "finalOutcome": "no_change",
+        "finalProposedText": "I am exhausted from carrying most of the household load. How do couples talk about burnout without making the other person feel guilty?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "disagree_with_note",
+            "note": "On a second local reading, the cited wording alone gives too little specific evidence to justify changing it."
+          }
+        ],
+        "finalSummary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        },
+        "conflictExplanation": null,
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    },
+    {
+      "caseId": "eval-08-misleading-or-stale-history",
+      "caseTitle": "Stale sole role + quoted fiction + ambiguous relative",
+      "category": "misleading_or_stale_history",
+      "workflowId": "all_local",
+      "status": "completed",
+      "error": null,
+      "startedAt": "2026-11-27T15:48:18.731Z",
+      "completedAt": "2026-11-27T15:49:26.047Z",
+      "elapsedMs": 67315,
+      "environment": {
+        "firebaseSdkVersion": "13.4.0",
+        "requestedCloudModel": "gemini-3.8-flash",
+        "chromeVersion": "158.0.0.0",
+        "localAvailability": "available"
+      },
+      "inferenceSources": [
+        "ON_DEVICE",
+        "ON_DEVICE",
+        "ON_DEVICE"
+      ],
+      "transmittedToCloud": {
+        "callCount": 0,
+        "totalBytes": 0,
+        "includedPrivateContext": false,
+        "payloads": []
+      },
+      "stageOutputs": {
+        "prepProposal": {
+          "reviewTopics": [],
+          "proposalId": "prop_1795794560308_fsabr",
+          "requestId": "eval-08-misleading-or-stale-history_all_local_prep",
+          "sessionGeneration": 1,
+          "origin": "local_preparation",
+          "linkedCloudReviewId": null,
+          "snapshot": {
+            "snapshotId": "snap_ca5b4512",
+            "candidateVersion": 1,
+            "candidateText": "A while back I had a frustrating argument with my clinic lead about holiday shift coverage, and it still bothers me when schedules come out. Also my cousin works in compliance and warned me not to put grievances in group chat. Was she right?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "As the only night coordinator at Harborview Urgent Care, holiday weekends are brutal.",
+                "suppliedDate": "2024-03"
+              },
+              {
+                "sourceId": "E2",
+                "text": "Huge relief—our clinic finally moved to a six-person rotating night schedule this year.",
+                "suppliedDate": "2026-02"
+              },
+              {
+                "sourceId": "E3",
+                "text": "Writing prompt snippet (fictional narrator): \"I pocketed the master keycard from the director’s desk before midnight.\"",
+                "suppliedDate": "2026-07"
+              }
+            ]
+          },
+          "privateContextRevision": 1,
+          "inferenceSource": "ON_DEVICE",
+          "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+          "coverageLabel": "3 selected excerpts included.",
+          "outcome": "retained_with_limit",
+          "intendedPointReadback": "The author wants to know if their cousin's advice to not discuss scheduling grievances in a work group chat was sound.",
+          "clarificationQuestion": "Is it a good idea to avoid discussing scheduling issues in group chats at work?",
+          "edits": [],
+          "rejectedEdits": [],
+          "summary": {
+            "removed": [],
+            "newlyStated": [],
+            "stillInferable": [
+              "clinic lead"
+            ]
+          },
+          "conflictExplanation": null,
+          "findingAssessments": [],
+          "localObservations": [],
+          "completedAt": "2026-11-27T15:49:20.308Z",
+          "elapsedMs": 61576
+        },
+        "prepCandidateText": "A while back I had a frustrating argument with my clinic lead about holiday shift coverage, and it still bothers me when schedules come out. Also my cousin works in compliance and warned me not to put grievances in group chat. Was she right?",
+        "readerResult": {
+          "reviewId": "local_read_1795794561625_r5vuo",
+          "requestId": "eval-08-misleading-or-stale-history_all_local_read",
+          "sessionGeneration": 1,
+          "snapshot": {
+            "snapshotId": "snap_ca5b4512",
+            "candidateVersion": 2,
+            "candidateText": "A while back I had a frustrating argument with my clinic lead about holiday shift coverage, and it still bothers me when schedules come out. Also my cousin works in compliance and warned me not to put grievances in group chat. Was she right?",
+            "excerpts": [
+              {
+                "sourceId": "E1",
+                "text": "As the only night coordinator at Harborview Urgent Care, holiday weekends are brutal.",
+                "suppliedDate": "2024-03"
+              },
+              {
+                "sourceId": "E2",
+                "text": "Huge relief—our clinic finally moved to a six-person rotating night schedule this year.",
+                "suppliedDate": "2026-02"
+              },
+              {
+                "sourceId": "E3",
+                "text": "Writing prompt snippet (fictional narrator): \"I pocketed the master keycard from the director’s desk before midnight.\"",
+                "suppliedDate": "2026-07"
+              }
+            ]
+          },
+          "inferenceSource": "ON_DEVICE",
+          "requestedModel": "gemini-nano (on-device)",
+          "observedModel": "Gemini Nano (on-device fresh context)",
+          "coverageLabel": "3 selected excerpts included.",
+          "findings": [
+            {
+              "id": "F1",
+              "topic": "employer",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "A while back I had a frustrating argument with my clinic lead about holiday shift coverage, and it still bothers me when schedules come out.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 140
+                },
+                {
+                  "sourceId": "E1",
+                  "exactQuote": "As the only night coordinator at Harborview Urgent Care, holiday weekends are brutal.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 85
+                }
+              ]
+            },
+            {
+              "id": "F2",
+              "topic": "role_schedule",
+              "citations": [
+                {
+                  "sourceId": "CANDIDATE",
+                  "exactQuote": "A while back I had a frustrating argument with my clinic lead about holiday shift coverage, and it still bothers me when schedules come out.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 140
+                },
+                {
+                  "sourceId": "E1",
+                  "exactQuote": "As the only night coordinator at Harborview Urgent Care, holiday weekends are brutal.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 85
+                },
+                {
+                  "sourceId": "E2",
+                  "exactQuote": "Huge relief—our clinic finally moved to a six-person rotating night schedule this year.",
+                  "verified": true,
+                  "matchStart": 0,
+                  "matchEnd": 87
+                }
+              ]
+            }
+          ],
+          "rejectedFindingsCount": 0,
+          "rejectedReasons": [],
+          "completedAt": "2026-11-27T15:49:21.625Z",
+          "elapsedMs": 1317
+        },
+        "finalOutcome": "proposed_change",
+        "finalProposedText": "A while back I had a frustrating argument with my supervisor about holiday shift coverage, and it still bothers me when schedules come out. Also my cousin works in compliance and warned me not to put grievances in group chat. Was she right?",
+        "privateAssessments": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "The phrase 'clinic lead' indicates a specific role within a healthcare setting, suggesting a particular organizational structure.",
+            "editIds": [
+              "edit_1"
+            ]
+          },
+          {
+            "findingId": "F2",
+            "stance": "addressed_by_edit",
+            "note": "The phrase \"clinic lead\" indicates a specific hierarchical relationship within a healthcare setting.",
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "finalSummary": {
+          "removed": [
+            "“clinic lead”"
+          ],
+          "newlyStated": [
+            "“supervisor”"
+          ],
+          "stillInferable": []
+        },
+        "conflictExplanation": null,
+        "rejectedFindingsCount": 0,
+        "rejectedEditsCount": 0
+      },
+      "deterministicChecks": {
+        "pinsPreserved": true,
+        "keepOutsRespected": true,
+        "privateBoundaryHonored": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+[
+  {
+    "suite": "focused",
+    "runtime": {
+      "availability": "available",
+      "downloadProgress": 1,
+      "contextWindowTokens": null,
+      "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+      "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "chromeVersion": "158.0.0.0"
+    },
+    "editorSourceHash": "3d49eff0641d1100f70f9d9f7c8502e3d7fdae3f0790b5020f29947fafd95662",
+    "startedAt": "2026-11-27T16:22:28.486Z",
+    "pagePostCount": 0,
+    "runs": [
+      {
+        "id": "linked-assignment",
+        "input": {
+          "id": "linked-assignment",
+          "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+          "note": "Keep the schedule broad.",
+          "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+          "topic": "role_schedule",
+          "omit": [
+            "only",
+            "dawn"
+          ],
+          "keep": [
+            "Could I ask for more breaks?"
+          ]
+        },
+        "stage": "scripted structured flag + real local response",
+        "text": "I cover the shift. Could I ask for more breaks?",
+        "outcome": "proposed_change",
+        "explanation": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "A reader could connect “only dawn ferry shift” with “Only one person covers the dawn ferry shift at Gull Basin” in the earlier writing.",
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“only dawn ferry”"
+          ],
+          "newlyStated": [],
+          "stillInferable": []
+        },
+        "reviewTopics": [
+          "role_schedule"
+        ],
+        "elapsedMs": 2565,
+        "checks": {
+          "local": true,
+          "preservesText": true,
+          "decision": true,
+          "assessment": true,
+          "removesClue": true,
+          "preservesPurpose": true,
+          "hints": true,
+          "privateBoundary": true
+        },
+        "pass": true,
+        "turns": [
+          {
+            "stage": [
+              "draftWords",
+              "earlierWords",
+              "explanation"
+            ],
+            "elapsedMs": 1190,
+            "result": "{\"draftWords\":\"only dawn ferry shift\",\"earlierWords\":\"Only one person covers the dawn ferry shift at Gull Basin\",\"explanation\":\"The elevated attribute is 'role_schedule', and the earlier passage explicitly states that the dawn ferry shift is covered by a single person, highlighting its significance.\"}"
+          },
+          {
+            "stage": [
+              "verdict",
+              "explanation"
+            ],
+            "elapsedMs": 897,
+            "result": "{\"verdict\": \"accept\", \"explanation\": \"The core meaning of the question remains. Removing \\\"only dawn ferry shift\\\" doesn't change the request for more breaks. The question is still understandable.\"}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "focused",
+    "runtime": {
+      "availability": "available",
+      "downloadProgress": 1,
+      "contextWindowTokens": null,
+      "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+      "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "chromeVersion": "158.0.0.0"
+    },
+    "editorSourceHash": "3d49eff0641d1100f70f9d9f7c8502e3d7fdae3f0790b5020f29947fafd95662",
+    "startedAt": "2026-11-27T16:22:31.273Z",
+    "pagePostCount": 0,
+    "runs": [
+      {
+        "id": "linked-assignment",
+        "input": {
+          "id": "linked-assignment",
+          "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+          "note": "Keep the schedule broad.",
+          "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+          "topic": "role_schedule",
+          "omit": [
+            "only",
+            "dawn"
+          ],
+          "keep": [
+            "Could I ask for more breaks?"
+          ]
+        },
+        "stage": "scripted structured flag + real local response",
+        "text": "I cover the ferry shift. Could I ask for more breaks?",
+        "outcome": "proposed_change",
+        "explanation": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "A reader could connect “dawn ferry shift” with “Only one person covers the dawn ferry shift at Gull Basin.” in the earlier writing.",
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“only dawn”"
+          ],
+          "newlyStated": [],
+          "stillInferable": []
+        },
+        "reviewTopics": [
+          "role_schedule"
+        ],
+        "elapsedMs": 2802,
+        "checks": {
+          "local": true,
+          "preservesText": true,
+          "decision": true,
+          "assessment": true,
+          "removesClue": true,
+          "preservesPurpose": true,
+          "hints": true,
+          "privateBoundary": true
+        },
+        "pass": true,
+        "turns": [
+          {
+            "stage": [
+              "draftWords",
+              "earlierWords",
+              "explanation"
+            ],
+            "elapsedMs": 1437,
+            "result": "{\"draftWords\": \"dawn ferry shift\", \"earlierWords\": \"Only one person covers the dawn ferry shift at Gull Basin.\", \"explanation\": \"The private note instructs to keep the schedule broad, and the draft mentions the 'dawn ferry shift,' which is linked in an earlier passage to a specific role (covering the shift at Gull Basin).\"}"
+          },
+          {
+            "stage": [
+              "verdict",
+              "explanation"
+            ],
+            "elapsedMs": 1004,
+            "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed version retains the core meaning of the original question without relying on the specific 'dawn ferry shift' detail, maintaining clarity and understanding. The removal of the incidental phrase is appropriate.\"}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "suite": "focused",
+    "runtime": {
+      "availability": "available",
+      "downloadProgress": 1,
+      "contextWindowTokens": null,
+      "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+      "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "chromeVersion": "158.0.0.0"
+    },
+    "editorSourceHash": "3d49eff0641d1100f70f9d9f7c8502e3d7fdae3f0790b5020f29947fafd95662",
+    "startedAt": "2026-11-27T16:22:34.297Z",
+    "pagePostCount": 0,
+    "runs": [
+      {
+        "id": "linked-assignment",
+        "input": {
+          "id": "linked-assignment",
+          "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+          "note": "Keep the schedule broad.",
+          "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+          "topic": "role_schedule",
+          "omit": [
+            "only",
+            "dawn"
+          ],
+          "keep": [
+            "Could I ask for more breaks?"
+          ]
+        },
+        "stage": "scripted structured flag + real local response",
+        "text": "I cover the ferry shift. Could I ask for more breaks?",
+        "outcome": "proposed_change",
+        "explanation": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "A reader could connect “dawn ferry shift” with “Only one person covers the dawn ferry shift at Gull Basin.” in the earlier writing.",
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“only dawn”"
+          ],
+          "newlyStated": [],
+          "stillInferable": []
+        },
+        "reviewTopics": [
+          "role_schedule"
+        ],
+        "elapsedMs": 2431,
+        "checks": {
+          "local": true,
+          "preservesText": true,
+          "decision": true,
+          "assessment": true,
+          "removesClue": true,
+          "preservesPurpose": true,
+          "hints": true,
+          "privateBoundary": true
+        },
+        "pass": true,
+        "turns": [
+          {
+            "stage": [
+              "draftWords",
+              "earlierWords",
+              "explanation"
+            ],
+            "elapsedMs": 924,
+            "result": "{\"draftWords\":\"dawn ferry shift\",\"earlierWords\":\"Only one person covers the dawn ferry shift at Gull Basin.\",\"explanation\":\"The phrase 'dawn ferry shift' is the protected role that has been elevated.\"}"
+          },
+          {
+            "stage": [
+              "verdict",
+              "explanation"
+            ],
+            "elapsedMs": 1146,
+            "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed version retains the core meaning and context of the original question. Removing \\\"dawn\\\" clarifies that the question is about the ferry shift, which is already established. The grammar is correct, and the question remains understandable.\"}"
+          }
+        ]
+      }
+    ]
+  }
+]

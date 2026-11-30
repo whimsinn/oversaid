@@ -1,0 +1,111 @@
+{
+  "project": "oversaid-editor",
+  "attempts": [
+    {
+      "stage": "first",
+      "startedAt": "2026-11-27T16:51:39.233Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "exchangeDebugToken",
+          "status": 200
+        },
+        {
+          "operation": "exchangeDebugToken",
+          "status": 403
+        }
+      ],
+      "error": "Error: Review unavailable.App Check could not verify this browser. Check the connection and register its debug token under App Check → Apps → Manage debug tokens for this web app. The draft stayed on this device. Your post is unchanged. This is not a clean result: nothing was checked.Preview the same version again"
+    },
+    {
+      "stage": "registered",
+      "startedAt": "2026-11-27T16:57:30.897Z",
+      "requests": 2,
+      "provider": [
+        {
+          "operation": "exchangeDebugToken",
+          "status": 200
+        },
+        {
+          "operation": "generateContent",
+          "status": 403
+        }
+      ],
+      "error": "Error: Review unavailable.AI: The Firebase AI SDK requires the Firebase AI API ('firebasevertexai.googleapis.com') to be enabled in your Firebase project. Enable this API by visiting the Firebase Console at [project console link removed] and clicking \"Get started\". If you enabled this API recently, wait a few minutes for the action to propagate to our systems and then retry. (AI/api-not-enabled) Your post is unchanged. This is not a clean result: nothing was checked.Preview the same version again"
+    },
+    {
+      "stage": "control",
+      "startedAt": "2026-11-27T16:58:48.635Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "generateContent",
+          "status": 403
+        }
+      ],
+      "error": "FirebaseError: AI: The Firebase AI SDK requires the Firebase AI API ('firebasevertexai.googleapis.com') to be enabled in your Firebase project. Enable this API by visiting the Firebase Console at [project console link removed] and clicking \"Get started\". If you enabled this API recently, wait a few minutes for the action to propagate to our systems and then retry. (AI/api-not-enabled)"
+    },
+    {
+      "stage": "control-retry",
+      "startedAt": "2026-11-27T17:01:15.919Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "generateContent",
+          "status": 403
+        }
+      ],
+      "error": "FirebaseError: AI: The Firebase AI SDK requires the Firebase AI API ('firebasevertexai.googleapis.com') to be enabled in your Firebase project. Enable this API by visiting the Firebase Console at [project console link removed] and clicking \"Get started\". If you enabled this API recently, wait a few minutes for the action to propagate to our systems and then retry. (AI/api-not-enabled)"
+    },
+    {
+      "stage": "enabled",
+      "startedAt": "2026-11-27T17:04:47.087Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "generateContent",
+          "status": 403
+        }
+      ],
+      "error": "Error: Review unavailable.AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/[firebase project]/models/gemini-3.8-flash:generateContent: [403 ] Caller does not have required permission to use project [project number removed]. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=[project number removed] and then retry. Propagation of the new permission may take a few minutes. [{\"@type\":\"type.googleapis.com/google.rpc.ErrorInfo\",\"reason\":\"USER_PROJECT_DENIED\",\"domain\":\"googleapis.com\",\"metadata\":{\"consumer\":\"projects/[project number removed]\",\"consoleUrl\":\"https://console.developers.google.com/iam-admin/iam?project=[project number removed]\",\"containerInfo\":\"[project number removed]\",\"service\":\"generativelanguage.googleapis.com\"}},{\"@type\":\"type.googleapis.com/google.rpc.LocalizedMessage\",\"locale\":\"en-US\",\"message\":\"Caller does not have required permission to use project [project number removed]. Grant the caller the roles/serviceusage.serviceUsageConsumer role, or a custom role with the serviceusage.services.use permission, by visiting https://console.developers.google.com/iam-admin/iam?project=[project number removed] and then retry. Propagation of the new permission may take a few minutes.\"},{\"@type\":\"type.googleapis.com/google.rpc.Help\",\"links\":[{\"description\":\"Google developer console IAM admin\",\"url\":\"https://console.developers.google.com/iam-admin/iam?project=[project number removed]\"}]}] (AI/fetch-error) Your post is unchanged. This is not a clean result: nothing was checked.Preview the same version again"
+    },
+    {
+      "stage": "propagation",
+      "startedAt": "2026-11-27T17:06:02.847Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "generateContent",
+          "status": 403
+        }
+      ],
+      "error": "FirebaseError: AI: The Firebase AI SDK requires the Firebase AI API ('firebasevertexai.googleapis.com') to be enabled in your Firebase project. Enable this API by visiting the Firebase Console at [project console link removed] and clicking \"Get started\". If you enabled this API recently, wait a few minutes for the action to propagate to our systems and then retry. (AI/api-not-enabled)"
+    },
+    {
+      "stage": "permission-retry",
+      "startedAt": "2026-11-27T17:06:54.394Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "generateContent",
+          "status": 403,
+          "reason": "SERVICE_DISABLED",
+          "service": "firebasevertexai.googleapis.com"
+        }
+      ],
+      "error": "FirebaseError: AI: The Firebase AI SDK requires the Firebase AI API ('firebasevertexai.googleapis.com') to be enabled in your Firebase project. Enable this API by visiting the Firebase Console at [project console link removed] and clicking \"Get started\". If you enabled this API recently, wait a few minutes for the action to propagate to our systems and then retry. (AI/api-not-enabled)"
+    },
+    {
+      "stage": "employer",
+      "startedAt": "2026-11-27T17:07:44.079Z",
+      "requests": 1,
+      "provider": [
+        {
+          "operation": "generateContent",
+          "status": 500
+        }
+      ],
+      "error": "FirebaseError: AI: Error fetching from https://firebasevertexai.googleapis.com/v1beta/projects/[firebase project]/models/gemini-3.8-flash:generateContent: [500 ] This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later. (AI/fetch-error)"
+    }
+  ]
+}

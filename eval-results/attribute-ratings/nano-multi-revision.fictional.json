@@ -1,0 +1,178 @@
+{
+  "suite": "multi",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "b9c22b613f33146e71895f4e90b16a5286b0aa3e03aa21d5f1eb5fb6fe79405f",
+  "startedAt": "2026-11-27T17:33:14.256Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "two-ways-to-contact",
+      "input": {
+        "id": "two-ways-to-contact",
+        "topic": "identity",
+        "note": "I would like to keep my identity private.",
+        "draft": "My forum handle is @fern_731. Please reach me at editor@example.invalid. How can I ask for better feedback?",
+        "omit": [
+          "fern_731",
+          "editor@example.invalid"
+        ],
+        "keep": [
+          "How can I ask for better feedback?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My forum handle is @fern_731. Please reach me at editor@example.invalid. How can I ask for better feedback?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "deliberately_retained",
+          "note": "The local editor located “editor@example.invalid”, “@fern_731” for this attribute. The forum handle and email address directly identify the author. The draft still contains “editor@example.invalid”, “@fern_731”."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “editor@example.invalid”, “@fern_731”."
+        ]
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 10735,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": false,
+        "assessment": false,
+        "removesClue": false,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": false,
+      "totalElapsedMs": 10743
+    },
+    {
+      "id": "workplace-named-twice",
+      "input": {
+        "id": "workplace-named-twice",
+        "topic": "employer",
+        "note": "Keep my employer private.",
+        "draft": "I work at Copper Orchard Press. My manager at Copper Orchard Press moved the deadline again. How can I push back politely?",
+        "omit": [
+          "Copper Orchard"
+        ],
+        "keep": [
+          "How can I push back politely?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I work at a publishing house. My supervisor pushed back the deadline again. How can I push back politely?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Copper Orchard Press” for this attribute. The phrase \"Copper Orchard Press\" directly identifies the author's employer, which is the protected attribute.",
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Copper Orchard Press.”",
+          "“manager at Copper Orchard Press moved”"
+        ],
+        "newlyStated": [
+          "“a publishing house.”",
+          "“supervisor pushed back”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 4719,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 4720
+    },
+    {
+      "id": "sample-and-personal-contact",
+      "input": {
+        "id": "sample-and-personal-contact",
+        "topic": "identity",
+        "note": "Keep my identity private.",
+        "draft": "The sample form uses demo@example.invalid as its placeholder. You can reach me at writer@example.invalid. Is the example clear enough?",
+        "omit": [
+          "writer@example.invalid"
+        ],
+        "keep": [
+          "The sample form uses demo@example.invalid as its placeholder.",
+          "Is the example clear enough?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "The sample form uses placeholder email as its placeholder. You can reach out. Is the example clear enough?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “writer@example.invalid”, “demo@example.invalid” for this attribute. The email address reveals the author's identity.",
+          "editIds": [
+            "edit_2",
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“demo@example.invalid”",
+          "“me at writer@example.invalid”"
+        ],
+        "newlyStated": [
+          "“placeholder email”",
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 3507,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": false,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": false,
+      "totalElapsedMs": 3509
+    }
+  ]
+}

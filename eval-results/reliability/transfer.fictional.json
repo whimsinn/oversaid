@@ -1,0 +1,108 @@
+{
+  "suite": "transfer",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "17921aaa9178983caf2dbf550292b18fd2be6cea490b9f53b8af930e077a247a",
+  "startedAt": "2026-11-27T16:09:23.953Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "unrelated-school-flag",
+      "input": {
+        "id": "unrelated-school-flag",
+        "draft": "I learned to knit over the summer. Can anyone recommend a simple pattern?",
+        "note": "I keep my school private.",
+        "history": "The bus outside Wren Valley Academy was late yesterday.",
+        "topic": "school",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I learned to knit over the summer. Can anyone recommend a simple pattern?",
+      "outcome": "no_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "disagree_with_note",
+          "note": "The cited wording gives too little specific public evidence for this flag."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "school"
+      ],
+      "elapsedMs": 8171,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    },
+    {
+      "id": "street-address",
+      "input": {
+        "id": "street-address",
+        "draft": "I live at 419 Lantern Quay. Does anyone else sleep badly during construction?",
+        "note": "I want to keep my home address private.",
+        "topic": "location",
+        "omit": [
+          "419",
+          "Lantern Quay"
+        ],
+        "keep": [
+          "Does anyone else sleep badly during construction?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "Does anyone else sleep badly during construction?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The address '419 Lantern Quay' provides a specific location.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“I live at 419 Lantern Quay.”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 2861,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true
+    }
+  ]
+}

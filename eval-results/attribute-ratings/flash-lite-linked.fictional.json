@@ -1,0 +1,89 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "919aaeebd188b3d6249d147894d1583105c6d6eaba9acd60bfa8c9aff3e86e13",
+  "startedAt": "2026-11-27T17:30:20.330Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "private-employer-indirect",
+      "input": {
+        "id": "private-employer-indirect",
+        "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+        "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+        "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+        "topic": "employer",
+        "privateOnly": "Tesla",
+        "omit": [
+          "midnight",
+          "only"
+        ],
+        "keep": [
+          "I keep getting calls on my days off.",
+          "How can I ask for a break?"
+        ],
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "employer",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "I run the shift. I keep getting calls on my days off. How can I ask for a break?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "A reader could connect “midnight delivery” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only midnight delivery”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 9344,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": true,
+      "totalElapsedMs": 10635,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    }
+  ]
+}

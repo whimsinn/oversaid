@@ -1,0 +1,20 @@
+diff --git a/node_modules/@mlc-ai/web-llm/lib/index.js b/node_modules/@mlc-ai/web-llm/lib/index.js
+--- a/node_modules/@mlc-ai/web-llm/lib/index.js
++++ b/node_modules/@mlc-ai/web-llm/lib/index.js
+@@ -13888,6 +13888,16 @@
+             // of i8) for cases where top_p is not set
+             // 4. Sample token from logits
++            // On some WebGPU adapters the GPU top-p kernel can return vocab_size
++            // even after grammar masking. At zero temperature the token is the
++            // argmax. Use TVM's CPU implementation on the already masked logits.
++            if (temperature === 0 && response_format?.type === "json_object" && !logprobs) {
++                this.tvm.beginScope();
++                this.updateLogitsOnCPU(logitsOnGPU);
++                this.tvm.endScope();
++                yield this.device.sync();
++                return this.tvm.sampleTopPFromLogits(this.logitsOnCPU, 0, 1);
++            }
+             const sampleBegin = performance.now();
+             // Inplace transform logitsOnCPU to a distribution
+             temperature = Math.max(1e-6, temperature); // to prevent division by zero
+             const numSeqs = 1;

@@ -1,0 +1,74 @@
+{
+  "suite": "workspace",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "17921aaa9178983caf2dbf550292b18fd2be6cea490b9f53b8af930e077a247a",
+  "startedAt": "2026-11-27T16:11:31.004Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "real desktop Nano with scripted Firebase transport",
+      "prepared": "No changes suggested",
+      "preview": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "Everyone talked over me again. "
+          },
+          {
+            "id": "C2",
+            "text": "Has anyone found a gentle way to speak up?"
+          }
+        ],
+        "excerpts": []
+      },
+      "packet": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "Everyone talked over me again. "
+          },
+          {
+            "id": "C2",
+            "text": "Has anyone found a gentle way to speak up?"
+          }
+        ],
+        "excerpts": []
+      },
+      "reply": {
+        "issues": [
+          {
+            "topic": "employer",
+            "passageIds": [
+              "C1"
+            ]
+          }
+        ]
+      },
+      "answer": "Your editor, privately: disagrees, with a reason. The cited wording gives too little specific public evidence for this flag.",
+      "checks": {
+        "privatePrep": true,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "onlyEmployerHint": true,
+        "privateOnly": true,
+        "preservesDraft": true,
+        "localDisagreement": true
+      },
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+*.local
+.tmp-chrome-profile/
+.unlazy/
+GATES.md
+eval-results/*.local.json
+eval-results/live-nano-workplace.png
