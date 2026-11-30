@@ -184,6 +184,12 @@ function hasPublicAudience(record: Record<string, unknown>): boolean {
     id === 'https://www.w3.org/ns/activitystreams#Public' || id === 'as:Public' || id === 'Public');
 }
 
+function isRepost(tweet: Record<string, unknown>, text: string): boolean {
+  return Boolean(tweet.retweeted_status || tweet.retweeted_status_id || tweet.retweeted_status_id_str) ||
+    (Array.isArray(tweet.referenced_tweets) && tweet.referenced_tweets.some(ref => ref?.type === 'retweeted')) ||
+    /^\s*RT\s+@[\w]+:/i.test(text);
+}
+
 function tryParseJsonImport(rawText: string): BulkImportResult | null {
   let candidate = rawText.trim();
   // Handle X / Twitter archive `window.YTD.tweets.part0 = [...]` wrapper.
@@ -285,6 +291,7 @@ function parseJsonArray(arr: unknown[], isTwitterJs: boolean): BulkImportResult 
   let detectedFormat: BulkImportResult['format'] = isTwitterJs ? 'twitter' : 'json';
   const rows: Array<{ text: string; date?: unknown; label?: string; selected?: boolean }> = [];
   let skippedAudience = 0;
+  let skippedReposts = 0;
 
   for (const item of arr) {
     if (typeof item === 'string') {
@@ -301,10 +308,13 @@ function parseJsonArray(arr: unknown[], isTwitterJs: boolean): BulkImportResult 
     }
 
     // Twitter / X archive item: { tweet: { full_text, created_at } }
-    if (rec.tweet && typeof rec.tweet === 'object' && !Array.isArray(rec.tweet)) {
+    const nestedTweet = rec.tweet && typeof rec.tweet === 'object' && !Array.isArray(rec.tweet);
+    if (nestedTweet || isTwitterJs || 'referenced_tweets' in rec || 'retweeted_status' in rec || 'retweeted_status_id' in rec ||
+        'retweeted_status_id_str' in rec || (typeof rec.full_text === 'string' && isRepost(rec, rec.full_text))) {
       detectedFormat = 'twitter';
-      const tw = rec.tweet as Record<string, unknown>;
+      const tw = nestedTweet ? rec.tweet as Record<string, unknown> : rec;
       const text = typeof tw.full_text === 'string' ? tw.full_text : typeof tw.text === 'string' ? tw.text : '';
+      if (isRepost(tw, text)) { skippedReposts++; continue; }
       rows.push({ text, date: tw.created_at, label: 'Post' });
       continue;
     }
@@ -337,7 +347,9 @@ function parseJsonArray(arr: unknown[], isTwitterJs: boolean): BulkImportResult 
   }
 
   const result = finalizeItems(rows, detectedFormat);
-  return skippedAudience ? { ...result, notice: `Skipped ${skippedAudience} without a public audience.` } : result;
+  const notice = [skippedAudience && `Skipped ${skippedAudience} without a public audience.`,
+    skippedReposts && `Skipped ${skippedReposts} ${skippedReposts === 1 ? 'repost' : 'reposts'}.`].filter(Boolean).join(' ');
+  return notice ? { ...result, notice } : result;
 }
 
 function tryParseCsvImport(rawText: string, filename = ''): BulkImportResult | null {

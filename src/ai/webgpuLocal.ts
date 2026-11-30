@@ -10,8 +10,8 @@ import { waitWithSignal } from './abort';
  */
 
 export const WEBGPU_MODEL_OPTIONS = [
-  { id: 'Qwen3.5-9B-q4f16_1-MLC', label: 'Qwen 3.5 9B', vramGb: 6.3, downloadGb: 5 },
   { id: 'Qwen3.5-4B-q4f16_1-MLC', label: 'Qwen 3.5 4B', vramGb: 3.8, downloadGb: 2.4 },
+  { id: 'Qwen3.5-9B-q4f16_1-MLC', label: 'Qwen 3.5 9B', vramGb: 6.3, downloadGb: 5 },
   { id: 'gemma-4-E2B-it-q4f32_1-MLC', label: 'Gemma 4 E2B', vramGb: 3.8, downloadGb: 2.8 },
 ] as const;
 
@@ -31,30 +31,6 @@ export function getConfiguredWebGpuModelId(): string {
     ? 'gemma-4-E2B-it-q4f32_1-MLC'
     : configured;
   return WEBGPU_MODEL_OPTIONS.find(model => model.id === override)?.id ?? DEFAULT_WEBGPU_MODEL_ID;
-}
-
-/**
- * Inspects the local WebGPU adapter's buffer ceiling to advise a memory-safe default model
- * without allocating GPU weights. Falls back cleanly to the configured default if unavailable.
- */
-export async function recommendWebGpuModelId(): Promise<string> {
-  const configured = String(import.meta.env.VITE_WEBGPU_LOCAL_MODEL ?? '').trim();
-  if (configured) return getConfiguredWebGpuModelId();
-  if (typeof navigator === 'undefined') return DEFAULT_WEBGPU_MODEL_ID;
-  const gpu = (navigator as unknown as {
-    gpu?: { requestAdapter?: () => Promise<{ limits?: { maxBufferSize?: number } } | null> };
-  }).gpu;
-  if (!gpu || typeof gpu.requestAdapter !== 'function') return DEFAULT_WEBGPU_MODEL_ID;
-  try {
-    const adapter = await gpu.requestAdapter();
-    const maxBuffer = adapter?.limits?.maxBufferSize;
-    if (typeof maxBuffer === 'number' && maxBuffer > 0 && maxBuffer < 1_073_741_824) {
-      return 'Qwen3.5-4B-q4f16_1-MLC';
-    }
-  } catch {
-    // ignore probe errors
-  }
-  return DEFAULT_WEBGPU_MODEL_ID;
 }
 
 export function formatWebGpuModelName(modelId = getConfiguredWebGpuModelId()): string {

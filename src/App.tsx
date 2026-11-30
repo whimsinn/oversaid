@@ -42,7 +42,6 @@ import {
 import {
   formatWebGpuModelName,
   getConfiguredWebGpuModelId,
-  recommendWebGpuModelId,
   WEBGPU_MODEL_OPTIONS,
 } from './ai/webgpuLocal';
 import { hasRehearsal, hasRehearsedReading, rehearseCloud, rehearseLocal, REHEARSAL_MODEL } from './rehearsal';
@@ -60,7 +59,7 @@ import { AccountPages } from './ui/AccountPages';
 import { useWorkspaceHistory } from './ui/useWorkspaceHistory';
 import { DriveWriter } from './storage/driveWriter';
 import { clearSignInReturn, saveSignInReturn, type SignInReturn, type OutgoingStage } from './storage/signInReturn';
-import { finishedRunSummary, historyEnabled, historyScope, saveFinishedRun, type SavedRun } from './storage/runHistory';
+import { finishedRunSummary, recentAccountRuns, historyEnabled, historyScope, saveFinishedRun, type SavedRun } from './storage/runHistory';
 import { AliasMenu } from './ui/AliasMenu';
 import { ConcernsPanel } from './ui/ConcernsPanel';
 import { PostsPanel } from './ui/PostsPanel';
@@ -540,14 +539,7 @@ export function App({ signInReturn = null }: { signInReturn?: SignInReturn | nul
   const copyTimer = useRef<number | null>(null);
 
   useEffect(() => {
-    void checkLocalRuntimeStatus().then((status) => {
-      setLocalRuntime(status);
-      if (status.engine === 'webgpu' && !status.modelId) {
-        void recommendWebGpuModelId().then((recommended) => {
-          setSelectedWebGpuModel((prev) => (prev === getConfiguredWebGpuModelId() ? recommended : prev));
-        });
-      }
-    });
+    void checkLocalRuntimeStatus().then(setLocalRuntime);
   }, []);
 
   useEffect(() => {
@@ -643,14 +635,9 @@ export function App({ signInReturn = null }: { signInReturn?: SignInReturn | nul
   const isExample = state.exampleTag !== null;
   const scripted = isExample ? FICTIONAL_EXAMPLES.find((e) => e.id === state.exampleTag?.id) : undefined;
 
-  const occupied = Boolean(
-    draft.trim().length > 0 ||
-      state.excerpts.length > 0 ||
-      privateCount > 0 ||
-      state.pins.length > 0 ||
-      state.receipts.length > 0 ||
-      state.candidateHistory.length > 0,
-  );
+  const draftOccupied = Boolean(hasDraft || privateCount || state.pins.length || state.candidateHistory.length ||
+    state.activeLocalJob || state.activeCloudJob || proposal || stage);
+  const occupied = draftOccupied || state.excerpts.length > 0 || state.receipts.length > 0;
 
   const exampleContextMatches = Boolean(
     scripted &&
@@ -824,7 +811,7 @@ export function App({ signInReturn = null }: { signInReturn?: SignInReturn | nul
             if (accountUid.current !== driveSession.uid) return;
             const summary = finishedRunSummary(result);
             setDriveLibrary(lib => lib && lib.saveRuns !== false
-              ? { ...lib, runs: [...(lib.runs ?? []), summary], updatedAt: new Date().toISOString() }
+              ? { ...lib, runs: recentAccountRuns([summary, ...(lib.runs ?? [])]), updatedAt: new Date().toISOString() }
               : lib);
           } else saveFinishedRun(runScope, result);
         } catch {
@@ -1140,7 +1127,9 @@ export function App({ signInReturn = null }: { signInReturn?: SignInReturn | nul
   };
 
   const requestClear = (focusAfter = false) => {
-    if (occupied) {
+    const unfinishedEntry = postEntry.current?.singleText || postEntry.current?.pasteText ||
+      concernEntry.current?.newLine || concernEntry.current?.newKeepOut;
+    if (unfinishedEntry || (focusAfter ? draftOccupied : occupied)) {
       setReplacement(focusAfter ? 'blank' : 'clear');
     } else {
       clear(focusAfter);

@@ -1526,7 +1526,7 @@
 
 .ws-under select {
   border: 1px solid var(--ws-edge);
-  background: var(--ws-well);
+  background: var(--ws-pop);
   color: var(--ws-ink);
   border-radius: 6px;
   font-size: 12px;

@@ -948,6 +948,11 @@ input:focus-visible {
   margin-inline-start: 8px;
 }
 
+select option, select optgroup {
+  color: var(--ink);
+  background-color: var(--surface-2);
+}
+
 .local-model-setup select {
   font: inherit;
   color: var(--ink);

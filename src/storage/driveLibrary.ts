@@ -13,7 +13,7 @@ import {
 } from 'firebase/auth';
 import { isCloudConfigPresent, readFirebaseEnvConfig } from '../ai/firebaseClient';
 import { LIMITS, type Excerpt } from '../domain/types';
-import { isSavedRun, type SavedRun } from './runHistory';
+import { isSavedRun, recentAccountRuns, type SavedRun } from './runHistory';
 import { mergeAccountChanges } from './mergeAccount';
 
 export const DRIVE_APPDATA_SCOPE = 'https://www.googleapis.com/auth/drive.appdata';
@@ -245,11 +245,9 @@ export function parseLibraryJson(raw: unknown, accountFile = false): OversaidDri
     typeof obj.activeAliasId === 'string' && aliases.some((a) => a.id === obj.activeAliasId)
       ? obj.activeAliasId
       : aliases[0]!.id;
-  if (accountFile && obj.runs !== undefined && (!Array.isArray(obj.runs) || !obj.runs.every(r => isSavedRun(r)))) {
-    throw new Error('The account run history could not be read. Your Drive file has been left intact.');
-  }
   return {
-    ...(accountFile && Array.isArray(obj.runs) ? { runs: obj.runs as SavedRun[] } : {}),
+    ...(accountFile && Array.isArray(obj.runs)
+      ? { runs: recentAccountRuns(obj.runs.filter(run => isSavedRun(run))) } : {}),
     ...(accountFile && typeof obj.saveRuns === 'boolean' ? { saveRuns: obj.saveRuns } : {}),
     version: 1,
     activeAliasId,

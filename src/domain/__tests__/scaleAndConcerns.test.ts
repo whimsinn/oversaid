@@ -135,6 +135,14 @@ describe('Multi-concern parsing, bulk archive import, and 800-post on-device ret
     );
     expect(twitter.format).toBe('twitter');
     expect(twitter.items[0]!.suppliedDate).toBe('2025-11-12');
+    const xArchive = parseBulkExcerpts(JSON.stringify([
+      { tweet: { full_text: 'RT @source: The original author wrote this.' } },
+      { text: 'Another repost', referenced_tweets: [{ type: 'retweeted' }] },
+      { tweet: { full_text: 'My own comment on a quote.', is_quote_status: true } },
+      { tweet: { full_text: '@source My own reply.', in_reply_to_status_id_str: '1' } },
+    ]));
+    expect(xArchive.items.map(item => item.text)).toEqual(['My own comment on a quote.', '@source My own reply.']);
+    expect(xArchive.notice).toBe('Skipped 2 reposts.');
 
     const csv = parseBulkExcerpts(
       'date,text\n2025-05-02,"Bought a $9 iced coffee, in Midtown"\n2025-09-30,"F train under the river"\n',

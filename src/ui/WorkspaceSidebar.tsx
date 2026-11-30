@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Archive, Plus, Search } from 'lucide-react';
-import { deleteSavedRuns, setHistoryEnabled } from '../storage/runHistory';
+import { ACCOUNT_RUN_LIMIT, deleteSavedRuns, recentAccountRuns, setHistoryEnabled } from '../storage/runHistory';
 import type { OversaidDriveLibrary } from '../storage/driveLibrary';
 import type { useWorkspaceHistory } from './useWorkspaceHistory';
 import { AccountMenu, accountName, type AccountIdentity, type AccountPage, type DriveSyncState } from './AccountMenu';
@@ -55,7 +55,8 @@ export function WorkspaceSidebar(p: Props) {
   const active = rows.find(row => row.id === selected);
   const filtered = rows.filter(row => (row.title + ' ' + (row.saved?.alias ?? '')).toLowerCase().includes(query.trim().toLowerCase()));
   const savedCount = rows.filter(row => row.saved).length;
-  const legacy = local.runs.filter(r => !p.library?.runs?.some(s => s.id === r.id));
+  const mergedRuns = recentAccountRuns([...(p.library?.runs ?? []), ...local.runs]);
+  const legacy = mergedRuns.filter(r => !p.library?.runs?.some(s => s.id === r.id));
 
   function changeSaving(value: boolean) {
     if (connected) { p.onHistoryChange({ saveRuns: value }); return; }
@@ -127,10 +128,10 @@ export function WorkspaceSidebar(p: Props) {
       <section className="settings-group"><h3>Run history</h3>
         <label className="setting-check"><input type="checkbox" checked={keepRuns} onChange={e => changeSaving(e.target.checked)} />
           {connected ? 'Save finished runs to Google Drive' : 'Save future Gemini reviews in this browser'}</label>
-        <p>Saved runs include the approved post and ratings. Private notes stay in the editor.</p>
+        <p>{connected ? `Drive keeps your latest ${ACCOUNT_RUN_LIMIT} saved runs. ` : ''}Saved runs include the approved post and ratings. Private notes stay in the editor.</p>
         {(storageError || local.error) && <p role="alert">{storageError || local.error}</p>}
         {local.unreadable > 0 && <p>{local.unreadable} unreadable history entries.</p>}
-        {connected && legacy.length > 0 && <button className="quiet" onClick={() => p.onHistoryChange({ runs: [...(p.library?.runs ?? []), ...legacy] })}>Copy {legacy.length} older browser runs to Drive</button>}
+        {connected && legacy.length > 0 && <button className="quiet" onClick={() => p.onHistoryChange({ runs: mergedRuns })}>Copy {legacy.length} older browser runs to Drive</button>}
         {(savedCount > 0 || local.unreadable > 0) && (confirmDelete ? <div><p>Delete all saved runs {connected ? 'from this account' : 'in this browser'}?</p>
           <div className="row"><button className="btn" onClick={() => setConfirmDelete(false)}>Keep runs</button><button className="quiet" onClick={() => remove()}>Delete all runs</button></div></div> :
           <button className="quiet run-delete" onClick={() => setConfirmDelete(true)}>Delete saved history</button>)}

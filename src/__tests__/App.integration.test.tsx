@@ -196,6 +196,11 @@ describe('Oversaid m17 workspace', () => {
     await user.click(screen.getByRole('button', { name: 'Close' }));
     await user.clear(screen.getByRole('searchbox', { name: 'Search earlier posts' }));
     expect(screen.getByRole('button', { name: /Evening walk/ })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /^Done/ }));
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    await user.click(screen.getByRole('button', { name: 'New draft' }));
+    expect(screen.queryByRole('dialog', { name: 'Start a new draft?' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Earlier posts (1)' })).toBeInTheDocument();
   });
 
   it('allows an explicitly approved cloud review after local preparation fails', async () => {
@@ -1219,7 +1224,7 @@ describe('Oversaid m17 workspace', () => {
     render(<App />);
     await user.click(screen.getByRole('button', { name: 'Open the fictional example' }));
     const selector = await screen.findByRole('combobox', { name: 'Local model' });
-    expect(selector).toHaveValue(qwen);
+    expect(selector).toHaveValue('Qwen3.5-4B-q4f16_1-MLC');
     await user.selectOptions(selector, gemma);
     await user.click(screen.getByRole('button', { name: /Download local model/i }));
     expect(downloadModel).toHaveBeenCalledWith(expect.any(Function), gemma);

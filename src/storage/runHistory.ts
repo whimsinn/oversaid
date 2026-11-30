@@ -11,6 +11,18 @@ export interface SavedRun {
   ratings: { topic: ReviewTopic; level: AttributeLevel }[];
 }
 
+export const ACCOUNT_RUN_LIMIT = 300;
+
+export function recentAccountRuns(runs: readonly SavedRun[]): SavedRun[] {
+  const ordered = [...runs].sort((a, b) => Date.parse(b.sentAt) - Date.parse(a.sentAt) || a.id.localeCompare(b.id));
+  const ids = new Set<string>();
+  return ordered.filter(run => {
+    if (ids.has(run.id) || ids.size >= ACCOUNT_RUN_LIMIT) return false;
+    ids.add(run.id);
+    return true;
+  });
+}
+
 // One key per run lets concurrent tabs append without rewriting each other's records.
 export function historyScope(uid?: string): string {
   return 'oversaid.history.v1.' + (uid ? 'account:' + encodeURIComponent(uid) : 'guest') + '/';

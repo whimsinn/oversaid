@@ -7,7 +7,6 @@ import {
   generateWebGpuTurn,
   getConfiguredWebGpuModelId,
   isWebGpuEngineReady,
-  recommendWebGpuModelId,
   WebGpuDeviceError,
 } from '../webgpuLocal';
 
@@ -28,7 +27,7 @@ describe('Cross-browser WebGPU local engine fallback', () => {
     vi.stubEnv('VITE_WEBGPU_LOCAL_MODEL', 'gemma-4-E2B-it-q4f16_1-MLC');
     expect(getConfiguredWebGpuModelId()).toBe('gemma-4-E2B-it-q4f32_1-MLC');
     vi.stubEnv('VITE_WEBGPU_LOCAL_MODEL', 'Qwen2.5-1.5B-Instruct-q4f16_1-MLC');
-    expect(getConfiguredWebGpuModelId()).toBe('Qwen3.5-9B-q4f16_1-MLC');
+    expect(getConfiguredWebGpuModelId()).toBe('Qwen3.5-4B-q4f16_1-MLC');
   });
 
   it('passes JSON schema response_format locally, strips thinking tags, and honors AbortSignal', async () => {
@@ -118,18 +117,5 @@ describe('Cross-browser WebGPU local engine fallback', () => {
     expect(hungInterrupt).toHaveBeenCalled();
     expect(isWebGpuEngineReady()).toBe(false);
 
-    // Low maxBufferSize adapter recommends 4B model automatically
-    const originalGpu = (navigator as unknown as { gpu?: unknown }).gpu;
-    Object.defineProperty(navigator, 'gpu', {
-      configurable: true,
-      value: {
-        requestAdapter: vi.fn().mockResolvedValue({ limits: { maxBufferSize: 512 * 1024 * 1024 } }),
-      },
-    });
-    try {
-      expect(await recommendWebGpuModelId()).toBe('Qwen3.5-4B-q4f16_1-MLC');
-    } finally {
-      Object.defineProperty(navigator, 'gpu', { configurable: true, value: originalGpu });
-    }
   });
 });

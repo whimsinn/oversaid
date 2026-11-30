@@ -1,3 +1,4 @@
+import { recentAccountRuns } from './runHistory';
 import type { AliasNotebook, OversaidDriveLibrary, SavedWriting } from './driveLibrary';
 
 function mergeItems<T extends { readonly id: string }>(base: readonly T[], local: readonly T[], remote: readonly T[],
@@ -38,7 +39,7 @@ export function mergeAccountChanges(base: OversaidDriveLibrary, local: OversaidD
   const chosen = base.activeAliasId === local.activeAliasId ? remote.activeAliasId : local.activeAliasId;
   return {
     ...remote, aliases, activeAliasId: aliases.some(a => a.id === chosen) ? chosen : aliases[0]!.id,
-    runs: mergeItems(base.runs ?? [], local.runs ?? [], remote.runs ?? [], different),
+    runs: recentAccountRuns(mergeItems(base.runs ?? [], local.runs ?? [], remote.runs ?? [], different)),
     saveRuns: local.saveRuns !== base.saveRuns ? local.saveRuns : remote.saveRuns,
     updatedAt: local.updatedAt,
   };

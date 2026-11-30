@@ -1,5 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { DriveWriter } from '../driveWriter';
+import { ACCOUNT_RUN_LIMIT } from '../runHistory';
+import { mergeAccountChanges } from '../mergeAccount';
 import {
   addAliasToLibrary,
   aliasToExcerpts,
@@ -15,6 +17,19 @@ import {
 } from '../driveLibrary';
 
 describe('Google Drive appDataFolder alias library', () => {
+  it('loads the archive despite damaged runs and retains the newest account runs across device merges', () => {
+    const base = addAliasToLibrary(createDefaultLibrary(), 'Pen name');
+    const run = (i: number) => ({ id: String(i), alias: 'Pen name', sentAt: new Date(1000 * i).toISOString(),
+      version: 1, post: 'Approved', earlierPostCount: 1, status: 'received' as const, ratings: [] });
+    const runs = Array.from({ length: ACCOUNT_RUN_LIMIT + 2 }, (_, i) => run(i));
+    const archive = parseLibraryJson({ ...base, runs: [...runs, null, { id: 'damaged' }] }, true);
+    expect(archive.aliases).toEqual(base.aliases);
+    expect(archive.runs).toEqual(runs.slice(2).reverse());
+    const next = run(ACCOUNT_RUN_LIMIT + 2);
+    const merged = mergeAccountChanges(base, { ...base, runs: [next] }, archive);
+    expect(merged.runs).toEqual([next, ...runs.slice(3).reverse()]);
+    expect(parseLibraryJson({ ...base, runs: {} }, true).aliases).toEqual(base.aliases);
+  });
   it('retries a conflicting device update and preserves its runs and writings', async () => {
     const base = createDefaultLibrary();
     const local = updateAliasWritings(base, base.activeAliasId, [{

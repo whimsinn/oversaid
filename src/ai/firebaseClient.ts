@@ -159,7 +159,7 @@ export async function getApprovedCloudAI(signal?: AbortSignal): Promise<{
       : 'Google could not verify this browser. Your draft stayed on this device. Check your connection and try again, or open Get help in the account menu.');
   }
   signal?.throwIfAborted();
-  cachedCloudAI ??= getAI(cloudApp, { backend: new GoogleAIBackend() });
+  cachedCloudAI ??= getAI(cloudApp, { backend: new GoogleAIBackend(), useLimitedUseAppCheckTokens: true });
   return { ai: cachedCloudAI, config };
 }
 
