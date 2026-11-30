@@ -1,8 +1,50 @@
 # Oversaid
 
-Oversaid helps people writing under a pseudonym see what a reader might infer by combining their new post with earlier public writing. It runs on fictional examples without an account. The live workflow uses an on-device editor and an optional cloud reader.
+**Keep your point. Choose what you reveal.**
 
-## Use the workspace
+[![Oversaid](./docs/oversaid.png)](https://oversaid-editor.web.app/)
+
+**[Try it live](https://oversaid-editor.web.app/)** · desktop Chrome · no account needed · MIT licensed
+
+A post that feels anonymous on its own can identify its writer when someone reads it next to months of earlier posts. Oversaid is a writing workspace for people who post under a pseudonym. It shows what a stranger could infer from a new post plus the earlier ones, and suggests the smallest edit that removes the clue while keeping the point of the post.
+
+Built for the Firebase Hybrid AI Hackathon.
+
+## How it works
+
+1. **Write your post** and, if you like, add earlier posts from the same alias.
+2. **Prepare locally.** Tell the on-device editor what you want kept private. That note stays in the tab.
+3. **Ask an outside reader.** You preview exactly what will be sent and approve it. Gemini reads it the way a stranger would and cites the phrases that link the posts.
+4. **Copy your version.** The on-device editor proposes a small edit. Compare before and after, then copy the post you want. Oversaid never posts for you.
+
+## Hybrid AI with Firebase AI Logic
+
+| | On the device | In the cloud |
+|---|---|---|
+| **Model** | Gemini Nano through Chrome's Prompt API, called with the Firebase AI Logic Web SDK | Gemini through Firebase AI Logic, protected by Firebase App Check |
+| **Reads** | The draft, your private note and keep-out list, your earlier posts | Only the post you approved, the earlier posts you included and the review topics |
+| **Does** | Prepares the post, ranks earlier posts, writes and checks the suggested edit | Rates each topic and cites the passages a reader could connect |
+
+Your private note and keep-out list never leave the device. Nothing is sent to the cloud reader until you approve the preview. In browsers without Gemini Nano, a WebGPU model can run the local editor instead.
+
+## Try it
+
+1. Open [oversaid-editor.web.app](https://oversaid-editor.web.app/) in desktop Chrome.
+2. Choose **Open the fictional example**. If Chrome offers **Download local model**, let it finish.
+3. Choose **Check**, look over the preview, then **Send**.
+
+## Run it locally
+
+```bash
+npm ci
+npm run dev
+```
+
+The local editor works without any configuration. The cloud reader needs a Firebase project, described under [Requirements and setup](#requirements-and-setup). Built with React, TypeScript, Vite and the Firebase Web SDK.
+
+---
+
+## Using the workspace
 
 1. Choose **Write a post** or **Open the fictional example**. Write the post, then add what you want to keep private. You can keep specific words, name phrases to leave out and add earlier posts under the same alias.
 2. Under the draft, choose **Import earlier posts** (or **Earlier posts** with a count) to add one post, paste several separated by blank lines, or import a file. Extract compressed archives first. Choose **Check** or press Ctrl+Enter (Command+Enter on Mac). When available, the local model prepares the post. Review any suggested wording. With a configured cloud reader you can also preview a manually edited post.
@@ -17,7 +59,7 @@ Open **Guest** at the foot of the sidebar and choose **Sign in with Google**. Yo
 
 For a separate installation, enable Google as a Firebase Authentication provider, authorize the site’s domain, enable the Google Drive API in the same Cloud project and provide the Firebase web app settings below. Oversaid requests the Drive app-data folder scope. A new browser session may ask for Google authorization again.
 
-## Requirements & Hardware Setup
+## Requirements and setup
 
 ### Browser & On-Device Gemini Nano (Chrome Prompt API)
 1. **Desktop Chrome** with Built-in AI / Prompt API (`window.LanguageModel`) support.
@@ -36,7 +78,7 @@ For a separate installation, enable Google as a Firebase Authentication provider
 
 ---
 
-## Development & Verification
+## Development and verification
 
 Use Node.js 24.15 or newer in the 24.x LTS line and npm.
 
@@ -72,7 +114,7 @@ node scripts/nano-reliability.mjs https://YOUR_REGISTERED_SITE/ 9437 hosted-revi
 
 ---
 
-## Technical Verification Notes (`firebase@13.4.0` / `@firebase/ai@3.1.0`)
+## SDK notes (`firebase@13.4.0` / `@firebase/ai@3.1.0`)
 
 During implementation we inspected `@firebase/ai@3.1.0` directly and accounted for four concrete SDK behaviors:
 1. **Strict local isolation guard:** In `@firebase/ai@3.1.0`, if `window.LanguageModel` is absent, `chromeAdapterFactory` returns `undefined` and `callCloudOrDevice` falls back to `inCloudCall()` even when `mode` is `ONLY_ON_DEVICE`. Oversaid prevents this at two layers: (a) an explicit pre-flight availability guard that throws `LocalUnavailableError` before calling `generateContent`, and (b) a dedicated isolated `FirebaseApp` (`alias-on-device-isolated`) holding no real API key or cloud route for all `ONLY_ON_DEVICE` operations.
