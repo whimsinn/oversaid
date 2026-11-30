@@ -4,7 +4,8 @@ import { buildCloudReviewPayload, estimateSendChars, fitSendBudget } from '../do
 import { localTopicHeading } from '../domain/concerns';
 import { formatCompactDate } from '../domain/relevance';
 import {
-  CLOUD_MODEL_OPTIONS,
+  CLOUD_MODEL_LABEL,
+  cloudThinkingForPostCount,
   LIMITS,
   REVIEW_TOPICS,
   TOPIC_LABELS,
@@ -23,7 +24,7 @@ const ROW_PAGE = 200;
  * Stages the writer's whole archive by default (most relevant first) so the writer excludes posts
  * rather than picking them. Supports search and bulk exclusion, adds posts that did not fit a very
  * large archive's send, and expands "Every word that is sent" for full wire inspection, topic
- * controls, model choice, and the local-only exclusion seal.
+ * controls, cloud model details, and the local-only exclusion seal.
  */
 export function AskPanel({
   snapshot,
@@ -38,14 +39,12 @@ export function AskPanel({
   retry,
   cloudDetail,
   billingTier,
-  selectedModel,
   detailsOpen,
   seal,
   onSetExcerptsSelected,
   onAddUnpicked,
   onRemoveTopic,
   onAddTopic,
-  onSelectModel,
 }: {
   snapshot: PublicSnapshot;
   stagedExcerpts: readonly Excerpt[];
@@ -59,7 +58,6 @@ export function AskPanel({
   retry: boolean;
   cloudDetail: string;
   billingTier?: CloudBillingTier;
-  selectedModel: string;
   detailsOpen: boolean;
   seal: {
     noteChars: number;
@@ -76,7 +74,6 @@ export function AskPanel({
   onAddUnpicked?: (excerpt: Excerpt) => void;
   onRemoveTopic?: (topic: ReviewTopic) => void;
   onAddTopic?: (topic: ReviewTopic) => void;
-  onSelectModel?: (modelId: string) => void;
 }) {
   const [rowLimit, setRowLimit] = useState(COLLAPSED_ROWS);
   const [rowQuery, setRowQuery] = useState('');
@@ -186,9 +183,12 @@ export function AskPanel({
             Cloud reader unavailable. {cloudDetail}
           </p>
         )}
-        {live && billingTier === 'free' && (
+        {live && (
           <p style={{ fontSize: 12, color: 'var(--ws-faint)', marginTop: 3 }}>
-            Use fictional posts for the free-tier demo. Your private note stays on this device.
+            {billingTier === 'paid'
+              ? 'Google processes the approved text under its paid Gemini API terms.'
+              : 'Use fictional posts for the free-tier demo.'}{' '}
+            Your private note stays on this device.
           </p>
         )}
       </div>
@@ -388,26 +388,14 @@ export function AskPanel({
             )}
           </div>
 
-          {live && onSelectModel && (
+          {live && (
             <div>
               <p className="ws-wire-sec-title">Cloud Gemini model</p>
-              <div className="ws-wire-models" role="radiogroup" aria-label="Cloud Gemini model">
-                {CLOUD_MODEL_OPTIONS.filter((m) => billingTier === 'paid' || m.tier === 'free').map((m) => (
-                  <label
-                    key={m.id}
-                    className={`ws-model-opt ${selectedModel === m.id ? 'is-on' : ''}`}
-                    title={m.note}
-                  >
-                    <input
-                      type="radio"
-                      name="ws-cloud-model"
-                      checked={selectedModel === m.id}
-                      onChange={() => onSelectModel(m.id)}
-                    />
-                    <span>{m.label}</span>
-                  </label>
-                ))}
-              </div>
+              <p>
+                {CLOUD_MODEL_LABEL} · {cloudThinkingForPostCount(snapshot.excerpts.length) === 'high'
+                  ? 'High thinking'
+                  : 'Medium thinking'}
+              </p>
             </div>
           )}
 

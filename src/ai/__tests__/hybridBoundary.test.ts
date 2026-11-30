@@ -373,7 +373,7 @@ describe('Strict ONLY_ON_DEVICE & ONLY_IN_CLOUD real @firebase/ai@3.1.0 wire ver
     });
 
     expect(review.inferenceSource).toBe('IN_CLOUD');
-    expect(review.requestedModel).toBe('gemini-3.8-flash');
+    expect(review.requestedModel).toBe('gemini-4-hydrogen');
     expect(review.findings).toHaveLength(1);
     expect(review.coverageLabel).toBe('1 selected excerpt included.');
 
@@ -382,7 +382,7 @@ describe('Strict ONLY_ON_DEVICE & ONLY_IN_CLOUD real @firebase/ai@3.1.0 wire ver
     expect(onDispatch).toHaveBeenCalledOnce();
     const req = inferenceRequests[0]!;
     expect(req.headers.get('X-Firebase-AppCheck')).toBe('fictional-attestation');
-    expect(req.url).toContain('gemini-3.8-flash');
+    expect(req.url).toContain('gemini-4-hydrogen');
     expect(req.body).toContain('My manager asked me to sign a report.');
     expect(req.body).toContain('three-person IT team at Westbridge College');
     expect(req.body).toContain('2026-08');
@@ -395,11 +395,12 @@ describe('Strict ONLY_ON_DEVICE & ONLY_IN_CLOUD real @firebase/ai@3.1.0 wire ver
     // Strictly excluded from HTTP wire body:
     expect(req.body).not.toContain('TOP_SECRET_LOCAL_LABEL_NEVER_SEND');
     expect(req.body).not.toContain('UNSELECTED_EXCERPT_NEVER_SEND');
-    // Verify Gemini 3.x wire config: responseMimeType JSON + responseJsonSchema, NO deprecated penalties/temp
+    // Verify the Hydrogen wire config: responseMimeType JSON + responseJsonSchema, NO deprecated penalties/temp
     const parsedWire = JSON.parse(req.body) as {
       generationConfig?: Record<string, unknown>;
     };
     expect(parsedWire.generationConfig?.responseMimeType).toBe('application/json');
+    expect(parsedWire.generationConfig?.thinkingConfig).toEqual({ thinkingLevel: 'MEDIUM', includeThoughts: false });
     expect(parsedWire.generationConfig?.responseJsonSchema).toBeDefined();
     expect(parsedWire.generationConfig?.temperature).toBeUndefined();
     expect(parsedWire.generationConfig?.presencePenalty).toBeUndefined();
@@ -407,30 +408,42 @@ describe('Strict ONLY_ON_DEVICE & ONLY_IN_CLOUD real @firebase/ai@3.1.0 wire ver
   });
 
   it.each([
-    { status: 500, message: 'Model is experiencing high demand.', details: [], expected: /gemini-4-hydrogen is temporarily busy/ },
-    { status: 503, message: 'Unavailable', details: [], expected: /gemini-4-hydrogen is temporarily busy/ },
-    { status: 429, message: 'Resource exhausted', details: [
+    { postCount: 0, thinkingLevel: 'MEDIUM', status: 500, message: 'Model is experiencing high demand.', details: [], expected: /gemini-4-hydrogen is temporarily busy/ },
+    { postCount: 10, thinkingLevel: 'MEDIUM', status: 503, message: 'Unavailable', details: [], expected: /gemini-4-hydrogen is temporarily busy/ },
+    { postCount: 11, thinkingLevel: 'HIGH', status: 429, message: 'Resource exhausted', details: [
       { '@type': 'type.googleapis.com/google.rpc.QuotaFailure', violations: [
         { quotaId: 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', quotaValue: '20' },
       ] },
       { '@type': 'type.googleapis.com/google.rpc.RetryInfo', retryDelay: '52453s' },
     ], expected: /daily quota for gemini-4-hydrogen has been reached.*another review after/ },
-    { status: 429, message: 'Resource exhausted', details: [], expected: /quota or rate limit/ },
-  ])('reports Hydrogen status $status ($message) after exactly one approved request', async fixture => {
+    { postCount: 101, thinkingLevel: 'HIGH', status: 429, message: 'Resource exhausted', details: [], expected: /quota or rate limit/ },
+  ])('sends $thinkingLevel for $postCount earlier posts and reports status $status without retrying', async fixture => {
     vi.stubEnv('VITE_FIREBASE_API_KEY', 'test-api-key');
     vi.stubEnv('VITE_FIREBASE_PROJECT_ID', 'test-project-id');
     vi.stubEnv('VITE_FIREBASE_APP_ID', '1:123:web:abc');
     vi.stubEnv('VITE_FIREBASE_APPCHECK_DEBUG_TOKEN', 'fictional-debug-credential');
-    vi.stubEnv('VITE_CLOUD_MODEL', '');
     const send = vi.fn().mockImplementation(async () =>
       Response.json({ error: { message: fixture.message, details: fixture.details } }, { status: fixture.status }));
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
       if (String(input).includes(':exchangeDebugToken')) return Response.json({ token: 'fictional-attestation', ttl: '3600s' });
       expect(String(input)).toContain('/models/gemini-4-hydrogen:generateContent');
+      const request = JSON.parse(String(init?.body));
+      expect(request.generationConfig.thinkingConfig).toEqual({
+        thinkingLevel: fixture.thinkingLevel,
+        includeThoughts: false,
+      });
       return send();
     });
+    const earlierPosts = Array.from({ length: fixture.postCount }, (_, i) => ({
+      id: `post_${i}`,
+      sourceId: `E${i + 1}`,
+      localLabel: '',
+      text: `Fictional earlier post number ${i + 1}.`,
+      suppliedDate: '',
+      selected: true,
+    }));
     await expect(runApprovedCloudReview({ requestId: 'busy', sessionGeneration: 1,
-      snapshot: buildPublicSnapshot(1, 'A fictional post.', []) })).rejects.toThrow(fixture.expected);
+      snapshot: buildPublicSnapshot(1, 'A fictional post.', earlierPosts) })).rejects.toThrow(fixture.expected);
     expect(send).toHaveBeenCalledOnce();
   });
 

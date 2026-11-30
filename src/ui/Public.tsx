@@ -38,18 +38,12 @@ export function citationMarks(
 export function FailedReading({
   error,
   canRetry,
-  currentModel,
   onRetry,
-  onRetryWithModel,
 }: {
   error: string | null;
   canRetry: boolean;
-  currentModel?: string;
   onRetry: () => void;
-  onRetryWithModel?: (modelId: string) => void;
 }) {
-  const busyOrQuota = Boolean(error && /quota|busy|rate limit|high demand|timed out/i.test(error));
-  const offerAlternate = Boolean(canRetry && busyOrQuota && onRetryWithModel && currentModel !== 'gemini-3.5-flash-lite');
   return (
     <section className="failed" role="alert">
       <p className="failed-h">Review unavailable.</p>
@@ -59,11 +53,6 @@ export function FailedReading({
           <button type="button" className="quiet" onClick={onRetry}>
             Preview the same version again
           </button>
-          {offerAlternate && (
-            <button type="button" className="quiet" onClick={() => onRetryWithModel!('gemini-3.5-flash-lite')}>
-              Preview with Gemini 3.5 Flash-Lite
-            </button>
-          )}
         </div>
       )}
     </section>

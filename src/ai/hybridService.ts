@@ -3,7 +3,6 @@ import {
   getGenerativeModel,
   InferenceMode,
   InferenceSource,
-  ThinkingLevel,
   type GenerativeModel,
   type LanguageModelCreateCoreOptions,
   type LanguageModelMessage,
@@ -30,8 +29,8 @@ import type {
   PublicSnapshot,
   ValidatedCitation,
 } from '../domain/types';
-import { LIMITS, TOPIC_LABELS } from '../domain/types';
-import { getApprovedCloudAI, getIsolatedLocalAI } from './firebaseClient';
+import { LIMITS, PINNED_CLOUD_MODEL, TOPIC_LABELS } from '../domain/types';
+import { cloudThinkingConfig, getApprovedCloudAI, getIsolatedLocalAI } from './firebaseClient';
 import {
   checkWebGpuAvailable,
   generateWebGpuTurn,
@@ -1485,7 +1484,6 @@ export async function runApprovedCloudReview(params: {
   requestId: string;
   sessionGeneration: number;
   snapshot: PublicSnapshot;
-  modelOverride?: string;
   signal?: AbortSignal;
   onDispatch?: () => void;
 }): Promise<CloudReviewResult> {
@@ -1495,19 +1493,17 @@ export async function runApprovedCloudReview(params: {
   const outboundPayload = buildCloudReviewPayload(params.snapshot);
   const userPrompt = buildCloudReaderUserPrompt(outboundPayload);
 
-  const { ai, config } = await getApprovedCloudAI(params.signal);
-  const activeModel = params.modelOverride?.trim() || config.cloudModel;
+  const { ai } = await getApprovedCloudAI(params.signal);
 
   const cloudModel = getGenerativeModel(ai, {
     mode: InferenceMode.ONLY_IN_CLOUD,
     inCloudParams: {
-      model: activeModel,
+      model: PINNED_CLOUD_MODEL,
       systemInstruction: CLOUD_READER_SYSTEM_INSTRUCTION,
       generationConfig: {
         responseMimeType: 'application/json',
         responseJsonSchema: readerSchema(outboundPayload),
-        ...(activeModel === 'gemini-3.8-flash'
-          ? { thinkingConfig: { thinkingLevel: ThinkingLevel.LOW, includeThoughts: false } } : {}),
+        thinkingConfig: cloudThinkingConfig(outboundPayload.excerpts.length),
       },
     },
   });
@@ -1531,8 +1527,8 @@ export async function runApprovedCloudReview(params: {
     sessionGeneration: params.sessionGeneration,
     snapshot: params.snapshot,
     inferenceSource: 'IN_CLOUD',
-    requestedModel: activeModel,
-    observedModel: activeModel,
+    requestedModel: PINNED_CLOUD_MODEL,
+    observedModel: PINNED_CLOUD_MODEL,
     coverageLabel: formatCoverageLabel(params.snapshot.excerpts.length),
     attributes: validated.attributes,
     findings: validated.findings,

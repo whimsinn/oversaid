@@ -695,7 +695,7 @@ describe('Oversaid m17 workspace', () => {
     expect(screen.getAllByRole('button', { name: /Remove E\d+ from this send/i })).toHaveLength(2);
   });
 
-  it('freezes approved hints, lets the writer add attributes, switch cloud models, edit replacement wording inline, and save to earlier posts', async () => {
+  it('shows the fixed cloud model and preserves the approved topics through review and revision', async () => {
     let resolveLocal!: (val: LocalProposal) => void;
     vi.mocked(hybridService.runLocalPrivateEdit).mockImplementationOnce(
       () => new Promise((resolve) => (resolveLocal = resolve)),
@@ -735,8 +735,8 @@ describe('Oversaid m17 workspace', () => {
       sessionGeneration: p.sessionGeneration,
       snapshot: p.snapshot,
       inferenceSource: 'IN_CLOUD',
-      requestedModel: p.modelOverride ?? 'gemini-3.8-flash',
-      observedModel: p.modelOverride ?? 'gemini-3.8-flash',
+      requestedModel: 'gemini-4-hydrogen',
+      observedModel: 'gemini-4-hydrogen',
       coverageLabel: 'No earlier posts included.',
       attributes: [
         { topic: 'employer', level: 'elevated' },
@@ -805,7 +805,8 @@ describe('Oversaid m17 workspace', () => {
     await user.click(screen.getByRole('button', { name: '+ Add attribute' }));
     await user.click(screen.getByRole('button', { name: '+ Employer' }));
     await user.click(screen.getByRole('button', { name: '+ Location' }));
-    await user.click(screen.getByRole('radio', { name: 'Gemini 3.5 Flash-Lite' }));
+    expect(screen.queryByRole('radiogroup', { name: 'Cloud Gemini model' })).not.toBeInTheDocument();
+    expect(screen.getByText('Gemini 4 Hydrogen · Medium thinking')).toBeVisible();
     await user.click(screen.getByRole('button', { name: 'Exact personal content' }));
     const shown = screen.getByTestId('cloud-boundary-preview').querySelector('pre')!.textContent!;
     expect(JSON.parse(shown).reviewTopics).toEqual(['employer', 'location']);
@@ -814,7 +815,6 @@ describe('Oversaid m17 workspace', () => {
     await waitFor(() => expect(cloud).toHaveBeenCalledOnce());
     const firstSnap = cloud.mock.calls[0]![0].snapshot;
     expect(buildCloudReaderUserPrompt(buildCloudReviewPayload(firstSnap))).toBe(shown);
-    expect(cloud.mock.calls[0]![0].modelOverride).toBe('gemini-3.5-flash-lite');
 
     // Edit replacement wording inline inside the expanded clue chain, verify Reset restores original suggestion!
     await user.click(await screen.findByRole('button', { name: /Edit replacement wording for “Stripe”/i }));
@@ -845,8 +845,8 @@ describe('Oversaid m17 workspace', () => {
       sessionGeneration: p.sessionGeneration,
       snapshot: p.snapshot,
       inferenceSource: 'IN_CLOUD',
-      requestedModel: p.modelOverride ?? 'gemini-3.5-flash-lite',
-      observedModel: p.modelOverride ?? 'gemini-3.5-flash-lite',
+      requestedModel: 'gemini-4-hydrogen',
+      observedModel: 'gemini-4-hydrogen',
       coverageLabel: 'No earlier posts included.',
       attributes: [
         { topic: 'employer', level: 'low' },

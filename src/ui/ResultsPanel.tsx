@@ -3,7 +3,6 @@ import { localTopicHeading } from '../domain/concerns';
 import { formatCompactDate } from '../domain/relevance';
 import { applyAcceptedEdits, keepOutCount } from '../domain/validation';
 import {
-  CLOUD_MODEL_OPTIONS,
   TOPIC_LABELS,
   type AttributeRating,
   type CloudReviewResult,
@@ -62,12 +61,10 @@ export function ResultsPanel({
   cloudFailed,
   cloudError,
   canRetryCloud,
-  currentModel,
   canRunLocalResponse,
   onToggleEdit,
   onEditReplacement,
   onRetryCloud,
-  onRetryWithModel,
   onReread,
   onRunLocalResponse,
   onContinueToCloud,
@@ -82,12 +79,10 @@ export function ResultsPanel({
   cloudFailed: boolean;
   cloudError: string | null;
   canRetryCloud: boolean;
-  currentModel: string;
   canRunLocalResponse: boolean;
   onToggleEdit: (editId: string) => void;
   onEditReplacement: (editId: string, replacementText: string) => void;
   onRetryCloud: () => void;
-  onRetryWithModel: (modelId: string) => void;
   onReread: () => void;
   onRunLocalResponse: () => void;
   onContinueToCloud: () => void;
@@ -254,8 +249,6 @@ export function ResultsPanel({
     setEditingId(null);
   }, [firstActionableKey, review?.reviewId, proposal?.proposalId]);
 
-  const altModels = CLOUD_MODEL_OPTIONS.filter((m) => m.tier === 'free' && m.id !== currentModel).slice(0, 2);
-
   return (
     <section aria-label="Check results">
       {cloudFailed && (
@@ -272,22 +265,9 @@ export function ResultsPanel({
               <span className="ws-cl-note">
                 Your draft is unchanged.{' '}
                 {canRetryCloud && (
-                  <>
-                    <button type="button" className="ws-mini-btn" onClick={onRetryCloud}>
-                      Preview the same version again
-                    </button>{' '}
-                    {altModels.map((m) => (
-                      <button
-                        key={m.id}
-                        type="button"
-                        className="ws-mini-btn"
-                        style={{ marginLeft: 4 }}
-                        onClick={() => onRetryWithModel(m.id)}
-                      >
-                        Try {m.label}
-                      </button>
-                    ))}
-                  </>
+                  <button type="button" className="ws-mini-btn" onClick={onRetryCloud}>
+                    Preview the same version again
+                  </button>
                 )}
               </span>
             </div>

@@ -19,7 +19,7 @@ import {
   type ExactPin,
   type LocalProposal,
 } from '../domain/types';
-import { getApprovedCloudAI } from '../ai/firebaseClient';
+import { cloudThinkingConfig, getApprovedCloudAI } from '../ai/firebaseClient';
 import {
   buildLocalEditorUserPrompt,
   LOCAL_EDITOR_JSON_SCHEMA,
@@ -197,6 +197,7 @@ async function runCloudEvalEditor(params: {
       systemInstruction: LOCAL_EDITOR_SYSTEM_INSTRUCTION,
       generationConfig: {
         responseMimeType: 'application/json',
+        thinkingConfig: cloudThinkingConfig(publicPayload.excerpts.length),
         responseJsonSchema: LOCAL_EDITOR_JSON_SCHEMA as unknown as Record<string, unknown>,
       },
     },
@@ -242,8 +243,7 @@ export async function runSingleEvaluationWorkflow(
   const localRuntime = await checkLocalRuntimeStatus();
   const excerpts = toWorkspaceExcerpts(evalCase);
   const initialSnapshot = buildPublicSnapshot(1, evalCase.candidateText, excerpts);
-  const requestedCloudModel =
-    String(import.meta.env.VITE_CLOUD_MODEL ?? '').trim() || PINNED_CLOUD_MODEL;
+  const requestedCloudModel = PINNED_CLOUD_MODEL;
 
   const inferenceSources: string[] = [];
   const transmittedPayloads: unknown[] = [];

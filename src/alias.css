@@ -2474,8 +2474,7 @@ p.knot-title {
   color: var(--ink);
 }
 
-.topic-picker,
-.model-picker {
+.topic-picker {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -6575,20 +6574,11 @@ p.knot-title {
   color: var(--faint);
 }
 
-.approve-group-k .quiet,
-.approve-note-s {
+.approve-group-k .quiet {
   font-family: var(--sans);
   font-size: 12px;
   letter-spacing: 0;
   text-transform: none;
-}
-
-.approve-note-s {
-  color: var(--faint);
-}
-
-.approve-model-k {
-  margin-top: 20px;
 }
 
 .topic-list {
@@ -6615,8 +6605,7 @@ p.knot-title {
   font-size: 12px;
 }
 
-.topic-picker,
-.model-picker {
+.topic-picker {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;

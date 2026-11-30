@@ -1,7 +1,6 @@
 import { useState, type CSSProperties, type RefObject } from 'react';
 import { buildCloudReviewPayload, formatCoverageLabel } from '../domain/boundary';
 import {
-  CLOUD_MODEL_OPTIONS,
   LIMITS,
   REVIEW_TOPICS,
   TOPIC_LABELS,
@@ -34,7 +33,6 @@ export function Outgoing({
   live,
   cloudDetail,
   billingTier = 'free',
-  selectedModel,
   canSend,
   repeat,
   sentCount,
@@ -43,7 +41,6 @@ export function Outgoing({
   onSelectAll,
   onRemoveTopic,
   onAddTopic,
-  onSelectModel,
   onApprove,
   onCancel,
   onReceipts,
@@ -62,7 +59,6 @@ export function Outgoing({
   live: boolean;
   cloudDetail: string;
   billingTier?: CloudBillingTier;
-  selectedModel?: string;
   canSend: boolean;
   /** True when something was already sent this session. */
   repeat: boolean;
@@ -73,7 +69,6 @@ export function Outgoing({
   onSelectAll?: (selected: boolean) => void;
   onRemoveTopic?: (topic: ReviewTopic) => void;
   onAddTopic?: (topic: ReviewTopic) => void;
-  onSelectModel?: (modelId: string) => void;
   onApprove: () => void;
   onCancel: () => void;
   onReceipts: () => void;
@@ -87,8 +82,6 @@ export function Outgoing({
   const activeTopics = snapshot.reviewTopics ?? [];
   const availableTopics = REVIEW_TOPICS.filter((t) => !activeTopics.includes(t));
   const canAddMore = Boolean(onAddTopic && activeTopics.length < LIMITS.MAX_CLOUD_FINDINGS && availableTopics.length > 0);
-  const visibleModels = CLOUD_MODEL_OPTIONS.filter((m) => billingTier === 'paid' || m.tier === 'free' || m.id === selectedModel);
-  const activeModelOption = visibleModels.find((m) => m.id === selectedModel);
   const sendsToCloud = live || !rehearsal;
 
   return (
@@ -237,29 +230,6 @@ export function Outgoing({
                     </button>
                   ))}
                 </div>
-              )}
-              {live && onSelectModel && selectedModel && (
-                <>
-                  <p className="approve-group-k approve-model-k">
-                    <span>Reader</span>
-                    {activeModelOption && <span className="approve-note-s">{activeModelOption.note}</span>}
-                  </p>
-                  <div className="model-picker" role="radiogroup" aria-label="Cloud reader model">
-                    {visibleModels.map((opt) => (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        role="radio"
-                        aria-checked={selectedModel === opt.id}
-                        className={`topic-chip ${selectedModel === opt.id ? 'is-selected' : ''}`}
-                        onClick={() => onSelectModel(opt.id)}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                    {!activeModelOption && <span className="topic-chip is-selected">{selectedModel}</span>}
-                  </div>
-                </>
               )}
             </section>
 

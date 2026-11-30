@@ -961,33 +961,6 @@
   color: var(--ws-ink);
 }
 
-.ws-wire-models {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.ws-model-opt {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px;
-  border-radius: 7px;
-  background: var(--ws-well);
-  color: var(--ws-muted);
-  font-size: 12.5px;
-  cursor: pointer;
-}
-
-.ws-model-opt input {
-  margin: 0;
-}
-
-.ws-model-opt.is-on {
-  color: var(--ws-ink);
-  box-shadow: inset 0 0 0 1px var(--ws-edge);
-}
-
 .ws-wire-pre {
   margin: 6px 0 0;
   padding: 10px;

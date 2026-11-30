@@ -25,18 +25,14 @@ export const LIMITS = {
 } as const;
 
 export const PINNED_CLOUD_MODEL = 'gemini-4-hydrogen';
+export const CLOUD_MODEL_LABEL = 'Gemini 4 Hydrogen';
 export const PINNED_FIREBASE_SDK_VERSION = '13.4.0';
 
 export type CloudBillingTier = 'free' | 'paid';
 
-export const CLOUD_MODEL_OPTIONS = [
-  { id: 'gemini-4-hydrogen', label: 'Gemini 4 Hydrogen', note: 'Deepest free-tier reasoning', tier: 'free' as CloudBillingTier },
-  { id: 'gemini-3.8-flash', label: 'Gemini 3.8 Flash', note: 'Balanced speed and reasoning', tier: 'free' as CloudBillingTier },
-  { id: 'gemini-3.6-flash', label: 'Gemini 3.6 Flash', note: 'Fast general reader', tier: 'free' as CloudBillingTier },
-  { id: 'gemini-3.5-flash-lite', label: 'Gemini 3.5 Flash-Lite', note: 'Fastest · highest free availability', tier: 'free' as CloudBillingTier },
-  { id: 'gemini-4-argon', label: 'Gemini 4 Argon', note: 'Paid tier · efficient frontier reasoning', tier: 'paid' as CloudBillingTier },
-  { id: 'gemini-4-neon', label: 'Gemini 4 Neon', note: 'Paid tier · frontier intelligence', tier: 'paid' as CloudBillingTier },
-] as const;
+export function cloudThinkingForPostCount(earlierPosts: number): 'medium' | 'high' {
+  return earlierPosts > 10 ? 'high' : 'medium';
+}
 
 export const REVIEW_TOPICS = [
   'employer',

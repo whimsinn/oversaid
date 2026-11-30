@@ -31,7 +31,7 @@ import type {
   PublicSnapshot,
   ReviewTopic,
 } from './domain/types';
-import { LIMITS } from './domain/types';
+import { LIMITS, PINNED_CLOUD_MODEL } from './domain/types';
 import { getCloudRuntimeStatus } from './ai/firebaseClient';
 import {
   checkLocalRuntimeStatus,
@@ -189,7 +189,6 @@ export function App() {
   const [selectedWebGpuModel, setSelectedWebGpuModel] = useState(getConfiguredWebGpuModelId);
   const [localStage, setLocalStage] = useState('');
   const [cloudRuntime] = useState<CloudRuntimeStatus>(() => getCloudRuntimeStatus());
-  const [selectedCloudModel, setSelectedCloudModel] = useState<string>(() => cloudRuntime.requestedModel);
 
   // Optional Google Drive hidden appDataFolder sync for alias earlier-post histories.
   // Private notes, keep-outs, pins and drafts never leave this tab.
@@ -679,14 +678,12 @@ export function App() {
       setPanel('none');
       setNotice(null);
       try {
-        const activeModel = selectedCloudModel || cloudRuntime.requestedModel;
         const review = rehearse
           ? await rehearseCloud({ requestId, sessionGeneration: gen, snapshot })
           : await runApprovedCloudReview({
               requestId,
               sessionGeneration: gen,
               snapshot,
-              ...(activeModel !== cloudRuntime.requestedModel ? { modelOverride: activeModel } : {}),
               signal: controller.signal,
               onDispatch: () => {
                 dispatched = true;
@@ -694,7 +691,7 @@ export function App() {
                   type: 'DISPATCH_CLOUD_REQUEST',
                   requestId,
                   receiptId,
-                  requestedModel: activeModel,
+                  requestedModel: PINNED_CLOUD_MODEL,
                   dispatchedAt: new Date().toISOString(),
                 });
               },
@@ -738,7 +735,7 @@ export function App() {
         if (cloudAbortRef.current === controller) cloudAbortRef.current = null;
       }
     },
-    [cloudRuntime.requestedModel, selectedCloudModel, localLive, exampleContextMatches, runLocal],
+    [localLive, exampleContextMatches, runLocal],
   );
 
   const canSend =
@@ -1585,7 +1582,6 @@ export function App() {
                     retry={stage.retry}
                     cloudDetail={cloudRuntime.detail}
                     billingTier={cloudRuntime.billingTier}
-                    selectedModel={selectedCloudModel}
                     detailsOpen={askDetailsOpen}
                     seal={{
                       noteChars: state.privateNote.trim().length,
@@ -1642,7 +1638,6 @@ export function App() {
                                 : prev,
                             )
                     }
-                    onSelectModel={stage.retry ? undefined : setSelectedCloudModel}
                   />
                 )}
 
@@ -1684,7 +1679,6 @@ export function App() {
                     cloudFailed={cloudFailed}
                     cloudError={state.cloudError}
                     canRetryCloud={state.lastRetryableCloudSnapshot !== null && cloudLive}
-                    currentModel={selectedCloudModel}
                     canRunLocalResponse={Boolean(
                       !stale &&
                         localLive &&
@@ -1699,10 +1693,6 @@ export function App() {
                     onRetryCloud={() =>
                       state.lastRetryableCloudSnapshot && openOutgoing(state.lastRetryableCloudSnapshot)
                     }
-                    onRetryWithModel={(modelId) => {
-                      setSelectedCloudModel(modelId);
-                      if (state.lastRetryableCloudSnapshot) openOutgoing(state.lastRetryableCloudSnapshot);
-                    }}
                     onReread={() => openOutgoing()}
                     onRunLocalResponse={() =>
                       review && void runLocal('local_response_to_cloud', review, false)

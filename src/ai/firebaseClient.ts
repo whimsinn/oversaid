@@ -1,6 +1,6 @@
 import { waitWithSignal } from './abort';
 import { initializeApp, getApps, type FirebaseApp, type FirebaseOptions } from 'firebase/app';
-import { getAI, GoogleAIBackend, type AI } from 'firebase/ai';
+import { getAI, GoogleAIBackend, ThinkingLevel, type AI } from 'firebase/ai';
 import {
   initializeAppCheck,
   CustomProvider,
@@ -9,7 +9,9 @@ import {
   ReCaptchaV3Provider,
   type AppCheck,
 } from 'firebase/app-check';
-import { PINNED_CLOUD_MODEL, type CloudBillingTier, type CloudRuntimeStatus } from '../domain/types';
+import {
+  cloudThinkingForPostCount, PINNED_CLOUD_MODEL, type CloudBillingTier, type CloudRuntimeStatus,
+} from '../domain/types';
 
 export interface AliasFirebaseEnvConfig {
   readonly apiKey: string;
@@ -23,6 +25,13 @@ export interface AliasFirebaseEnvConfig {
   readonly appCheckDebugToken: string;
   readonly cloudModel: string;
   readonly billingTier: CloudBillingTier;
+}
+
+export function cloudThinkingConfig(earlierPosts: number) {
+  return {
+    thinkingLevel: cloudThinkingForPostCount(earlierPosts) === 'high' ? ThinkingLevel.HIGH : ThinkingLevel.MEDIUM,
+    includeThoughts: false,
+  };
 }
 
 export function readFirebaseEnvConfig(): AliasFirebaseEnvConfig {
@@ -47,7 +56,7 @@ export function readFirebaseEnvConfig(): AliasFirebaseEnvConfig {
     appCheckSiteKey: String(import.meta.env.VITE_FIREBASE_APPCHECK_SITE_KEY ?? '').trim(),
     appCheckDebugToken: import.meta.env.DEV && ['localhost', '127.0.0.1', '[::1]'].includes(globalThis.location?.hostname)
       ? String(import.meta.env.VITE_FIREBASE_APPCHECK_DEBUG_TOKEN || '').trim().replace(/^false$/i, '') : '',
-    cloudModel: String(import.meta.env.VITE_CLOUD_MODEL ?? '').trim() || PINNED_CLOUD_MODEL,
+    cloudModel: PINNED_CLOUD_MODEL,
     billingTier,
   };
 }
