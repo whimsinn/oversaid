@@ -314,9 +314,9 @@ describe('Appendix C State & Boundary Transitions', () => {
 
   it('keeps the 8 frozen evaluation cases strictly separate from the UI demo examples', () => {
     expect(FROZEN_EVAL_CASES).toHaveLength(8);
-    expect(FICTIONAL_EXAMPLES).toHaveLength(4);
+    expect(FICTIONAL_EXAMPLES).toHaveLength(3);
 
-    const demoTexts = new Set(FICTIONAL_EXAMPLES.map((e) => e.candidateText));
+    const demoTexts = new Set<string>(FICTIONAL_EXAMPLES.map((e) => e.candidateText));
     for (const c of FROZEN_EVAL_CASES) {
       expect(demoTexts.has(c.candidateText)).toBe(false);
     }

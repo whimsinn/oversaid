@@ -1,5 +1,5 @@
 import { readStructuredReview } from './ai/schemas';
-import { FEATURED_REVISION } from './domain/examples';
+import { COMMUTE_HOME, FEATURED_REVISION, SHORT_PAYCHECK as paycheck, WEDDING_NEWS as wedding } from './domain/examples';
 /**
  * Rehearsal: scripted model outputs for the FICTIONAL examples only.
  *
@@ -36,17 +36,11 @@ interface Script {
   topics: ReviewTopic[];
   elevated: ReviewTopic[];
   buildCloudGuidance?: (snapshot: PublicSnapshot) => Partial<Record<ReviewTopic, CloudGuidanceEntry>>;
-  respond: (findingIds: string[]) => RawLocalProposalOutput;
+  respond: (findingIds: string[], snapshot: PublicSnapshot) => RawLocalProposalOutput;
 }
 
-const ORIGINAL =
-  "I think a guy from my building has been timing my commute home. Three nights this week he's been waiting at the tram stop when I get off, then walking the whole way back behind me. I can't tell if we just keep catching the same ride or if I'm being paranoid. Would you say something to management or am I overreacting?";
+const ORIGINAL = COMMUTE_HOME.candidateText;
 const REVISED = FEATURED_REVISION;
-const SOLIDARITY =
-  "My boss shouted at me in front of everyone and I still feel small. I'm not ready to confront him. Has anyone else felt like this?";
-const SISTER =
-  "My sister is going to be my daughter's teacher this fall, and I'm worried about handling family boundaries when school disagreements come up. How do other parents navigate this?";
-
 const empty = { removed: [], newlyStated: [], stillInferable: [] };
 
 const READBACK = "Ask whether you're overreacting or should mention this to management.";
@@ -117,6 +111,49 @@ function buildCommuteGuidance(snapshot: PublicSnapshot, includeLocationDraft: bo
   return out;
 }
 
+const cinemaQuote = 'Mum came to see me at the Rialto on my night off.';
+const weddingsQuote = 'Nina and Tess both getting married this summer.';
+
+function linkedReading(snapshot: PublicSnapshot, topic: ReviewTopic, cue: string, quotes: string[], broadenTo: string) {
+  const excerptQuotes = quotes.flatMap(quote => findExcerptQuote(snapshot, quote) ?? []);
+  if (excerptQuotes.length !== quotes.length) return {};
+  return { [topic]: { level: 'elevated' as const, draftQuotes: [cue], excerptQuotes, broadenTo } };
+}
+
+function rehearsalEdit(readback: string, ids: string[], originalText: string, replacementText: string, rationale: string): RawLocalProposalOutput {
+  if (!ids.length) return noChange(readback);
+  return {
+    ...noChange(readback),
+    outcome: 'proposed_change',
+    edits: [{ id: 'e_clue', originalText, replacementText, rationale, category: 'remove_clue' }],
+    findingAssessments: [{ findingId: ids[0]!, stance: 'addressed_by_edit', note: rationale }],
+    summary: { removed: [originalText], newlyStated: replacementText ? [replacementText] : [], stillInferable: [] },
+  };
+}
+
+const payCue = 'the last screening';
+const payReplacement = 'the last shift';
+const weddingCue = 'the toast';
+const weddingReplacement = 'the wedding';
+
+function weddingShortlist(ids: string[]): RawLocalProposalOutput {
+  if (!ids.length) return noChange(wedding.intendedPoint);
+  return {
+    ...noChange(wedding.intendedPoint),
+    outcome: 'unresolved_conflict',
+    conflictExplanation: 'Your earlier post names two weddings. As long as you say a wedding is off, readers can still guess between them.',
+    findingAssessments: [{ findingId: ids[0]!, stance: 'unresolved_conflict', note: 'Both weddings remain plausible.' }],
+    summary: { ...empty, stillInferable: ['Which two people might be affected'] },
+  };
+}
+
+const toastQuotes = [weddingsQuote, 'My sister read the first draft of my toast', 'Nina, your favourite sister'];
+function weddingReading(snapshot: PublicSnapshot) {
+  const toastLink = linkedReading(snapshot, 'identity', 'toast', toastQuotes, 'wedding');
+  if (toastLink.identity) return toastLink;
+  return linkedReading(snapshot, 'identity', "The wedding's off", [weddingsQuote], '');
+}
+
 const SCRIPTS: Record<string, Script> = {
   [ORIGINAL]: {
     prepare: noChange(READBACK),
@@ -141,48 +178,41 @@ const SCRIPTS: Record<string, Script> = {
     buildCloudGuidance: (snapshot) => buildCommuteGuidance(snapshot, false),
     respond: () => noChange(READBACK),
   },
-  [SOLIDARITY]: {
-    prepare: noChange('Hear from others who have felt small after being shouted at by a boss.'),
-    topics: [],
+  [paycheck.candidateText]: {
+    prepare: noChange(paycheck.intendedPoint),
+    topics: ['employer'],
     elevated: [],
-    respond: () => noChange('Hear from others who have felt small after being shouted at by a boss.'),
+    buildCloudGuidance: snapshot => linkedReading(snapshot, 'employer', 'last screening', [cinemaQuote], 'last shift'),
+    respond: ids => rehearsalEdit(paycheck.intendedPoint, ids, payCue, payReplacement,
+      'The screening points to the Rialto. The text still shows your boss asked you to stay late.'),
   },
-  [SISTER]: {
-    prepare: noChange('Ask how parents keep family and school separate.'),
-    topics: ['school'],
-    elevated: ['school'],
-    buildCloudGuidance: (snapshot) => {
-      const schoolQuote = findExcerptQuote(snapshot, 'Cedar Grove Primary');
-      return {
-        school: {
-          level: 'elevated',
-          draftQuotes: ["My sister is going to be my daughter's teacher"],
-          excerptQuotes: schoolQuote ? [schoolQuote] : [],
-          broadenTo: 'a relative at school',
-        },
-      };
+  [paycheck.candidateText.replace(payCue, payReplacement)]: {
+    prepare: noChange(paycheck.intendedPoint),
+    topics: ['employer'],
+    elevated: [],
+    buildCloudGuidance: snapshot => {
+      const excerptQuotes = [cinemaQuote, 'First breakfast shift at Moss Lane Café.']
+        .flatMap(quote => findExcerptQuote(snapshot, quote) ?? []);
+      return excerptQuotes.length ? { employer: { level: 'already_public', draftQuotes: [], excerptQuotes, broadenTo: '' } } : {};
     },
-    respond: (ids) => ({
-      outcome: 'unresolved_conflict',
-      intendedPointReadback:
-        "Ask how parents keep family and school separate when their sister is their child's teacher.",
-      clarificationQuestion: null,
-      edits: [],
-      summary: {
-        ...empty,
-        stillInferable: ["Your daughter's likely school and year"],
-      },
-      conflictExplanation:
-        'The relationship you want to discuss is also what connects this question to the school in these excerpts.',
-      findingAssessments: [
-        {
-          findingId: ids[0] ?? 'f_daughter',
-          stance: 'unresolved_conflict',
-          note: 'Your note asks to keep the sister-teacher relationship, so no rewrite hides this. You can keep it, ask more broadly, or post where these excerpts are not linked to you.',
-        },
-      ],
-      localObservations: [],
-    }),
+    respond: () => noChange(paycheck.intendedPoint),
+  },
+  [wedding.candidateText]: {
+    prepare: noChange(wedding.intendedPoint),
+    topics: ['identity'],
+    elevated: [],
+    buildCloudGuidance: weddingReading,
+    respond: (ids, snapshot) => toastQuotes.every(quote => findExcerptQuote(snapshot, quote))
+      ? rehearsalEdit(wedding.intendedPoint, ids, weddingCue, weddingReplacement,
+          'The toast connects this wedding to your sister. People who read your summer plans can still narrow it down to two weddings.')
+      : weddingShortlist(ids),
+  },
+  [wedding.candidateText.replace(weddingCue, weddingReplacement)]: {
+    prepare: noChange(wedding.intendedPoint),
+    topics: ['identity'],
+    elevated: [],
+    buildCloudGuidance: snapshot => linkedReading(snapshot, 'identity', "The wedding's off", [weddingsQuote], ''),
+    respond: weddingShortlist,
   },
 };
 
@@ -225,7 +255,7 @@ export async function rehearseLocal(params: {
   await wait(params.origin === 'local_preparation' ? 1400 : 1200);
   const raw =
     params.origin === 'local_response_to_cloud' && params.cloudReview
-      ? script.respond(params.cloudReview.findings.map((f) => f.id))
+      ? script.respond(params.cloudReview.findings.map((f) => f.id), params.snapshot)
       : script.prepare;
   const validated = validateLocalProposalOutput({
     raw,
@@ -265,10 +295,10 @@ export async function rehearseCloud(params: {
   if (!script) throw new Error('This rehearsal only follows the fictional example as written.');
   await wait(1800);
   const guidance = script.buildCloudGuidance?.(params.snapshot) ?? {};
-  const topics = params.snapshot.reviewTopics?.length ? params.snapshot.reviewTopics : script.elevated;
+  const topics = params.snapshot.reviewTopics?.length ? params.snapshot.reviewTopics : script.topics;
   const attributes = topics.map((topic) => {
     const entry = guidance[topic];
-    if (entry && (entry.level === 'elevated' || (params.snapshot.reviewTopics?.length ?? 0) > 0)) {
+    if (entry) {
       return {
         topic,
         level: entry.level,
@@ -286,7 +316,8 @@ export async function rehearseCloud(params: {
       broadenTo: '',
     };
   });
-  const validated = readStructuredReview(JSON.stringify({ attributes }), params.snapshot);
+  const reported = params.snapshot.reviewTopics?.length ? attributes : attributes.filter(a => a.level === 'elevated');
+  const validated = readStructuredReview(JSON.stringify({ attributes: reported }), params.snapshot);
   return {
     reviewId: `rehearsal_read_${Date.now()}`,
     requestId: params.requestId,

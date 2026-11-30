@@ -11,6 +11,18 @@ import * as evaluation from '../eval/runner';
 import type { LocalProposal } from '../domain/types';
 import { buildCloudReviewPayload } from '../domain/boundary';
 import { buildCloudReaderUserPrompt } from '../ai/schemas';
+import { largeArchiveExample } from '../test/largeArchiveExample';
+
+const fixtures = vi.hoisted(() => ({ includeLargeArchive: false }));
+vi.mock('../domain/examples', async importOriginal => {
+  const actual = await importOriginal<typeof import('../domain/examples')>();
+  return {
+    ...actual,
+    get FICTIONAL_EXAMPLES() {
+      return fixtures.includeLargeArchive ? [...actual.FICTIONAL_EXAMPLES, largeArchiveExample] : actual.FICTIONAL_EXAMPLES;
+    },
+  };
+});
 
 vi.mock('../eval/runner', async importOriginal => ({
   ...await importOriginal<typeof import('../eval/runner')>(),
@@ -128,6 +140,7 @@ async function openLocalSuggestion() {
 
 describe('Oversaid m17 workspace', () => {
   beforeEach(() => {
+    fixtures.includeLargeArchive = false;
     vi.clearAllMocks();
     localStorage.clear();
     sessionStorage.clear();
@@ -589,6 +602,7 @@ describe('Oversaid m17 workspace', () => {
   });
 
   it('sends a 24-post multi-concern archive in full, most relevant first, and displays Changed, Already public, and Nothing found with Before/After toggle', async () => {
+    fixtures.includeLargeArchive = true;
     vi.mocked(hybridService.checkLocalRuntimeStatus).mockResolvedValue({
       availability: 'unavailable',
       downloadProgress: null,
@@ -672,6 +686,7 @@ describe('Oversaid m17 workspace', () => {
   }, 15000);
 
   it('finds posts in a large send and leaves out or restores every match at once', async () => {
+    fixtures.includeLargeArchive = true;
     vi.mocked(hybridService.checkLocalRuntimeStatus).mockResolvedValue({
       availability: 'unavailable',
       downloadProgress: null,
