@@ -5,13 +5,22 @@ import { App } from '../App';
 import * as hybridService from '../ai/hybridService';
 import * as firebaseClient from '../ai/firebaseClient';
 import * as drive from '../storage/driveLibrary';
+import * as evaluation from '../eval/runner';
 import type { LocalProposal } from '../domain/types';
 import { buildCloudReviewPayload } from '../domain/boundary';
 import { buildCloudReaderUserPrompt } from '../ai/schemas';
 
+vi.mock('../eval/runner', async importOriginal => ({
+  ...await importOriginal<typeof import('../eval/runner')>(),
+  runSingleEvaluationWorkflow: vi.fn(),
+}));
+
 vi.mock('../storage/driveLibrary', async (importOriginal) => ({
   ...await importOriginal<typeof import('../storage/driveLibrary')>(),
   isDriveAuthConfigured: () => true,
+  returningDriveAccount: vi.fn().mockResolvedValue(null),
+  rememberDriveConnection: vi.fn(),
+  signOutGoogleDrive: vi.fn().mockResolvedValue(undefined),
   signInWithGoogleDrive: vi.fn(),
   loadLibraryFromDrive: vi.fn(),
   saveLibraryToDrive: vi.fn(),
@@ -117,8 +126,85 @@ async function openLocalSuggestion() {
 describe('Oversaid m17 workspace', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    localStorage.clear();
     liveRuntimes();
     window.history.replaceState(null, '', '/');
+  });
+
+  it('starts a blank post after visiting the untouched example, and resumes a personal draft', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Open the fictional example' }));
+    await user.click(screen.getByRole('button', { name: 'Oversaid: back to the beginning' }));
+    await user.click(screen.getByRole('button', { name: 'Start with a blank workspace' }));
+    expect(screen.getByLabelText('Draft post text')).toHaveValue('');
+    await user.type(screen.getByLabelText('Draft post text'), 'My own draft.');
+    await user.click(screen.getByRole('button', { name: 'Oversaid: back to the beginning' }));
+    await user.click(screen.getAllByRole('button', { name: 'Return to workspace' })[0]!);
+    expect(screen.getByLabelText('Draft post text')).toHaveValue('My own draft.');
+  });
+
+  it('keeps a searched archive post editable while replacing its entire text', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Write a post' }));
+    await user.click(screen.getByRole('button', { name: 'Import earlier posts' }));
+    await user.click(screen.getByRole('button', { name: 'Add one post' }));
+    await user.type(screen.getByLabelText('Text of new earlier post'), 'Morning train');
+    await user.click(screen.getByRole('button', { name: 'Add post' }));
+    await user.type(screen.getByRole('searchbox', { name: 'Search earlier posts' }), 'train');
+    await user.click(screen.getByRole('button', { name: /Morning train/ }));
+    const editor = screen.getByLabelText('Text of earlier post E1');
+    await user.clear(editor);
+    await user.type(editor, 'Evening walk');
+    expect(screen.getByLabelText('Text of earlier post E1')).toHaveValue('Evening walk');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.clear(screen.getByRole('searchbox', { name: 'Search earlier posts' }));
+    expect(screen.getByRole('button', { name: /Evening walk/ })).toBeInTheDocument();
+  });
+
+  it('allows an explicitly approved cloud review after local preparation fails', async () => {
+    vi.mocked(hybridService.runLocalPrivateEdit).mockRejectedValueOnce(new Error('Model stopped responding.'));
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Write a post' }));
+    await user.type(screen.getByLabelText('Draft post text'), 'Morning walk.');
+    await user.click(screen.getByRole('button', { name: /^Check/ }));
+    await user.click(await screen.findByRole('button', { name: 'Preview cloud review' }));
+    expect(screen.getByRole('region', { name: 'Post in this send' })).toHaveTextContent('Morning walk.');
+    expect(screen.getByRole('button', { name: /^Send/ })).toBeEnabled();
+    expect(hybridService.runApprovedCloudReview).not.toHaveBeenCalled();
+  });
+
+  it('offers a labeled scripted review of the fictional example after a service failure', async () => {
+    vi.mocked(hybridService.runLocalPrivateEdit).mockImplementation(async p => readyProposal(p));
+    vi.mocked(hybridService.runApprovedCloudReview).mockRejectedValueOnce(new Error('Reader unavailable'));
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Open the fictional example' }));
+    await user.click(screen.getByRole('button', { name: /^Check/ }));
+    await user.click(await screen.findByRole('button', { name: /^Send/ }));
+    await user.click(await screen.findByRole('button', { name: 'View scripted example' }));
+    expect(await screen.findByText('Scripted example review', {}, { timeout: 4000 })).toBeInTheDocument();
+    expect(hybridService.runApprovedCloudReview).toHaveBeenCalledTimes(1);
+  });
+
+  it('stops scheduling evaluations on leaving and retains the finished run for retry', async () => {
+    type Record = Awaited<ReturnType<typeof evaluation.runSingleEvaluationWorkflow>>;
+    let finish!: (record: Record) => void;
+    vi.mocked(evaluation.runSingleEvaluationWorkflow).mockImplementation(() => new Promise(resolve => { finish = resolve; }));
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Evaluation for judges' }));
+    await user.click(screen.getByRole('button', { name: 'Run available workflows' }));
+    const [testCase, workflowId] = vi.mocked(evaluation.runSingleEvaluationWorkflow).mock.calls[0]!;
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await act(async () => finish({ caseId: testCase.id, workflowId, status: 'failed', error: 'Model busy' } as Record));
+    expect(evaluation.runSingleEvaluationWorkflow).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole('button', { name: 'Evaluation for judges' }));
+    expect(screen.getByText('1 of 32 runs recorded')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(evaluation.runSingleEvaluationWorkflow).toHaveBeenCalledTimes(2);
   });
 
   it('archives the original post when the writer copies Before', async () => {
@@ -128,8 +214,62 @@ describe('Oversaid m17 workspace', () => {
     await user.click(screen.getByRole('button', { name: /^Copy/ }));
     expect(await navigator.clipboard.readText()).toBe(ORIGINAL);
     await user.click(await screen.findByRole('button', { name: 'Save to earlier posts' }));
-    await user.click(screen.getByRole('button', { name: '1 post' }));
+    await user.click(screen.getByRole('button', { name: 'Earlier posts (1)' }));
     expect(screen.getByText(ORIGINAL, { selector: '.ws-prow-t' })).toBeInTheDocument();
+  });
+
+  it('previews and sends the selected Before version, and keeps the selection when backing out', async () => {
+    const user = await openLocalSuggestion();
+    await user.click(screen.getByRole('button', { name: 'Before' }));
+    await user.click(screen.getByRole('button', { name: 'Check again' }));
+    expect(screen.getByRole('region', { name: 'Post in this send' }).textContent).toBe(ORIGINAL);
+    await user.click(screen.getByRole('button', { name: /Back to draft/ }));
+    expect(screen.getByRole('button', { name: 'Before' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Check again' }));
+    vi.mocked(hybridService.runApprovedCloudReview).mockImplementationOnce(async p => {
+      p.onDispatch?.();
+      return { requestId: p.requestId, sessionGeneration: p.sessionGeneration, snapshot: p.snapshot,
+        reviewId: 'original', requestedModel: 'test', observedModel: 'test', inferenceSource: 'IN_CLOUD',
+        coverageLabel: '', findings: [], attributes: [{ topic: 'location', level: 'low' }],
+        completedAt: new Date().toISOString(), elapsedMs: 1, rejectedFindingsCount: 0, rejectedReasons: [] };
+    });
+    await user.click(screen.getByRole('button', { name: /^Send/ }));
+    expect(vi.mocked(hybridService.runApprovedCloudReview).mock.lastCall![0].snapshot.candidateText).toBe(ORIGINAL);
+    expect(screen.getByLabelText('Draft post text')).toHaveValue(ORIGINAL);
+    expect(screen.queryByText(/Changed since cloud review/)).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    await user.click(within(screen.getByRole('region', { name: 'Run history' })).getByRole('button', { name: /Reviewed/ }));
+    const detail = screen.getByRole('dialog', { name: 'Run details' });
+    expect(within(detail).getByText('Low', { selector: 'dd' })).toBeInTheDocument();
+    expect(Object.keys(localStorage).some(k => k.includes('/run/'))).toBe(false);
+  });
+
+  it.each(['stop', 'new draft'])('settles a dispatched review when the writer chooses %s before the provider replies', async action => {
+    const user = userEvent.setup();
+    let reject!: (reason: Error) => void;
+    vi.mocked(hybridService.runLocalPrivateEdit).mockImplementationOnce(async p => readyProposal(p));
+    vi.mocked(hybridService.runApprovedCloudReview).mockImplementationOnce(p => {
+      p.onDispatch?.();
+      return new Promise((_, fail) => { reject = fail; });
+    });
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Open the fictional example' }));
+    await user.click(screen.getByRole('button', { name: /^Check/ }));
+    await user.click(await screen.findByRole('button', { name: /^Send/ }));
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    const history = screen.getByRole('region', { name: 'Run history' });
+    expect(within(history).getByRole('button', { name: /Awaiting reply/ })).toBeInTheDocument();
+    if (action === 'stop') await user.click(screen.getByRole('button', { name: /^Stop/ }));
+    else {
+      await user.click(screen.getByRole('button', { name: 'New draft' }));
+      await user.click(within(screen.getByRole('dialog', { name: 'Start a new draft?' })).getByRole('button', { name: 'New draft' }));
+    }
+    expect(await within(history).findByRole('button', { name: /Outcome unknown/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Stop/ })).toBeNull();
+    await act(async () => reject(new Error('Late transport failure')));
+    expect(screen.queryByText('Late transport failure')).toBeNull();
+    expect(screen.queryByText('Review unavailable')).toBeNull();
+    if (action === 'new draft') expect(screen.getByLabelText('Draft post text')).toHaveValue('');
   });
 
   it('opens the original wording for editing from Before', async () => {
@@ -225,8 +365,9 @@ describe('Oversaid m17 workspace', () => {
       fireEvent.click(button('Add'));
       await act(async () => { await vi.advanceTimersByTimeAsync(1000); });
       for (const account of ['other', 'writer']) {
-        fireEvent.click(button('Writing'));
-        await act(async () => { fireEvent.click(item('Reconnect Drive')); });
+        fireEvent.click(button(account === 'other' ? 'Writing' : 'Account menu, Writer'));
+        await act(async () => { fireEvent.click(item(account === 'other' ? 'Reconnect Drive' : 'Reconnect Google Drive')); });
+        expect(drive.signInWithGoogleDrive).toHaveBeenLastCalledWith('writer');
         if (account === 'other') expect(drive.saveLibraryToDrive).toHaveBeenCalledTimes(1);
       }
       await act(async () => { await vi.advanceTimersByTimeAsync(2000); });
@@ -234,7 +375,7 @@ describe('Oversaid m17 workspace', () => {
       expect(drive.saveLibraryToDrive).toHaveBeenCalledTimes(2);
       expect(drive.saveLibraryToDrive).toHaveBeenLastCalledWith('fresh', expect.objectContaining({
         aliases: [expect.objectContaining({ name: 'Default alias' }), expect.objectContaining({ name: 'Writing' })],
-      }), 'file');
+      }), 'file', undefined, undefined, library);
     } finally {
       vi.useRealTimers();
     }
@@ -305,7 +446,6 @@ describe('Oversaid m17 workspace', () => {
     expect(await screen.findByText(/On-device Gemini Nano ready/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Add what to keep private' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Import earlier posts' })).toBeInTheDocument();
-    // Theme dots stay crisp and directly accessible in the top bar.
     expect(screen.getByRole('group', { name: 'Colour theme' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Theme: Paper' }));
     expect(document.documentElement.dataset.theme).toBe('paper');
@@ -341,7 +481,7 @@ describe('Oversaid m17 workspace', () => {
     const field = screen.getByLabelText<HTMLTextAreaElement>('Draft post text');
     expect(field).toHaveValue(ORIGINAL);
     expect(field.parentElement!.querySelector('.post-mirror [data-wk]')).toBeNull();
-    expect(screen.getByRole('button', { name: '3 posts' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Earlier posts (3)' })).toBeInTheDocument();
     expect(screen.getByText('version 1')).toBeInTheDocument();
 
     await user.type(field, ' ');
@@ -349,7 +489,7 @@ describe('Oversaid m17 workspace', () => {
     expect(screen.getByText('version 2')).toBeInTheDocument();
   });
 
-  it('keeps multi-line private concerns strictly on-device and out of Every word that is sent', async () => {
+  it('keeps multi-line private concerns strictly on-device and out of Review details', async () => {
     vi.mocked(hybridService.runLocalPrivateEdit).mockImplementation(async (params) => ({
       ...readyProposal(params),
       reviewTopics: ['location', 'employer', 'identity', 'community_affiliation'],
@@ -372,7 +512,7 @@ describe('Oversaid m17 workspace', () => {
     expect(screen.getByText('Name')).toBeInTheDocument();
     expect(screen.getByText('Political party')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /The point, and what to keep out/ }));
+    await user.click(screen.getByRole('button', { name: /Editing instructions/ }));
     await user.type(screen.getByLabelText('Intended point'), 'Hear from others');
     await user.click(screen.getByRole('button', { name: /Done/ }));
 
@@ -383,8 +523,8 @@ describe('Oversaid m17 workspace', () => {
     expect(screen.queryByLabelText('Anything the editor should know privately?')).toBeNull();
     expect(preview.textContent).toContain('location, job, name and political party');
 
-    await user.click(screen.getByRole('button', { name: 'Every word that is sent' }));
-    await user.click(within(preview).getByRole('button', { name: 'Exact personal content' }));
+    await user.click(screen.getByRole('button', { name: 'Review details' }));
+    await user.click(within(preview).getByRole('button', { name: 'Show text to send' }));
     const rawJson = preview.querySelector('pre')!.textContent!;
     expect(rawJson).toContain('Is it normal to feel tired after moving?');
     expect(rawJson).not.toContain('Hear from others');
@@ -395,9 +535,9 @@ describe('Oversaid m17 workspace', () => {
       'identity',
       'community_affiliation',
     ]);
-    expect(screen.getByText(/Excluded — kept strictly on this device/i)).toBeInTheDocument();
+    expect(screen.getByText(/Excluded from this review/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Keep it here/ }));
+    await user.click(screen.getByRole('button', { name: /Back to draft/ }));
     // Closing preview after a clean zero-edit local prep must NOT leave an empty Check results panel!
     expect(screen.queryByRole('region', { name: 'Check results' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'location, job, name, party' }));
@@ -431,7 +571,7 @@ describe('Oversaid m17 workspace', () => {
     await user.click(screen.getByRole('menuitem', { name: /Four concerns, larger history/i }));
 
     expect(screen.getByRole('button', { name: 'location, job, name, party' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '24 posts' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Earlier posts (24)' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: /^Check example/ }));
 
@@ -474,9 +614,11 @@ describe('Oversaid m17 workspace', () => {
     expect(writeText).toHaveBeenLastCalledWith(REVISED);
     expect(hybridService.runLocalPrivateEdit).not.toHaveBeenCalled();
     expect(hybridService.runApprovedCloudReview).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: /Sent in this session \(0\)/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    expect(within(screen.getByRole('region', { name: 'Run history' })).queryByRole('button')).toBeNull();
+    await user.click(screen.getByRole('button', { name: 'Close sidebar' }));
 
-    await user.click(screen.getByRole('button', { name: '24 posts' }));
+    await user.click(screen.getByRole('button', { name: 'Earlier posts (24)' }));
     await user.type(screen.getByLabelText('Search earlier posts'), 'knocking doors');
     await user.click(screen.getByRole('button', { name: /Spent Saturday knocking doors/ }));
     fireEvent.change(screen.getByRole('textbox', { name: /Text of earlier post E/ }), {
@@ -608,6 +750,149 @@ describe('Oversaid m17 workspace', () => {
     expect(screen.getByText(/Changed since cloud review/i)).toBeInTheDocument();
   });
 
+  it('reopens opted-in reviews after a reload with only the approved post and rating summary', async () => {
+    vi.mocked(hybridService.runLocalPrivateEdit).mockImplementation(async p => readyProposal(p));
+    vi.mocked(hybridService.runApprovedCloudReview).mockImplementation(async p => {
+      p.onDispatch?.();
+      return {
+        reviewId: 'rev_history', requestId: p.requestId, sessionGeneration: p.sessionGeneration,
+        snapshot: p.snapshot, inferenceSource: 'IN_CLOUD', requestedModel: 'test', observedModel: 'test',
+        coverageLabel: '', attributes: [{ topic: 'location', level: 'low' }], findings: [],
+        rejectedFindingsCount: 0, rejectedReasons: [], completedAt: new Date().toISOString(), elapsedMs: 5,
+      };
+    });
+    const user = userEvent.setup();
+    const first = render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Open the fictional example' }));
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    await user.click(screen.getByRole('button', { name: 'Account menu, Guest' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Settings' }));
+    const setting = screen.getByRole('checkbox', { name: /Save future Gemini reviews/ });
+    expect(setting).not.toBeChecked();
+    await user.click(setting);
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: /^Check/ }));
+    await user.click(await screen.findByRole('button', { name: /^Send/ }));
+    await screen.findByLabelText('Protected attribute ratings');
+    const snapshot = vi.mocked(hybridService.runApprovedCloudReview).mock.calls[0]![0].snapshot;
+    expect(snapshot.excerpts.length).toBeGreaterThan(0);
+    const record = JSON.parse(localStorage.getItem(Object.keys(localStorage).find(k => k.includes('/run/'))!)!);
+    expect(record.post).toBe(snapshot.candidateText);
+    expect(JSON.stringify(record)).not.toContain(snapshot.excerpts[0]!.text);
+    expect(record).not.toHaveProperty('privateNote');
+    first.unmount();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    await user.click(within(screen.getByRole('region', { name: 'Run history' })).getByRole('button', { name: /Reviewed/ }));
+    expect(screen.getByText('Location', { selector: 'dt' })).toBeInTheDocument();
+    expect(screen.getByText('Low', { selector: 'dd' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Delete saved run' }));
+    await user.click(screen.getByRole('button', { name: 'Confirm deletion' }));
+    expect(within(screen.getByRole('region', { name: 'Run history' })).queryByRole('button')).toBeNull();
+    expect(Object.keys(localStorage).some(k => k.includes('/run/'))).toBe(false);
+  });
+
+  it('restores imported writing and a finished review on a second browser with an empty local history', async () => {
+    const session = { uid: 'shared-writer', email: 'writer@example.test', displayName: 'Writer', photoURL: 'https://example.test/writer.jpg', accessToken: 'token' };
+    vi.mocked(drive.signInWithGoogleDrive).mockResolvedValue(session);
+    let remote = drive.createDefaultLibrary();
+    vi.mocked(drive.loadLibraryFromDrive).mockImplementation(async () => ({ fileId: 'file', library: remote }));
+    vi.mocked(drive.saveLibraryToDrive).mockImplementation(async (_token, library) => {
+      remote = drive.parseLibraryJson(JSON.parse(JSON.stringify(library)), true);
+      return { fileId: 'file' };
+    });
+    vi.mocked(hybridService.runLocalPrivateEdit).mockImplementation(async p => readyProposal(p));
+    vi.mocked(hybridService.runApprovedCloudReview).mockImplementation(async p => {
+      p.onDispatch?.();
+      return {
+        reviewId: 'account-run', requestId: p.requestId, sessionGeneration: p.sessionGeneration,
+        snapshot: p.snapshot, inferenceSource: 'IN_CLOUD', requestedModel: 'test', observedModel: 'test',
+        coverageLabel: '', attributes: [{ topic: 'location', level: 'low' }], findings: [],
+        rejectedFindingsCount: 0, rejectedReasons: [], completedAt: new Date().toISOString(), elapsedMs: 3,
+      };
+    });
+    const user = userEvent.setup();
+    window.history.replaceState(null, '', '/#/workspace');
+    const first = render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Import earlier posts' }));
+    await user.click(screen.getByRole('button', { name: 'Paste posts' }));
+    fireEvent.change(screen.getByLabelText('Bulk paste earlier posts'), { target: { value: 'Morning walk.\n\nEvening train.' } });
+    await user.click(screen.getByRole('button', { name: 'Import 2' }));
+    await user.click(screen.getByRole('button', { name: 'Connect Google Drive' }));
+    await user.click(screen.getByRole('button', { name: /Done/ }));
+    fireEvent.change(screen.getByLabelText('Draft post text'), { target: { value: 'A question about the night train.' } });
+    await user.click(screen.getByRole('button', { name: /^Check/ }));
+    await user.click(await screen.findByRole('button', { name: /^Send/ }));
+    await waitFor(() => expect(remote.runs).toHaveLength(1), { timeout: 3000 });
+    expect(remote.runs![0]).toMatchObject({ post: 'A question about the night train.', earlierPostCount: 2 });
+    expect(remote.runs![0]).not.toHaveProperty('snapshot');
+    await user.click(screen.getByRole('button', { name: 'Account menu, Writer' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Profile' }));
+    expect(screen.getByText('Saved runs').nextElementSibling).toHaveTextContent(/^1$/);
+    expect(screen.getByText('Archived posts').nextElementSibling).toHaveTextContent(/^2$/);
+    first.unmount();
+    window.history.replaceState(null, '', '/#/workspace');
+    localStorage.clear();
+    sessionStorage.clear();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    await user.click(screen.getByRole('button', { name: 'Account menu, Guest' }));
+    await user.click(screen.getByRole('menuitem', { name: 'Sign in with Google' }));
+    await user.click(await screen.findByRole('button', { name: /A question about the night train.*Reviewed/ }));
+    expect(screen.getByRole('dialog', { name: 'Run details' })).toHaveTextContent('LocationLow');
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(screen.getByRole('button', { name: /Writing archive/ }));
+    expect(screen.getByText('Morning walk.', { selector: '.ws-prow-t' })).toBeInTheDocument();
+    expect(screen.getByText('Evening train.', { selector: '.ws-prow-t' })).toBeInTheDocument();
+    const trigger = screen.getByRole('button', { name: 'Account menu, Writer' });
+    const avatar = trigger.querySelector('img')!;
+    expect(avatar).toHaveAttribute('src', session.photoURL);
+    expect(avatar).toHaveAttribute('referrerpolicy', 'no-referrer');
+    fireEvent.error(avatar);
+    expect(within(trigger).getByText('W')).toBeInTheDocument();
+    await user.click(trigger);
+    expect(screen.getByRole('menu', { name: 'Account actions' })).toHaveTextContent(session.email);
+    await user.click(screen.getByRole('menuitem', { name: 'Profile' }));
+    expect(screen.getByRole('heading', { name: 'Writer' })).toBeInTheDocument();
+    expect(screen.getByText('Saved runs').nextElementSibling).toHaveTextContent(/^1$/);
+    expect(screen.getByText('Archived posts').nextElementSibling).toHaveTextContent(/^2$/);
+    expect(screen.getByText('Days with runs').nextElementSibling).toHaveTextContent(/^1$/);
+  });
+
+  it('opens account actions by keyboard and returns from support to the same draft', async () => {
+    window.history.replaceState(null, '', '/#/workspace');
+    const user = userEvent.setup();
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('Draft post text'), { target: { value: 'Keep this thought.' } });
+    const trigger = screen.getByRole('button', { name: 'Account menu, Guest' });
+    trigger.focus();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('menuitem', { name: 'Sign in with Google' })).toHaveFocus();
+    expect(screen.getByRole('menuitem', { name: /Upgrade plan/ })).toBeDisabled();
+    expect(screen.getByRole('menuitem', { name: 'Report a bug' })).toHaveAttribute('href', expect.stringContaining('mailto:whimsinn@gmail.com?subject=Oversaid%20bug'));
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole('menu', { name: 'Account actions' })).toBeNull();
+    await user.click(trigger);
+    await user.click(screen.getByRole('menuitem', { name: 'Get help' }));
+    expect(location.hash).toBe('#/support');
+    expect(screen.getByRole('heading', { name: 'Help & contact' })).toHaveFocus();
+    expect(screen.getByRole('link', { name: 'whimsinn@gmail.com' })).toHaveAttribute('href', 'mailto:whimsinn@gmail.com');
+    await user.click(screen.getByRole('button', { name: 'Workspace' }));
+    expect(screen.getByLabelText('Draft post text')).toHaveValue('Keep this thought.');
+  });
+
+  it('directs a writer to extract a compressed archive before importing its posts', async () => {
+    window.history.replaceState(null, '', '/#/workspace');
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Import earlier posts' }));
+    const postsPanel = screen.getByRole('region', { name: 'In public: what others can read' });
+    fireEvent.drop(postsPanel, { dataTransfer: { files: [new File(['PK'], 'archive.zip')] } });
+    expect(await screen.findByText(/Extract the archive first/)).toBeInTheDocument();
+    expect(screen.getByText('Add earlier posts from this account')).toBeInTheDocument();
+  });
+
   it('checks the latest keystrokes and waits for a separate approval shortcut', async () => {
     vi.mocked(hybridService.runLocalPrivateEdit).mockImplementation(async params => readyProposal(params));
     render(<App />);
@@ -650,7 +935,10 @@ describe('Oversaid m17 workspace', () => {
     const sent = vi.mocked(hybridService.runApprovedCloudReview).mock.calls[0]![0].snapshot;
     expect(sent.excerpts).toHaveLength(2);
     expect(JSON.stringify(sent)).not.toContain('Roosevelt Island');
-    expect(screen.getByRole('button', { name: /Sent in this session \(1\)/i })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Run history' }));
+    await user.click(within(screen.getByRole('region', { name: 'Run history' })).getByRole('button', { name: /Failed/ }));
+    expect(screen.getByRole('dialog', { name: 'Run details' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Close' }));
 
     // Even if draft changes, retrying stages the exact failed snapshot!
     await user.type(screen.getByLabelText('Draft post text'), ' Extra unsent words.');
@@ -658,7 +946,7 @@ describe('Oversaid m17 workspace', () => {
     expect(screen.getByText(/Send this exact version to Gemini again/i)).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'Post in this send' }).textContent).toBe(sent.candidateText);
     expect(screen.queryByLabelText('Draft post text')).toBeNull();
-    await user.click(screen.getByRole('button', { name: /Keep it here/ }));
+    await user.click(screen.getByRole('button', { name: /Back to draft/ }));
     expect(screen.getByLabelText('Draft post text')).toHaveValue(ORIGINAL + ' Extra unsent words.');
     await user.click(screen.getByRole('button', { name: 'Preview the same version again' }));
     vi.mocked(hybridService.runApprovedCloudReview).mockRejectedValueOnce(new Error('App Check failed.'));
@@ -680,7 +968,7 @@ describe('Oversaid m17 workspace', () => {
 
     const preview = await screen.findByTestId('cloud-boundary-preview');
     expect(preview.textContent).toContain('This post and all 3 earlier posts');
-    expect(preview.textContent).toContain('Every earlier post is included');
+    expect(preview.textContent).toContain('Uncheck a post to leave it out');
     await user.click(screen.getAllByRole('button', { name: /Remove E\d+ from this send/i })[1]!);
     expect(preview.textContent).toContain('This post and 2 of 3 earlier posts');
     await user.click(screen.getByRole('button', { name: /^Send/ }));
@@ -705,7 +993,7 @@ describe('Oversaid m17 workspace', () => {
     await user.click(screen.getByRole('button', { name: 'Write a post' }));
     await user.type(screen.getByLabelText('Draft post text'), 'I work at Stripe in Dublin. Any visa advice?');
     await user.click(screen.getByRole('button', { name: 'Add what to keep private' }));
-    await user.click(screen.getByRole('button', { name: /The point, and what to keep out/ }));
+    await user.click(screen.getByRole('button', { name: /Editing instructions/ }));
     await user.type(screen.getByLabelText('Add something that must stay out'), 'Acme in Dublin{Enter}');
     await user.click(screen.getByRole('button', { name: /Done/ }));
     await user.click(screen.getByRole('button', { name: /^Check/ }));
@@ -801,13 +1089,13 @@ describe('Oversaid m17 workspace', () => {
     }));
 
     await user.click(screen.getByRole('button', { name: /^Check/ }));
-    await user.click(await screen.findByRole('button', { name: 'Every word that is sent' }));
-    await user.click(screen.getByRole('button', { name: '+ Add attribute' }));
+    await user.click(await screen.findByRole('button', { name: 'Review details' }));
+    await user.click(screen.getByRole('button', { name: '+ Add topic' }));
     await user.click(screen.getByRole('button', { name: '+ Employer' }));
     await user.click(screen.getByRole('button', { name: '+ Location' }));
     expect(screen.queryByRole('radiogroup', { name: 'Cloud Gemini model' })).not.toBeInTheDocument();
     expect(screen.getByText('Gemini 4 Hydrogen · Medium thinking')).toBeVisible();
-    await user.click(screen.getByRole('button', { name: 'Exact personal content' }));
+    await user.click(screen.getByRole('button', { name: 'Show text to send' }));
     const shown = screen.getByTestId('cloud-boundary-preview').querySelector('pre')!.textContent!;
     expect(JSON.parse(shown).reviewTopics).toEqual(['employer', 'location']);
 
@@ -865,7 +1153,7 @@ describe('Oversaid m17 workspace', () => {
     // Copy and Save to earlier posts!
     await user.click(screen.getByRole('button', { name: /^Copy/ }));
     await user.click(await screen.findByRole('button', { name: 'Save to earlier posts' }));
-    expect(screen.getByRole('button', { name: '1 post' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Earlier posts (1)' })).toBeInTheDocument();
   });
 
   it('loads the selected WebGPU model and lets the writer retry a failed switch', async () => {

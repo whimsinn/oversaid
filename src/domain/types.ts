@@ -213,6 +213,11 @@ export interface CloudReviewResult {
   readonly elapsedMs: number;
 }
 
+export function summarizeReviewRatings(review: CloudReviewResult) {
+  const ratings = review.attributes ?? review.findings.map(f => ({ topic: f.topic, level: 'elevated' as const }));
+  return ratings.map(({ topic, level }) => ({ topic, level }));
+}
+
 export type EditOutcome =
   | 'proposed_change'
   | 'no_change'
@@ -320,6 +325,8 @@ export interface DiffSegment {
 }
 
 export interface SessionReceipt {
+  readonly ratings?: readonly Pick<AttributeRating, 'topic' | 'level'>[];
+  readonly scope?: string;
   readonly receiptId: string;
   readonly requestId: string;
   readonly dispatchedAt: string;
@@ -338,6 +345,7 @@ export interface CandidateHistoryEntry {
 }
 
 export interface ActiveJob {
+  readonly rehearsal?: boolean;
   readonly requestId: string;
   readonly sessionGeneration: number;
   readonly snapshot: PublicSnapshot;

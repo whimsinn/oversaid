@@ -1,19 +1,21 @@
 # Oversaid
 
-**Keep your point. Choose what you reveal.**
-
 Oversaid helps people writing under a pseudonym see what a reader might infer by combining their new post with earlier public writing. It runs on fictional examples without an account. The live workflow uses an on-device editor and an optional cloud reader.
 
 ## Use the workspace
 
 1. Choose **Write a post** or **Open the fictional example**. Write the post, then add what you want to keep private. You can keep specific words, name phrases to leave out and add earlier posts under the same alias.
-2. Choose **Check** or press Ctrl+Enter (Command+Enter on Mac). When available, the local model prepares the post. Review any suggested wording. With a configured cloud reader you can also preview a manually edited post.
-3. Review **Post in this send**, the earlier posts and dates, and the attributes the reader will check. Expand **Every word that is sent** for the exact packet. Select **Send** to approve that version, or **Keep it here** to return to editing. The private note and keep-out list stay on the device. Review topics inferred from the note are visible in the preview and included in the approved request. Any words in the approved public text can reach the reader.
+2. Under the draft, choose **Import earlier posts** (or **Earlier posts** with a count) to add one post, paste several separated by blank lines, or import a file. Extract compressed archives first. Choose **Check** or press Ctrl+Enter (Command+Enter on Mac). When available, the local model prepares the post. Review any suggested wording. With a configured cloud reader you can also preview a manually edited post.
+3. Review **Post in this send**, the earlier posts and dates, and the attributes the reader will check. Expand **Review details** to see exactly what Gemini will receive. Select **Send** to approve that version, or **Back to draft** to return to editing. The private note and keep-out list stay on the device. Review topics inferred from the note are visible in the preview and included in the approved request. Any words in the approved public text can reach the reader.
 4. Inspect the ratings and cited passages. The local editor can propose changes for elevated attributes. Compare **Before** and **After**, edit or undo suggestions, then copy the version you want. **Check again** stages a fresh review.
 
 Each alias holds up to 5,000 earlier posts. Each check sends every earlier post to the cloud reader unless you leave it out. On-device ranking lists the most relevant posts first. In the preview you can search for posts and leave out a post or every match. Posts you leave out stay out of later checks until you include them again. One review carries about 640,000 characters of earlier posts, including the markup that numbers each sentence. That holds roughly 850 posts of 500 characters or 1,250 posts of 280. A larger archive sends its most relevant posts up to that limit, and the preview lets you swap in others. A review checks up to 10 monitored topics. In a Mastodon outbox, Oversaid imports public and unlisted posts that address the public audience. Check the selection before approving a send.
 
-Drafts and private notes live in the current tab. To retain earlier posts, export the alias library as JSON or connect the optional Google Drive app-folder sync. Drive saves earlier posts and alias information. Use one editing session at a time for a synced library. On a shared tab, export any earlier posts you want to keep and clear the workspace before switching Drive accounts. The fictional rehearsal runs scripted steps when a required model is unavailable. The evaluation lab is at `#/evaluation`.
+Open **Guest** at the foot of the sidebar and choose **Sign in with Google**. Your Google photo and name then open the account menu. On a narrow screen, open the sidebar beside the Oversaid wordmark. **Writing archive** opens the importer. Imported earlier posts save to the active alias in your private Drive app folder. Wait for **Saved to Google Drive** before closing the tab. On another device, sign in to the same Google account to reopen the archive. **Settings → Sync now** fetches current account data in an open workspace. Guests can export their earlier posts as JSON.
+
+**Run history** in the sidebar lists Gemini sends. Select a run to read its approved post and ratings. Signed-in accounts save finished runs to Drive by default. **Settings** lets you turn saving off, delete saved history, or copy older browser-only account runs to Drive. Guests can opt in to browser-only saving. Open **Profile** in the account menu for saved runs, archived posts and daily activity. **Get help** opens the support and contact page. Unsent drafts, private instructions and the exact send receipt stay in the current tab. The fictional rehearsal and local-only edits do not send posts. The evaluation lab is at `#/evaluation`.
+
+For a separate installation, enable Google as a Firebase Authentication provider, authorize the site’s domain, enable the Google Drive API in the same Cloud project and provide the Firebase web app settings below. Oversaid requests the Drive app-data folder scope. A new browser session may ask for Google authorization again.
 
 ## Requirements & Hardware Setup
 
@@ -50,8 +52,12 @@ npm run dev
 
 ### Firebase Hosting Deployment
 
+The release build checks the Firebase web configuration, public App Check site key and billing disclosure before building. Use the ordinary development build for local-only installations.
+
+The public privacy policy is served at `/privacy.html` and works without JavaScript. After publishing a release, check the homepage and privacy links under Google Auth Platform → Branding and the publishing status under Audience. For a separate installation, use its own site URL in the social metadata and its Firebase Auth domain in the Hosting Content Security Policy.
+
 ```bash
-npm run build
+npm run build:release
 npx firebase-tools login
 npx firebase-tools deploy --only hosting --project YOUR_PROJECT_ID
 ```

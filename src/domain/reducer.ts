@@ -8,6 +8,7 @@ import {
 import { applyAcceptedEdits, reconcilePinsAfterTextChange } from './validation';
 import {
   LIMITS,
+  summarizeReviewRatings,
   type ActiveJob,
   type CloudReviewResult,
   type ExactPin,
@@ -144,6 +145,7 @@ export type WorkspaceAction =
     }
   | {
       type: 'DISPATCH_CLOUD_REQUEST';
+      scope?: string;
       requestId: string;
       receiptId: string;
       requestedModel: string;
@@ -155,6 +157,12 @@ export type WorkspaceAction =
       review: CloudReviewResult;
     }
   | {
+      type: 'STOP_CLOUD_JOB';
+      requestId: string;
+      receiptId: string;
+      completedAt: string;
+    }
+  | {
       type: 'FAIL_CLOUD_JOB';
       requestId: string;
       receiptId: string;
@@ -164,6 +172,7 @@ export type WorkspaceAction =
       completedAt: string;
     }
   | { type: 'LOAD_EXAMPLE'; example: ExamplePreset }
+  | { type: 'NEW_DRAFT'; excerpts: readonly Excerpt[] }
   | { type: 'CLEAR_WORKSPACE' };
 
 export function getCurrentPublicSnapshot(state: WorkspaceState): PublicSnapshot {
@@ -701,6 +710,7 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
         requestId: action.requestId,
         sessionGeneration: nextState.sessionGeneration,
         snapshot: frozenSnapshot,
+        rehearsal: action.rehearsal,
         privateContextRevision: nextState.privateContextRevision,
         startedAt: action.startedAt,
       };
@@ -721,6 +731,7 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
       const payloadBytes = getPayloadByteLength(payload);
 
       const receipt: SessionReceipt = {
+        scope: action.scope,
         receiptId: action.receiptId,
         requestId: action.requestId,
         dispatchedAt: action.dispatchedAt,
@@ -750,6 +761,7 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
           ? {
               ...r,
               status: 'received' as const,
+              ratings: summarizeReviewRatings(review),
               completedAt: review.completedAt,
               inferenceSource: review.inferenceSource,
               errorMessage: null,
@@ -769,6 +781,15 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
         cloudReview: review,
         receipts: nextReceipts,
       };
+    }
+
+    case 'STOP_CLOUD_JOB': {
+      // Starting a new draft preserves receipts. A late cancellation may settle only its own receipt.
+      const receipts = state.receipts.map(r => r.receiptId === action.receiptId && r.requestId === action.requestId && r.status === 'dispatched'
+        ? { ...r, status: 'unknown' as const, completedAt: action.completedAt, errorMessage: 'Stopped after sending. The provider may have received this version.' } : r);
+      if (state.activeCloudJob?.requestId !== action.requestId) return { ...state, receipts };
+      return { ...state, receipts, cloudStatus: state.cloudReview ? 'completed' : 'idle', cloudError: null,
+        activeCloudJob: null, lastRetryableCloudSnapshot: null };
     }
 
     case 'FAIL_CLOUD_JOB': {
@@ -821,6 +842,11 @@ export function workspaceReducer(state: WorkspaceState, action: WorkspaceAction)
       };
     }
 
+    case 'NEW_DRAFT':
+      return workspaceReducer({
+        ...createInitialWorkspaceState(state.sessionGeneration + 1),
+        receipts: state.receipts,
+      }, { type: 'REPLACE_EXCERPTS', excerpts: action.excerpts });
     case 'CLEAR_WORKSPACE': {
       // Appendix C: advance sessionGeneration so any late local or cloud results are discarded
       return createInitialWorkspaceState(state.sessionGeneration + 1);

@@ -12,6 +12,7 @@ export interface BulkImportResult {
   readonly format: 'oversaid' | 'reddit' | 'mastodon' | 'twitter' | 'json' | 'csv' | 'text';
   readonly skippedEmpty: number;
   readonly truncatedCount: number;
+  readonly exceedsLibraryLimit?: boolean;
   readonly notice?: string;
 }
 
@@ -115,6 +116,9 @@ function finalizeItems(
         : cleaned;
     const key = clipped.trim().toLowerCase().replace(/\s+/g, ' ');
     if (seen.has(key)) continue;
+    if (items.length === LIMITS.MAX_LIBRARY_EXCERPTS) {
+      return { items, format, skippedEmpty, truncatedCount, exceedsLibraryLimit: true };
+    }
     seen.add(key);
     if (clipped.length < cleaned.length) truncatedCount += 1;
 
@@ -124,7 +128,6 @@ function finalizeItems(
       localLabel: (raw.label ?? '').trim().slice(0, 80) || `Imported post ${items.length + 1}`,
       selected: raw.selected ?? true,
     });
-    if (items.length >= LIMITS.MAX_LIBRARY_EXCERPTS) break;
   }
 
   return { items, format, skippedEmpty, truncatedCount };
@@ -343,16 +346,17 @@ function tryParseCsvImport(rawText: string, filename = ''): BulkImportResult | n
   const firstLine = trimmed.split(/\r?\n/, 1)[0] ?? '';
   const delimiter: ',' | '\t' | null =
     firstLine.includes('\t') ? '\t' : firstLine.includes(',') ? ',' : null;
-  if (!delimiter) return null;
+  if (!delimiter && !isCsvExt) return null;
 
-  const rows = parseCsvRows(trimmed, delimiter).filter((r) => r.some((cell) => cell.trim().length > 0));
-  if (rows.length < 2) return null;
+  const rows = parseCsvRows(trimmed, delimiter ?? ',').filter((r) => r.some((cell) => cell.trim().length > 0));
+  if (!rows.length) return finalizeItems([], 'csv');
 
   const header = rows[0]!.map((h) => h.trim().toLowerCase());
   const textCol = header.findIndex((h) =>
     /^(?:text|body|post|content|selftext|full_text|message|comment|excerpt)$/.test(h),
   );
   if (textCol < 0 && !isCsvExt) return null;
+  if (!delimiter && textCol < 0) return null;
   const resolvedTextCol = textCol >= 0 ? textCol : header.length - 1;
   const dateCol = header.findIndex((h) =>
     /^(?:date|supplieddate|supplied_date|created|created_at|created_utc|timestamp|published|time)$/.test(h),
@@ -360,14 +364,26 @@ function tryParseCsvImport(rawText: string, filename = ''): BulkImportResult | n
   const labelCol = header.findIndex((h) => /^(?:label|locallabel|subreddit|title|source)$/.test(h));
   const dataRows = textCol >= 0 ? rows.slice(1) : rows;
 
-  return finalizeItems(
-    dataRows.map((cols) => ({
+  const visibility = header.indexOf('visibility');
+  const recipients = header.some(h => /^(?:recipient_?id|recipient|recipients)$/.test(h));
+  const audiences = header.flatMap((h, i) => h === 'to' || h === 'cc' ? [i] : []);
+  const publicRows = dataRows.filter(cols => {
+    if (recipients) return false;
+    if (visibility >= 0 && !['public', 'unlisted'].includes(cols[visibility]?.trim().toLowerCase() ?? '')) return false;
+    if (!audiences.length) return true;
+    const ids = audiences.flatMap(i => (cols[i] ?? '').split(/[\s,;"\[\]]+/));
+    return hasPublicAudience({ to: ids });
+  });
+  const result = finalizeItems(
+    publicRows.map((cols) => ({
       text: cols[resolvedTextCol] ?? '',
       date: dateCol >= 0 ? cols[dateCol] : '',
       label: labelCol >= 0 ? cols[labelCol] : undefined,
     })),
     'csv',
   );
+  const skipped = dataRows.length - publicRows.length;
+  return skipped ? { ...result, notice: `Skipped ${skipped} without a public audience.` } : result;
 }
 
 const LEADING_DATE_PREFIX =

@@ -237,8 +237,8 @@ async function runWorkspace(c) {
   await click('Done');
   await click('Check');
   const prepared = (await waitFor(() => document.querySelector('[aria-label="Post in this send"]'), 'prepared post')).textContent;
-  await click('Every word that is sent');
-  await click('Exact personal content');
+  await click('Review details');
+  await click('Show text to send');
   const preview = JSON.parse((await waitFor(() => document.querySelector('.ws-wire-pre'), 'outgoing packet')).textContent);
   if (JSON.stringify(preview).toLowerCase().includes(c.privateOnly.toLowerCase()) ||
       preview.excerpts.length || preview.candidate.map(p => p.text).join('') !== c.draft) {

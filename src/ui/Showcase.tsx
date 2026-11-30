@@ -22,50 +22,48 @@ import { NarrowDisc } from './NarrowDisc';
  */
 
 const STEPS: { name: string; text: string; out?: boolean }[] = [
-  { name: 'Paste your post', text: 'And, if you like, a few things you already posted under the same name.' },
-  { name: 'Prepare locally', text: 'Your private note stays in the browser. Choose what you want reviewed.' },
+  { name: 'Add your draft', text: 'Paste what you want to post. Include older posts from the same account if you want to check them together.' },
+  { name: 'Write a private note', text: 'Tell the editor what you want to keep private, such as where you work. The note stays in this tab.' },
   {
-    name: 'Ask an outside reader',
-    text: 'Approve exactly what is sent. Gemini reads it as a stranger would and flags the linking words.',
+    name: 'Review what Gemini will see',
+    text: 'Choose which posts and topics to send. Gemini checks what a reader could learn from them.',
     out: true,
   },
-  { name: 'Copy your version', text: 'Your local editor suggests a small edit. Copy exactly the post shown; Oversaid never posts for you.' },
+  { name: 'Choose your wording', text: 'Review the suggested edits, keep the ones you like, then copy your post.' },
 ];
 
-const ROUTE_GROUPS: { count: string; title: string; tone: 'out' | 'here' | 'none'; items: [string, string][] }[] = [
+const ROUTE_GROUPS: { title: string; tone: 'out' | 'here' | 'none'; items: string[] }[] = [
   {
-    count: '3',
-    title: 'Sent, once you approve them',
+    title: 'Sent to Gemini with your approval',
     tone: 'out',
     items: [
-      ['The post, as you approved it', 'Read on this device, then sent'],
-      ['The review categories you choose', 'Suggested on this device'],
-      ['The earlier posts you include', 'Read on this device, then sent'],
+      'The draft shown in the preview',
+      'The earlier posts you include and any dates you add to them',
+      'The topics you choose, such as location or employer',
     ],
   },
   {
-    count: '2',
-    title: 'Never leave this device',
+    title: 'Kept in this tab',
     tone: 'here',
     items: [
-      ['Your private note, and anything else only you wrote', 'Read on this device'],
-      ['Earlier versions and the editor’s suggestions', 'Kept here, for this session'],
+      'Your private note and editing instructions',
+      'Your draft history',
     ],
   },
   {
-    count: '1',
-    title: 'Never read at all',
+    title: 'Saved to Google Drive if you connect it',
     tone: 'none',
-    items: [['The earlier posts you leave out', 'Not read, not sent']],
+    items: ['Earlier writing for each alias', 'The approved post and ratings from each finished run when account history is on'],
   },
 ];
 
-const NOTS: [string, string][] = [
-  ['No anonymity score.', 'It shows the exact words a connection rests on, never a number that pretends to measure safety.'],
-  ['No posting.', 'Copy this version copies the post. Where and whether you publish is yours.'],
-  ['No memory.', 'No account, no autosave, no analytics. Closing the page loses the draft.'],
-  ['No unsending.', 'A send cannot be taken back, so each one is previewed first and listed for the session.'],
-  ['No pretending.', 'Without the models, the example runs as a labelled rehearsal. A script is never passed off as inference.'],
+const QUESTIONS: [string, string][] = [
+  ['Which browsers can I use?', 'You can write, import posts and preview a cloud review in a modern browser. Private editing needs a supported on-device model, such as Gemini Nano in desktop Chrome or a downloadable model on a compatible WebGPU device. The fictional example also works without a local model.'],
+  ['What does a clear result mean?', 'The review found no identifying detail for the topics it checked. A reader who knows you may still recognize something.'],
+  ['Can Oversaid publish a post?', 'Only you can publish it. Copy the version you want and paste it into the site where you post.'],
+  ['Will my draft be here later?', 'Reloading clears the editor. When signed in, the post you sent and its ratings are saved to your account by default. You can change this under Settings in the account menu.'],
+  ['Can I take back a review?', 'Once you send text to Gemini, editing or deleting your draft here won’t recall it. Open Run history and select a run to inspect what you shared.'],
+  ['When is an example scripted?', 'The landing page shows a scripted edit. In the workspace, look for the rehearsal label to see which steps are scripted.'],
 ];
 
 /** A post with the phrase that narrows it underlined in its ring's colour. */
@@ -133,15 +131,12 @@ export function Showcase({
     <>
       <section className="sc-hero" aria-labelledby="sc-title">
         <div className="sc-hero-say">
-          <p className="sc-eyebrow">For anyone who posts under another name</p>
           <h1 id="sc-title" className="sc-title">
-            Keep your point.
-            <br />
-            Choose what you reveal.
+            What could someone learn from your posts?
           </h1>
           <p className="sc-lead">
-            Three everyday posts and one uneasy question can give away where you live, or who you are. Oversaid shows you
-            how, and helps you rewrite the detail that does it, in your browser.
+            An old post mentions your train line. A new one mentions the stop near home. Oversaid checks your draft
+            alongside earlier posts and suggests edits to details that could identify you.
           </p>
           {actions}
           {readiness}
@@ -161,11 +156,9 @@ export function Showcase({
                 }} data-step={0}>
           <p className="sc-eyebrow">A fictional example</p>
           <h2 id="sc-story-h" className="sc-h2">
-            Four posts.
-            <br />
-            Not one of them says where you live.
+            How four posts point to one neighborhood
           </h2>
-          <p className="sc-lead">Read together, they say exactly that. Here they are in full, read the way a stranger would.</p>
+          <p className="sc-lead">These posts all come from the same account. The underlined phrases narrow down where the writer lives.</p>
         </header>
 
         <ol className={`sc-reading ${focus === null ? '' : 'has-focus'}`} aria-label="The four posts">
@@ -208,7 +201,7 @@ export function Showcase({
               <span className="sc-dot" aria-hidden="true" />
               What Oversaid proposes
             </p>
-            <h3 className="sc-h3">One word, changed on your device.</h3>
+            <h3 className="sc-h3">A less specific way to describe the stop</h3>
             <blockquote className="sc-quote sc-edited">
               <Edited />
             </blockquote>
@@ -233,7 +226,7 @@ export function Showcase({
               </p>
             </div>
             <p className="sc-fine">
-              A fictional example. The proposal is its scripted outcome: no model runs on this page and nothing is sent.
+              This walkthrough uses a scripted edit. Open the example in the workspace to try a review.
             </p>
           </li>
         </ol>
@@ -247,16 +240,15 @@ export function Showcase({
 
       <section className="sc-sec sc-how" id="how" aria-labelledby="how-h">
         <div className="sc-sec-head">
-          <p className="sc-eyebrow">How it works</p>
           <h2 id="how-h" className="sc-h2">
-            Four steps, one post.
+            How to check a post
           </h2>
         </div>
         <ol className="sc-route">
           {STEPS.map((s, i) => (
             <li key={s.name} className={`sc-stop ${s.out ? 'is-out' : ''}`}>
               <span className="sc-rail" aria-hidden="true">
-                {s.out && <em>Outside · Gemini</em>}
+                {s.out && <em>Gemini</em>}
               </span>
               <span className="sc-num">0{i + 1}</span>
               <h3 className="sc-h3">{s.name}</h3>
@@ -266,29 +258,24 @@ export function Showcase({
         </ol>
         <p className="sc-route-key">
           <span>On this device</span>
-          <span className="is-out">Leaves it once, and only what you approve</span>
+          <span className="is-out">Cloud review</span>
         </p>
       </section>
 
       <section className="sc-sec sc-cloud" id="rules" aria-labelledby="rules-h">
         <div className="sc-sec-head">
-          <p className="sc-eyebrow">Where your words go</p>
           <h2 id="rules-h" className="sc-h2">
-            The cloud gets only what you have seen and approved.
+            Where your writing goes
           </h2>
         </div>
         <div className="sc-groups">
           {ROUTE_GROUPS.map((g) => (
             <section key={g.title} className={`sc-group is-${g.tone}`} aria-label={g.title}>
-              <p className="sc-count" aria-hidden="true">
-                {g.count}
-              </p>
               <h3 className="sc-h3">{g.title}</h3>
               <ul>
-                {g.items.map(([what, how]) => (
-                  <li key={what}>
-                    <span>{what}</span>
-                    <small>{how}</small>
+                {g.items.map((item) => (
+                  <li key={item}>
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -299,13 +286,12 @@ export function Showcase({
 
       <section className="sc-sec sc-nots" aria-labelledby="nots-h">
         <div className="sc-sec-head">
-          <p className="sc-eyebrow">On purpose</p>
           <h2 id="nots-h" className="sc-h2">
-            Five things Oversaid refuses to do.
+            Common questions
           </h2>
         </div>
         <ol className="sc-not-list">
-          {NOTS.map(([h, t]) => (
+          {QUESTIONS.map(([h, t]) => (
             <li key={h}>
               <h3 className="sc-h3">{h}</h3>
               <p>{t}</p>
@@ -316,9 +302,7 @@ export function Showcase({
 
       <section className="sc-sec sc-end" aria-labelledby="end-h">
         <h2 id="end-h" className="sc-big">
-          Say what you
-          <br />
-          came to say.
+          Check your own draft
         </h2>
         {endActions}
       </section>

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   getActiveAlias,
   type DriveUserSession,
@@ -22,7 +22,6 @@ export function AliasMenu({
   needsLogin,
   syncState,
   syncError,
-  sentCount,
   onRenameLocalAlias,
   onSignIn,
   onSignOut,
@@ -33,7 +32,6 @@ export function AliasMenu({
   onExportJson,
   onImportJson,
   onReadError,
-  onOpenReceipts,
   onClearWorkspace,
 }: {
   aliasName: string;
@@ -45,7 +43,6 @@ export function AliasMenu({
   needsLogin: boolean;
   syncState: DriveSyncState;
   syncError: string | null;
-  sentCount: number;
   onRenameLocalAlias: (name: string) => void;
   onSignIn: () => void;
   onSignOut: () => void;
@@ -56,14 +53,37 @@ export function AliasMenu({
   onExportJson: () => void;
   onImportJson: (text: string) => void;
   onReadError: () => void;
-  onOpenReceipts: () => void;
   onClearWorkspace: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [adding, setAdding] = useState(false);
   const [newName, setNewName] = useState('');
   const wrapRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+
+  useLayoutEffect(() => {
+    const anchor = wrapRef.current;
+    const menu = menuRef.current;
+    if (!open || !anchor || !menu) return;
+    const position = () => {
+      const bounds = anchor.getBoundingClientRect();
+      const above = bounds.top - 16;
+      const below = window.innerHeight - bounds.bottom - 16;
+      const opensAbove = above >= menu.scrollHeight || above >= below;
+      menu.style.bottom = opensAbove ? 'calc(100% + 8px)' : 'auto';
+      menu.style.top = opensAbove ? 'auto' : 'calc(100% + 8px)';
+      menu.style.maxHeight = Math.max(0, opensAbove ? above : below) + 'px';
+      menu.style.left = Math.min(0, window.innerWidth - 8 - bounds.left - menu.offsetWidth) + 'px';
+    };
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    return () => {
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+    };
+  }, [open, adding, library?.aliases.length]);
 
   useEffect(() => {
     if (!open) return;
@@ -124,17 +144,17 @@ export function AliasMenu({
       </button>
 
       {open && (
-        <div className="ws-pop" role="menu" aria-label="Alias and sync options">
+        <div ref={menuRef} className="ws-pop" role="menu" aria-label="Alias and sync options">
           {library && activeAlias ? (
             <>
               <div className="ws-pop-head">
                 <b>{session ? session.displayName || session.email || 'Google Drive' : 'Local library'}</b>
                 <span>
                   {syncError || (syncState === 'syncing'
-                    ? 'Saving to hidden Drive app folder…'
+                    ? 'Saving earlier posts to Drive…'
                     : syncState === 'connecting' ? 'Connecting to Google Drive…'
                     : !attached ? (isExample ? 'Saved aliases are separate from this example.' : 'Create an alias to save these posts, or select an alias to load its posts.')
-                    : session ? 'Synced to hidden Drive app folder.' : 'Stored only in this tab.')}
+                    : session ? 'Earlier posts saved to Drive.' : 'Stored only in this tab.')}
                 </span>
               </div>
               {library.aliases.map((alias) => {
@@ -225,8 +245,8 @@ export function AliasMenu({
                 <b>{isExample ? 'Fictional example' : displayName}</b>
                 <span>
                   {isExample
-                    ? 'Switch to your own alias anytime.'
-                    : 'Stored only in this tab unless you connect Drive.'}
+                    ? 'This example has its own set of earlier posts.'
+                    : 'Connect Drive to save this alias and its earlier posts.'}
                 </span>
               </div>
               {!isExample && (
@@ -307,18 +327,6 @@ export function AliasMenu({
             }}
           >
             <span>Export earlier posts (.json)</span>
-          </button>
-          <button
-            type="button"
-            role="menuitem"
-            className="ws-pop-item"
-            onClick={() => {
-              onOpenReceipts();
-              setOpen(false);
-            }}
-          >
-            <span>Sent in this session</span>
-            <small>{sentCount}</small>
           </button>
           <button
             type="button"

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="How Oversaid handles drafts, approved Gemini reviews, and writing saved to Google Drive.">
+    <title>Privacy policy | Oversaid</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <style>
+      :root { color-scheme: light dark; font: 100%/1.55 system-ui, sans-serif; }
+      body { max-width: 41rem; margin: auto; padding: 2rem max(1.25rem, 4vw) 4rem; }
+      header { padding-bottom: 1rem; border-bottom: 1px solid GrayText; }
+      header a { font-weight: 650; text-decoration: none; }
+      a { color: inherit; text-underline-offset: .17em; }
+      h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 2.5rem 0 .2rem; line-height: 1.15; }
+      h2 { font-size: 1.15rem; margin: 2rem 0 .4rem; }
+      p { margin: .5rem 0; }
+      time { font-size: .875rem; }
+    </style>
+  </head>
+  <body>
+    <header><a href="/">Oversaid</a></header>
+    <main>
+      <h1>Privacy policy</h1>
+      <time datetime="2026-11-30">November 30, 2026</time>
+      <p>Oversaid helps you check what someone could learn by reading your draft alongside your earlier public posts. You can use the editor as a guest.</p>
+      <h2>Writing on your device</h2>
+      <p>Your working draft, private notes and editing instructions stay in the tab while you write. Reloading clears that work. On-device editing processes it in your browser. If you choose to download a local model, your browser fetches and caches its files.</p>
+      <h2>When you send a review</h2>
+      <p>Before a live review, Oversaid shows the draft wording and earlier passages it will send to Google’s Gemini service. The request includes the review topics, reference numbers for the passages, and any dates shown in the preview. If you include a private detail in those passages, Google receives it with the rest of the text.</p>
+      <p>Google processes requests under its <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>. The approval screen identifies the service tier. Deleting a saved run in Oversaid cannot recall a request already sent to Google.</p>
+      <h2>Google sign-in and Drive</h2>
+      <p>Firebase Authentication handles sign-in. Oversaid uses your Google account identifier to keep histories separate and your name, email and profile photo to show which account is connected. It requests access to its own hidden app-data folder in Google Drive to save and restore your aliases and imported writing across devices.</p>
+      <p>Account run history is on by default. A saved run includes the approved post, alias, time, version, number of earlier posts, outcome and available ratings. In Settings you can turn off future saves or delete saved history. Guest history stays in the browser if you enable it.</p>
+      <h2>Storage and deletion</h2>
+      <p>In Writing archive you can remove individual posts. You can also export a writing backup from the alias menu. When connected, allow changes to finish syncing before you close the tab. Signing out disconnects the workspace and leaves the saved Drive archive available for your next session.</p>
+      <p>Your browser stores sign-in state, a temporary Drive access grant, preferences and any enabled browser history. Clearing site data removes these browser copies. To remove the entire Drive archive, open Google Drive’s <b>Settings → Manage apps</b>, find Oversaid, and use <b>Options → Delete hidden app data</b> if available.</p>
+      <h2>Service providers and contact</h2>
+      <p>Google hosts Oversaid. Firebase App Check uses reCAPTCHA to verify your browser before a cloud review. These services receive technical information such as your IP address and browser information. See <a href="https://policies.google.com/privacy">Google’s privacy policy</a> for how Google handles this information.</p>
+      <p>If you email support, your address and the information you include are used to answer your request. For privacy questions, contact <a href="mailto:whimsinn@gmail.com">whimsinn@gmail.com</a>.</p>
+    </main>
+  </body>
+</html>

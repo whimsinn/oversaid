@@ -147,12 +147,16 @@ export async function getApprovedCloudAI(signal?: AbortSignal): Promise<{
   const appCheck = cachedAppCheck;
   try {
     await waitWithSignal(tokenSignal, () => getToken(appCheck));
-  } catch {
+  } catch (error) {
     signal?.throwIfAborted();
     if (tokenTimeout.aborted) throw new Error('App Check timed out before sending the draft. Preview it again to retry.');
+    const code = error && typeof error === 'object' && 'code' in error ? error.code : '';
+    if (!config.appCheckDebugToken && (code === 'appCheck/initial-throttle' || code === 'appCheck/throttled')) {
+      throw new Error('Google temporarily paused verification for this browser. Your draft stayed on this device. You can keep editing and try the cloud review later.');
+    }
     throw new Error(config.appCheckDebugToken
       ? 'App Check could not verify this browser. Enable the Firebase App Check API, then register its debug token under App Check → Apps → Manage debug tokens for this web app. The draft stayed on this device.'
-      : 'App Check could not verify this browser. Check the connection, the Firebase App Check API, the registered website domain and the site key. The draft stayed on this device.');
+      : 'Google could not verify this browser. Your draft stayed on this device. Check your connection and try again, or open Get help in the account menu.');
   }
   signal?.throwIfAborted();
   cachedCloudAI ??= getAI(cloudApp, { backend: new GoogleAIBackend() });

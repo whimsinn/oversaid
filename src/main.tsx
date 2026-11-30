@@ -8,6 +8,7 @@ import '@fontsource-variable/newsreader/opsz.css';
 import { App } from './App';
 import './alias.css';
 import './ui/workspace.css';
+import './ui/sidebar.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

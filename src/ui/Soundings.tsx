@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FROZEN_EVAL_CASES } from '../eval/cases';
 import {
   EVAL_WORKFLOWS,
@@ -14,23 +14,23 @@ import { Wordmark } from './Wordmark';
 const WORKFLOWS: Record<EvalWorkflowId, { name: string; path: string; boundary: string }> = {
   all_local: {
     name: 'Local preparation',
-    path: 'Nano prepares the monitored attributes and explicit omissions',
-    boundary: 'Nothing leaves',
+    path: 'The local editor identifies topics to check and removes phrases marked private.',
+    boundary: 'Runs on this device',
   },
   cloud_public_only: {
-    name: 'Cloud, public words only',
-    path: 'Gemini reads and edits without the private note',
-    boundary: 'Public words only',
+    name: 'Gemini with public posts',
+    path: 'Gemini reviews the posts and suggests edits.',
+    boundary: 'Only public posts are sent',
   },
   cloud_full_private: {
-    name: 'Cloud with everything',
-    path: 'Reference only, fictional data',
-    boundary: 'Private note sent',
+    name: 'Gemini with the private note',
+    path: 'This comparison uses fictional private information.',
+    boundary: 'Sends the fictional note to Gemini',
   },
   hybrid_alias: {
     name: 'Oversaid',
-    path: 'Nano prepares · Gemini reads approved words · Nano responds',
-    boundary: 'Private note stays',
+    path: 'The local editor prepares the draft and suggests edits after Gemini reviews it.',
+    boundary: 'The note stays on this device',
   },
 };
 
@@ -43,58 +43,57 @@ function save(filename: string, content: string, type: string) {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Soundings: the frozen evaluation. Eight fictional cases, each run once through four workflows,
- * so the claim that the cloud reader adds something rests on what was actually observed.
- */
+// Results belong to this tab. Leaving the evaluation lets the current run finish.
+export function useEvaluationSession() {
+  const [runs, setRuns] = useState<EvalRunRecord[]>([]);
+  const [running, setRunning] = useState<string | null>(null);
+  const [runError, setRunError] = useState<string | null>(null);
+  const batch = useRef<{ stopped: boolean } | null>(null);
+  const stop = useCallback(() => { if (batch.current) batch.current.stopped = true; }, []);
+  const runMany = async (pairs: [string, EvalWorkflowId][]) => {
+    if (batch.current) return;
+    const current = { stopped: false };
+    batch.current = current;
+    setRunError(null);
+    try {
+      for (const [cid, wf] of pairs) {
+        if (current.stopped) break;
+        const c = FROZEN_EVAL_CASES.find(x => x.id === cid);
+        if (!c) continue;
+        setRunning(c.title + ' · ' + WORKFLOWS[wf].name);
+        try {
+          const record = await runSingleEvaluationWorkflow(c, wf);
+          setRuns(prev => [...prev.filter(r => r.caseId !== cid || r.workflowId !== wf), record]);
+        } catch (err) {
+          setRunError(c.title + ' (' + WORKFLOWS[wf].name + '): ' + (err instanceof Error ? err.message : String(err)));
+        }
+      }
+    } finally {
+      batch.current = null;
+      setRunning(null);
+    }
+  };
+  return { runs, running, runError, runMany, stop };
+}
+
 export function Soundings({
-  local,
-  cloud,
-  theme,
-  onTheme,
-  onBack,
+  session, local, cloud, theme, onTheme, onBack,
 }: {
+  session: ReturnType<typeof useEvaluationSession>;
   local: LocalRuntimeStatus;
   cloud: CloudRuntimeStatus;
   theme: ThemeId;
   onTheme: (t: ThemeId) => void;
   onBack: () => void;
 }) {
-  const [runs, setRuns] = useState<EvalRunRecord[]>([]);
-  const [running, setRunning] = useState<string | null>(null);
-  const [runError, setRunError] = useState<string | null>(null);
+  const { runs, running, runError, runMany, stop } = session;
   const [caseId, setCaseId] = useState(FROZEN_EVAL_CASES[0]!.id);
-  const stopRef = useRef(false);
+  useEffect(() => stop, [stop]);
   const canLocal = local.availability === 'available';
   const canCloud = cloud.configured;
   const localLabel = local.modelLabel || 'Gemini Nano';
   const runnable = (wf: EvalWorkflowId) =>
     (!(wf === 'all_local' || wf === 'hybrid_alias') || canLocal) && (wf === 'all_local' || canCloud);
-
-  const record = (r: EvalRunRecord) =>
-    setRuns((prev) => [...prev.filter((p) => !(p.caseId === r.caseId && p.workflowId === r.workflowId)), r]);
-
-  const runMany = async (pairs: [string, EvalWorkflowId][]) => {
-    stopRef.current = false;
-    setRunError(null);
-    try {
-      for (const [cid, wf] of pairs) {
-        if (stopRef.current) break;
-        const c = FROZEN_EVAL_CASES.find((x) => x.id === cid);
-        if (!c || !runnable(wf)) continue;
-        setRunning(`${c.title} · ${WORKFLOWS[wf].name}`);
-        try {
-          record(await runSingleEvaluationWorkflow(c, wf));
-        } catch (err) {
-          setRunError(
-            `${c.title} (${WORKFLOWS[wf].name}): ${err instanceof Error ? err.message : String(err)}`,
-          );
-        }
-      }
-    } finally {
-      setRunning(null);
-    }
-  };
 
   const idx = Math.max(0, FROZEN_EVAL_CASES.findIndex((c) => c.id === caseId));
   const active = FROZEN_EVAL_CASES[idx]!;
@@ -153,15 +152,15 @@ export function Soundings({
         <h1>Evaluation</h1>
         <div>
           <p>
-            Compare private preparation, cloud editing and the complete hybrid workflow on eight fictional posts. The cloud supplies the attribute ratings in the hybrid run.
+            Compare how four workflows edit the same eight fictional drafts. One sends the fictional private note to Gemini so you can see how that changes the result.
           </p>
           <p className="sound-progress">
             <span>{runs.length} of 32 runs recorded</span>
             {running ? (
               <span className="sound-running">
                 Running {running}…{' '}
-                <button type="button" className="quiet" onClick={() => { stopRef.current = true; }}>
-                  Stop after current
+                <button type="button" className="quiet" onClick={stop}>
+                  Stop after this run
                 </button>
               </span>
             ) : (
@@ -171,11 +170,11 @@ export function Soundings({
                 disabled={!canLocal && !canCloud}
                 onClick={() =>
                   void runMany(
-                    FROZEN_EVAL_CASES.flatMap((c) => EVAL_WORKFLOWS.map((w) => [c.id, w.id] as [string, EvalWorkflowId])),
+                    FROZEN_EVAL_CASES.flatMap((c) => EVAL_WORKFLOWS.filter(w => runnable(w.id)).map((w) => [c.id, w.id] as [string, EvalWorkflowId])),
                   )
                 }
               >
-                Run every eligible workflow
+                Run available workflows
               </button>
             )}
           </p>
@@ -186,8 +185,7 @@ export function Soundings({
           )}
           {!canLocal && !canCloud && (
             <p className="sound-note">
-              Neither model is available in this browser, so nothing can run here. Open Oversaid in desktop Chrome with
-              Gemini Nano, and add Firebase settings for the cloud reader.
+              No models are available for these runs. Local checks need an on-device model. Cloud checks need a configured Gemini connection.
             </p>
           )}
         </div>
@@ -234,7 +232,7 @@ export function Soundings({
             <p className="kicker">
               <span>Case {idx + 1}</span>
               <span>{active.category.replace(/_/g, ' ')}</span>
-              <span>public words · fictional</span>
+              <span>Fictional draft</span>
             </p>
             <p className="specimen-post">{active.candidateText}</p>
           </div>
@@ -249,7 +247,7 @@ export function Soundings({
           )}
           <div className="spec-note">
             <p className="kicker">
-              <span>Private note · fictional · never sent by Oversaid</span>
+              <span>Fictional private note</span>
             </p>
             <p className="specimen-note">{active.privateNote}</p>
             <p className="hint">{active.evaluationNotes}</p>
@@ -264,7 +262,8 @@ export function Soundings({
                   <p className="wf-boundary">{WORKFLOWS[w.id].boundary}</p>
                   {r ? (
                     r.status === 'failed' ? (
-                      <p className="warn">{r.error}</p>
+                      <><p className="warn">{r.error}</p><button type="button" className="quiet"
+                        disabled={running !== null || !runnable(w.id)} onClick={() => void runMany([[active.id, w.id]])}>Retry</button></>
                     ) : (
                       <>
                         <p className="wf-result">{r.stageOutputs.finalProposedText}</p>
@@ -272,8 +271,8 @@ export function Soundings({
                           {r.stageOutputs.finalOutcome?.replace(/_/g, ' ')} · {r.elapsedMs} ms ·{' '}
                           {r.transmittedToCloud.totalBytes} bytes sent ·{' '}
                           {r.deterministicChecks.pinsPreserved && r.deterministicChecks.keepOutsRespected
-                            ? 'pins and keep-outs held'
-                            : 'a pin or keep-out failed'}
+                            ? 'wording constraints met'
+                            : 'wording constraint missed'}
                           {r.stageOutputs.readerResult
                             ? ` · ${r.stageOutputs.readerResult.findings.length} verified findings`
                             : ''}
@@ -287,7 +286,7 @@ export function Soundings({
                       disabled={running !== null || !runnable(w.id)}
                       onClick={() => void runMany([[active.id, w.id]])}
                     >
-                      {runnable(w.id) ? 'Run' : w.id === 'all_local' ? 'Needs Gemini Nano' : 'Needs a model'}
+                      {runnable(w.id) ? 'Run' : w.id === 'all_local' ? 'Needs local model' : 'Needs a model'}
                     </button>
                   )}
                 </article>

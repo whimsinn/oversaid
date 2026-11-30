@@ -32,6 +32,7 @@ import type {
   ReviewTopic,
 } from './domain/types';
 import { LIMITS, PINNED_CLOUD_MODEL } from './domain/types';
+import { waitWithSignal } from './ai/abort';
 import { getCloudRuntimeStatus } from './ai/firebaseClient';
 import {
   checkLocalRuntimeStatus,
@@ -54,10 +55,13 @@ import { Post } from './ui/Post';
 import { Landing } from './ui/Landing';
 import { Wordmark } from './ui/Wordmark';
 import { ThemeSwitch, useTheme } from './ui/theme';
-import { Receipts } from './ui/Receipts';
-import { Soundings } from './ui/Soundings';
-import { type DriveSyncState } from './ui/AccountMenu';
+import { WorkspaceSidebar } from './ui/WorkspaceSidebar';
+import { Soundings, useEvaluationSession } from './ui/Soundings';
+import { AccountMenu, type AccountIdentity, type AccountPage, type DriveSyncState } from './ui/AccountMenu';
+import { AccountPages } from './ui/AccountPages';
+import { useWorkspaceHistory } from './ui/useWorkspaceHistory';
 import { DriveWriter } from './storage/driveWriter';
+import { finishedRunSummary, historyEnabled, historyScope, saveFinishedRun, type SavedRun } from './storage/runHistory';
 import { AliasMenu } from './ui/AliasMenu';
 import { ConcernsPanel } from './ui/ConcernsPanel';
 import { PostsPanel } from './ui/PostsPanel';
@@ -74,6 +78,8 @@ import {
   loadLibraryFromDrive,
   parseLibraryJson,
   removeAliasFromLibrary,
+  rememberDriveConnection,
+  returningDriveAccount,
   signInWithGoogleDrive,
   signOutGoogleDrive,
   updateAliasWritings,
@@ -85,14 +91,14 @@ function makeId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-type View = 'landing' | 'work' | 'soundings';
+type View = 'landing' | 'work' | 'soundings' | AccountPage;
 type InlinePanel = 'none' | 'concerns' | 'posts';
 
-const HASH: Record<View, string> = { landing: '', work: '#/workspace', soundings: '#/evaluation' };
+const HASH: Record<View, string> = { landing: '', work: '#/workspace', soundings: '#/evaluation', profile: '#/profile', support: '#/support' };
 function viewFromHash(): View {
   if (typeof window === 'undefined') return 'landing';
   const h = window.location.hash;
-  return h === HASH.work ? 'work' : h === HASH.soundings ? 'soundings' : 'landing';
+  return (Object.keys(HASH) as View[]).find(view => HASH[view] === h) ?? 'landing';
 }
 
 interface OutgoingStage {
@@ -138,7 +144,11 @@ export function App() {
 
   const live = useMemo(() => ({ ...state, candidateText: draft }), [state, draft]);
 
+  const evaluation = useEvaluationSession();
   const [view, setViewState] = useState<View>(() => viewFromHash());
+  useEffect(() => {
+    document.title = view === 'profile' ? 'Profile | Oversaid' : view === 'support' ? 'Help & contact | Oversaid' : 'Oversaid | Post privacy editor';
+  }, [view]);
   const setView = useCallback((v: View) => {
     setViewState(v);
     if (typeof document !== 'undefined') {
@@ -169,7 +179,18 @@ export function App() {
   const [morePrivateOpen, setMorePrivateOpen] = useState(false);
   const [lastPickedIds, setLastPickedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [lastRetrievalCount, setLastRetrievalCount] = useState<{ picked: number; eligible: number } | null>(null);
-  const [receiptsOpen, setReceiptsOpen] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(() => {
+    if (!window.matchMedia?.('(min-width: 1000px)').matches) return false;
+    try { return localStorage.getItem('oversaid.sidebar') !== 'closed'; } catch { return true; }
+  });
+  const toggleSidebar = (open: boolean) => {
+    setSidebarOpen(open);
+    if (window.matchMedia?.('(min-width: 1000px)').matches) {
+      try { localStorage.setItem('oversaid.sidebar', open ? 'open' : 'closed'); } catch { /* Optional preference. */ }
+    }
+  };
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [returningAccount, setReturningAccount] = useState<AccountIdentity | null>(null);
   const [replacement, setReplacement] = useState<ExamplePreset | 'clear' | 'blank' | null>(null);
   const [selection, setSelection] = useState<{ start: number; end: number } | null>(null);
   const [copiedText, setCopiedText] = useState<string | null>(null);
@@ -211,6 +232,17 @@ export function App() {
     : driveLibrary, [driveLibrary, libraryAttached, state.excerpts]);
   const latestLibrary = useRef(currentLibrary);
   latestLibrary.current = currentLibrary;
+  const runScope = historyScope(driveSession?.uid);
+  const identity = driveSession ?? returningAccount;
+  const history = useWorkspaceHistory(runScope, driveSession ? currentLibrary?.runs : undefined, state.receipts);
+  const accountActions = {
+    account: identity, configured: driveConfigured, connected: Boolean(driveSession) && !needsDriveLogin, connecting: driveSyncState === 'connecting',
+    onSettings: () => setSettingsOpen(true), onPage: setView,
+    onConnect: () => void handleDriveSignIn(), onSignOut: () => void handleDriveSignOut(),
+  };
+  const accountUid = useRef(driveSession?.uid);
+  accountUid.current = driveSession?.uid;
+  const runAlias = state.exampleTag?.label || (libraryAttached && currentLibrary && getActiveAlias(currentLibrary).name) || localAliasName || 'Temporary alias';
 
   const persistDriveLibrary = useCallback(async (library: OversaidDriveLibrary) => {
     const writer = driveWriter.current;
@@ -231,19 +263,19 @@ export function App() {
     }
   }, []);
 
-  const handleDriveSignIn = async () => {
+  const handleDriveSignIn = async (restored?: DriveUserSession) => {
     const attempt = ++connectionAttempt.current;
     setDriveSyncState('connecting');
     setDriveSyncError(null);
     try {
-      const session = await signInWithGoogleDrive();
+      const session = restored ?? await signInWithGoogleDrive(identity?.uid);
       if (attempt !== connectionAttempt.current) return;
       if (driveSession && driveWriter.current && driveLibrary) {
         if (session.uid !== driveSession.uid) {
           throw new Error('Choose the same Google account to save pending changes, or sign out first.');
         }
         // The remote copy may predate local edits. Keep the tab's library on reconnect.
-        driveWriter.current = new DriveWriter(session.accessToken, driveWriter.current.currentFileId, null);
+        driveWriter.current.reconnect(session.accessToken);
       } else {
         const signingIntoDifferentAccount = lastDriveAccount.current !== null && lastDriveAccount.current !== session.uid;
         const tabHasEarlierPosts = stateRef.current.exampleTag === null &&
@@ -255,39 +287,68 @@ export function App() {
         if (attempt !== connectionAttempt.current) return;
         let library = loaded.fileId ? loaded.library : latestLibrary.current ?? loaded.library;
         const active = getActiveAlias(library);
-        let attach = true;
+        const guestLibrary = latestLibrary.current;
+        if (loaded.fileId && guestLibrary) {
+          // Keep other aliases from an imported backup when connecting to an existing account.
+          for (const alias of guestLibrary.aliases) {
+            if (stateRef.current.exampleTag === null && alias.id === guestLibrary.activeAliasId) continue;
+            const sameId = library.aliases.find(a => a.id === alias.id);
+            if (sameId && sameId.name === alias.name && updateAliasWritings(library, sameId.id, aliasToExcerpts(alias)) === library) continue;
+            if (sameId && !alias.writings.length) continue;
+            if (sameId) {
+              library = addAliasToLibrary(library, alias.name);
+              library = updateAliasWritings(library, library.activeAliasId, aliasToExcerpts(alias));
+            } else library = { ...library, aliases: [...library.aliases, alias], updatedAt: new Date().toISOString() };
+          }
+          library = { ...library, activeAliasId: active.id };
+        }
         if (stateRef.current.exampleTag === null) {
           const tabPosts = stateRef.current.excerpts;
-          if (active.writings.length === 0) {
-            library = updateAliasWritings(library, active.id, tabPosts);
-          } else if (tabPosts.some((post) => post.text.trim())) {
-            // A returning Drive library and a temporary draft can have unrelated histories.
-            attach = updateAliasWritings(library, active.id, tabPosts) === library;
-          } else {
-            dispatch({ type: 'REPLACE_EXCERPTS', excerpts: aliasToExcerpts(active) });
+          if (tabPosts.some(p => p.text.trim())) {
+            const updated = updateAliasWritings(library, active.id, tabPosts);
+            if (active.writings.length && updated !== library) {
+              library = addAliasToLibrary(library, localAliasName || (guestLibrary && getActiveAlias(guestLibrary).name) || 'Imported writing');
+              library = updateAliasWritings(library, library.activeAliasId, tabPosts);
+            } else library = updated;
           }
+          dispatch({ type: 'REPLACE_EXCERPTS', excerpts: aliasToExcerpts(getActiveAlias(library)) });
         }
         driveWriter.current = new DriveWriter(session.accessToken, loaded.fileId, loaded.library);
         setDriveLibrary(library);
-        setAttached(attach);
+        setAttached(true);
       }
       lastDriveAccount.current = session.uid;
+      if (!restored) rememberDriveConnection(session);
+      setReturningAccount(session);
       setDriveSession(session);
       setDriveSyncState('synced');
       setNeedsDriveLogin(false);
-      setNotice('Connected to Google Drive. Only earlier posts sync.');
+      setNotice('Connected to Google Drive.');
     } catch (err) {
       if (attempt !== connectionAttempt.current) return;
       setDriveSyncState('error');
       setDriveSyncError(err instanceof Error ? err.message : String(err));
+      setNotice('Google Drive could not connect. Open Settings for details.');
     }
   };
+
+  useEffect(() => {
+    let live = true;
+    const attempt = connectionAttempt.current;
+    void returningDriveAccount().then(account => {
+      if (!live || attempt !== connectionAttempt.current || !account) return;
+      setReturningAccount(account);
+      if (account.accessToken) void handleDriveSignIn({ ...account, accessToken: account.accessToken });
+    }).catch(() => { /* Sign-in remains available if browser storage is blocked. */ });
+    return () => { live = false; };
+  }, []);
 
   const handleDriveSignOut = async () => {
     const attempt = ++connectionAttempt.current;
     const generation = stateRef.current.sessionGeneration;
     const writer = driveWriter.current;
     driveWriter.current = null;
+    setReturningAccount(null);
     setDriveSession(null);
     setDriveLibrary(null);
     setDriveSyncState('connecting');
@@ -295,7 +356,7 @@ export function App() {
     setNeedsDriveLogin(false);
     try {
       await Promise.all([writer && currentLibrary && writer.save(currentLibrary), signOutGoogleDrive()]);
-      if (attempt === connectionAttempt.current) setNotice('Disconnected Drive. This tab is back in temporary mode.');
+      if (attempt === connectionAttempt.current) setNotice('Drive disconnected. New changes stay in this tab.');
     } catch (error) {
       if (attempt === connectionAttempt.current) {
         setNotice('Drive disconnected with an error. Export your library to keep a local copy.');
@@ -335,9 +396,31 @@ export function App() {
     else setDriveLibrary(next);
   };
 
-  const handleSyncNow = () => {
-    if (needsDriveLogin || !driveSession) void handleDriveSignIn();
-    else if (currentLibrary) void persistDriveLibrary(currentLibrary);
+  const handleSyncNow = async () => {
+    if (needsDriveLogin || !driveSession) { await handleDriveSignIn(); return; }
+    const writer = driveWriter.current;
+    if (!currentLibrary || !writer) return;
+    if (!writer.isSaved(currentLibrary)) {
+      await persistDriveLibrary(currentLibrary);
+      if (!writer.isSaved(currentLibrary)) return;
+    }
+    setDriveSyncState('syncing');
+    try {
+      const remote = await loadLibraryFromDrive(driveSession.accessToken);
+      if (writer !== driveWriter.current || latestLibrary.current !== currentLibrary) return;
+      driveWriter.current = new DriveWriter(driveSession.accessToken, remote.fileId, remote.library);
+      setDriveLibrary(remote.library);
+      if (libraryAttached && !stateRef.current.exampleTag) {
+        dispatch({ type: 'REPLACE_EXCERPTS', excerpts: aliasToExcerpts(getActiveAlias(remote.library)) });
+      }
+      setDriveSyncState('synced');
+      setDriveSyncError(null);
+    } catch (error) {
+      if (driveWriter.current !== writer) return;
+      setDriveSyncState('error');
+      setDriveSyncError(error instanceof Error ? error.message : String(error));
+      setNeedsDriveLogin(error instanceof DriveAuthExpiredError);
+    }
   };
 
   const handleExportLibrary = () => {
@@ -351,20 +434,21 @@ export function App() {
         exportLib = updateAliasWritings(exportLib, exportLib.activeAliasId, state.excerpts);
       }
     }
-    const blob = new Blob([JSON.stringify(exportLib, null, 2)], { type: 'application/json' });
+    const { runs: _runs, saveRuns: _preference, ...writingBackup } = exportLib;
+    const blob = new Blob([JSON.stringify(writingBackup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'oversaid-earlier-posts.json';
     a.click();
     URL.revokeObjectURL(url);
-    setNotice('Exported earlier posts (.json). Private notes and drafts are never included.');
+    setNotice('Exported earlier posts as JSON.');
   };
 
   const handleImportLibrary = (rawText: string) => {
     try {
       const imported = parseLibraryJson(JSON.parse(rawText));
-      activateLibrary(imported);
+      activateLibrary({ ...imported, runs: currentLibrary?.runs, saveRuns: currentLibrary?.saveRuns });
       const active = getActiveAlias(imported);
       setNotice(`Imported ${active.writings.length} earlier ${active.writings.length === 1 ? 'post' : 'posts'} for “${active.name}”.`);
     } catch (err) {
@@ -382,6 +466,24 @@ export function App() {
     setDriveSyncState('syncing');
     const timer = window.setTimeout(() => void persistDriveLibrary(currentLibrary), 800);
     return () => window.clearTimeout(timer);
+  }, [currentLibrary, driveSession, needsDriveLogin, persistDriveLibrary]);
+
+  useEffect(() => {
+    if (!driveSession || !currentLibrary || driveWriter.current?.isSaved(currentLibrary)) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      if (driveWriter.current?.isSaved(currentLibrary)) return;
+      event.preventDefault();
+      event.returnValue = '';
+    };
+    const flush = () => {
+      if (document.visibilityState === 'hidden' && !needsDriveLogin) void persistDriveLibrary(currentLibrary);
+    };
+    window.addEventListener('beforeunload', warn);
+    document.addEventListener('visibilitychange', flush);
+    return () => {
+      window.removeEventListener('beforeunload', warn);
+      document.removeEventListener('visibilitychange', flush);
+    };
   }, [currentLibrary, driveSession, needsDriveLogin, persistDriveLibrary]);
 
   const fieldRef = useRef<HTMLTextAreaElement>(null);
@@ -475,13 +577,13 @@ export function App() {
   const envelopeIssues = useMemo(
     () =>
       validateInputEnvelope({
-        candidateText: visibleText,
+        candidateText: displayedText,
         privateNote: state.privateNote,
         intendedPoint: state.intendedPoint,
         explicitKeepOuts: state.explicitKeepOuts,
         excerpts: state.excerpts,
       }),
-    [visibleText, state.privateNote, state.intendedPoint, state.explicitKeepOuts, state.excerpts],
+    [displayedText, state.privateNote, state.intendedPoint, state.explicitKeepOuts, state.excerpts],
   );
 
   const privateCount = getPrivateContextCharCount(state.privateNote, state.intendedPoint, state.explicitKeepOuts);
@@ -525,7 +627,8 @@ export function App() {
     isExample &&
       scripted &&
       draft === scripted.candidateText &&
-      state.receipts.length === 0 &&
+      state.receipts.length === 0 && !stage && !proposal && !state.cloudReview &&
+      !state.activeLocalJob && !state.activeCloudJob &&
       exampleContextMatches &&
       state.candidateHistory.length === 0,
   );
@@ -539,14 +642,11 @@ export function App() {
     exampleContextMatches &&
     hasRehearsal(currentSnapshot.candidateText);
   const cloudLive = cloudRuntime.configured;
-  const cloudRehearsal = Boolean(
-    !cloudLive &&
-      scripted &&
-      hasRehearsedReading(outgoingSnapshot.candidateText) &&
-      outgoingSnapshot.excerpts.every((outEx) =>
-        scripted.excerpts.some((scEx) => scEx.text === outEx.text),
-      ),
-  );
+  function hasScriptedSnapshot(snapshot: PublicSnapshot | null): snapshot is PublicSnapshot {
+    return Boolean(scripted && snapshot && hasRehearsedReading(snapshot.candidateText) &&
+      snapshot.excerpts.every(post => scripted.excerpts.some(ex => ex.text === post.text && ex.suppliedDate === (post.suppliedDate ?? ''))));
+  }
+  const cloudRehearsal = !cloudLive && hasScriptedSnapshot(outgoingSnapshot);
 
   const canUndo = state.candidateHistory.some((h) => h.text.trim().length > 0);
 
@@ -592,6 +692,7 @@ export function App() {
                 if (localRunRef.current?.requestId === requestId) setLocalStage(message);
               },
             });
+        if (controller.signal.aborted || localRunRef.current?.requestId !== requestId) return;
         dispatch({ type: 'COMPLETE_LOCAL_JOB', proposal: result });
         if (result.edits.length > 0) setViewMode('after');
       } catch (err) {
@@ -630,7 +731,11 @@ export function App() {
   }, []);
 
   const cancelCloud = useCallback(() => {
+    const { activeCloudJob, receipts } = stateRef.current;
+    if (!activeCloudJob) return;
     cloudAbortRef.current?.abort();
+    setNotice(activeCloudJob.rehearsal ? 'Example review stopped.' :
+      receipts.some(r => r.requestId === activeCloudJob.requestId) ? 'Review stopped. The approved version was already sent.' : 'Review stopped before sending.');
   }, []);
 
   const canPrepare =
@@ -662,7 +767,22 @@ export function App() {
       const privRev = stateRef.current.privateContextRevision;
       const requestId = makeId('cloud');
       const receiptId = makeId('rcpt');
-      let dispatched = false;
+      let savedSendTime: string | null = null;
+      const remember = (status: SavedRun['status'], review?: CloudReviewResult) => {
+        if (!savedSendTime) return;
+        try {
+          const result = { id: receiptId, alias: runAlias, sentAt: savedSendTime, snapshot, status, review };
+          if (driveSession) {
+            if (accountUid.current !== driveSession.uid) return;
+            const summary = finishedRunSummary(result);
+            setDriveLibrary(lib => lib && lib.saveRuns !== false
+              ? { ...lib, runs: [...(lib.runs ?? []), summary], updatedAt: new Date().toISOString() }
+              : lib);
+          } else saveFinishedRun(runScope, result);
+        } catch {
+          setNotice('This run could not be saved. Check available browser storage. The send receipt is still in this tab.');
+        }
+      };
       const controller = new AbortController();
       cloudAbortRef.current = controller;
       dispatch({
@@ -678,25 +798,34 @@ export function App() {
       setPanel('none');
       setNotice(null);
       try {
-        const review = rehearse
-          ? await rehearseCloud({ requestId, sessionGeneration: gen, snapshot })
-          : await runApprovedCloudReview({
+        const review = await waitWithSignal(controller.signal, () => rehearse
+          ? rehearseCloud({ requestId, sessionGeneration: gen, snapshot })
+          : runApprovedCloudReview({
               requestId,
               sessionGeneration: gen,
               snapshot,
               signal: controller.signal,
               onDispatch: () => {
-                dispatched = true;
+                controller.signal.throwIfAborted();
+                const dispatchedAt = new Date().toISOString();
+                try {
+                  if (driveSession ? latestLibrary.current?.saveRuns !== false : historyEnabled(runScope)) savedSendTime = dispatchedAt;
+                } catch {
+                  // Blocked browser storage leaves this send in the session only.
+                }
                 dispatch({
                   type: 'DISPATCH_CLOUD_REQUEST',
+                  scope: runScope,
                   requestId,
                   receiptId,
                   requestedModel: PINNED_CLOUD_MODEL,
-                  dispatchedAt: new Date().toISOString(),
+                  dispatchedAt,
                 });
               },
-            });
+            }));
+        controller.signal.throwIfAborted();
         dispatch({ type: 'COMPLETE_CLOUD_JOB', receiptId, review });
+        remember('received', review);
         const latest = stateRef.current;
         const simulatedResponse =
           rehearse && !localLive && exampleContextMatches && hasRehearsal(review.snapshot.candidateText);
@@ -712,30 +841,34 @@ export function App() {
           void runLocal('local_response_to_cloud', review, simulatedResponse);
         }
       } catch (err) {
+        if (controller.signal.aborted) {
+          remember('unknown');
+          dispatch({ type: 'STOP_CLOUD_JOB', requestId, receiptId, completedAt: new Date().toISOString() });
+          return;
+        }
         const timedOut =
-          !controller.signal.aborted &&
           err instanceof Error &&
           (err.name === 'AbortError' || err.name === 'TimeoutError');
+        const outcomeStatus = timedOut ? 'unknown' : 'failed';
+        remember(outcomeStatus);
         dispatch({
           type: 'FAIL_CLOUD_JOB',
           requestId,
           receiptId,
           sessionGeneration: gen,
-          error: controller.signal.aborted
-            ? (dispatched ? 'Cancelled here. The request may already have reached the provider.' : 'Cancelled before sending the draft.')
-            : timedOut
+          error: timedOut
               ? 'Gemini did not answer before the request timed out. The request may have reached the provider.'
               : err instanceof Error
                 ? err.message
                 : String(err),
-          outcomeStatus: controller.signal.aborted || timedOut ? 'unknown' : 'failed',
+          outcomeStatus,
           completedAt: new Date().toISOString(),
         });
       } finally {
         if (cloudAbortRef.current === controller) cloudAbortRef.current = null;
       }
     },
-    [localLive, exampleContextMatches, runLocal],
+    [localLive, exampleContextMatches, runLocal, runScope, runAlias, driveSession],
   );
 
   const canSend =
@@ -749,7 +882,7 @@ export function App() {
     if (!stage || !canSend || stateRef.current.activeCloudJob !== null) return;
     if (!stage.retry) {
       flushSync(() => {
-        if (pendingHasDiff) dispatch({ type: 'ACCEPT_PROPOSAL' });
+        if (pendingHasDiff) dispatch({ type: stage.text === stateRef.current.candidateText ? 'DISMISS_PROPOSAL' : 'ACCEPT_PROPOSAL' });
         // Posts excluded here stay left out of later reviews until the writer includes them again.
         const includedNow = new Set(stateRef.current.excerpts.filter((x) => x.selected).map((x) => x.id));
         const excludedIds = stage.stagedExcerpts.filter((e) => !e.selected && includedNow.has(e.id)).map((e) => e.id);
@@ -795,7 +928,7 @@ export function App() {
         return;
       }
 
-      const nextText = getVisibleProposalText(current);
+      const nextText = viewMode === 'before' ? current.candidateText : getVisibleProposalText(current);
       const activeTopics =
         current.reviewTopics.length > 0
           ? current.reviewTopics
@@ -812,10 +945,8 @@ export function App() {
 
       setLastPickedIds(narrowed ? new Set(plan.included.map((e) => e.id)) : new Set());
       setLastRetrievalCount(narrowed ? { picked: plan.included.length, eligible: plan.eligibleCount } : null);
-      // Ensure the post shown directly above "Send to Gemini?" matches the exact revised text being sent.
-      setViewMode('after');
       setStage({
-        version: current.candidateVersion + (hasPendingProposalTextChanges(current) ? 1 : 0),
+        version: current.candidateVersion + (nextText !== current.candidateText ? 1 : 0),
         text: nextText,
         stagedExcerpts: plan.included.map((e) => ({ ...e, selected: true })),
         unpickedExcerpts: plan.overflow,
@@ -825,7 +956,7 @@ export function App() {
         retry: false,
       });
     },
-    [commit, hasDraft, proposal],
+    [commit, hasDraft, proposal, viewMode],
   );
 
   const [autoPreview, setAutoPreview] = useState(false);
@@ -900,16 +1031,18 @@ export function App() {
       connectionAttempt.current++;
       setDriveSyncState('idle');
     }
-    setDriveLibrary(driveSession ? currentLibrary : null);
-    setAttached(false);
-    setLocalAliasName('');
+    const keepArchive = focusField && !state.exampleTag;
+    setDriveLibrary(driveSession || keepArchive ? currentLibrary : null);
+    setAttached(keepArchive ? attached : Boolean(focusField && driveSession));
+    if (!keepArchive) setLocalAliasName('');
     const hadSends = state.receipts.length > 0;
     setReplacement(null);
     cloudAbortRef.current?.abort();
     cloudAbortRef.current = null;
     ownCommit.current = null;
     setDraft('');
-    dispatch({ type: 'CLEAR_WORKSPACE' });
+    dispatch(focusField ? { type: 'NEW_DRAFT', excerpts: keepArchive ? state.excerpts :
+      driveSession && currentLibrary ? aliasToExcerpts(getActiveAlias(currentLibrary)) : [] } : { type: 'CLEAR_WORKSPACE' });
     setStage(null);
     setAskDetailsOpen(false);
     setPanel('none');
@@ -923,8 +1056,8 @@ export function App() {
       focusField
         ? null
         : hadSends
-          ? 'Cleared. Earlier sends to the provider cannot be taken back, and your clipboard is untouched.'
-          : 'Cleared. Your clipboard is untouched.',
+          ? 'Workspace cleared. Clearing this tab can’t recall a past review or erase your clipboard.'
+          : 'Workspace cleared. Your clipboard hasn’t changed.',
     );
     if (focusField) focusFieldIfIdle();
   };
@@ -1006,6 +1139,7 @@ export function App() {
   };
 
   const enterWork = () => {
+    if (isUntouchedExample) clear(true);
     setView('work');
     focusFieldIfIdle();
   };
@@ -1046,7 +1180,8 @@ export function App() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (view !== 'work') return;
-      if (receiptsOpen || replacement) return;
+      if (replacement || document.querySelector('dialog[open]:not(.ws-rail)') ||
+        e.defaultPrevented || document.activeElement?.closest('#workspace-sidebar, [role="menu"], [aria-haspopup="menu"][aria-expanded="true"]')) return;
 
       if (e.key === 'Escape') {
         if (localBusy) {
@@ -1084,7 +1219,7 @@ export function App() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [view, receiptsOpen, replacement, localBusy, cloudBusy, previewing, panel, cancelLocal, cancelCloud, closePreview, approve, copy]);
+  }, [view, sidebarOpen, replacement, localBusy, cloudBusy, previewing, panel, cancelLocal, cancelCloud, closePreview, approve, copy]);
 
   // ---------- marks & inline views ----------
   const activeReview = stale ? null : state.cloudReview;
@@ -1205,17 +1340,17 @@ export function App() {
 
   const replacementDialog = replacement && (
     <Dialog
-      title={replacement === 'clear' || replacement === 'blank' ? 'Clear this workspace?' : 'Replace this workspace?'}
+      title={replacement === 'blank' ? 'Start a new draft?' : replacement === 'clear' ? 'Clear this workspace?' : 'Replace this workspace?'}
       onClose={() => setReplacement(null)}
     >
-      <h2>{replacement === 'clear' || replacement === 'blank' ? 'Clear this workspace?' : 'Replace this workspace?'}</h2>
+      <h2>{replacement === 'blank' ? 'Start a new draft?' : replacement === 'clear' ? 'Clear this workspace?' : 'Replace this workspace?'}</h2>
       <p>
-        {replacement === 'clear' || replacement === 'blank'
+        {replacement === 'blank' ? 'Discard the current draft and its private notes? Your writing archive and run history will be available for the next draft.' : replacement === 'clear'
           ? driveSession
             ? 'Your draft and private notes will be cleared. Your saved aliases will stay in Drive. The new workspace starts in temporary mode.'
             : 'Your draft, earlier posts and private notes will be erased from this tab.'
           : 'Opening this example will replace your draft, earlier posts and private notes in this tab.'}
-        {state.receipts.length > 0 && ' Your send history will also be cleared. Earlier sends cannot be recalled.'}
+        {replacement !== 'blank' && state.receipts.length > 0 && ' This also clears the send receipts in this tab.'}
       </p>
       <div className="row">
         <button type="button" autoFocus className="btn btn-primary" onClick={() => setReplacement(null)}>
@@ -1232,7 +1367,7 @@ export function App() {
                 : loadExample(replacement)
           }
         >
-          {replacement === 'clear' || replacement === 'blank' ? 'Clear workspace' : 'Replace with example'}
+          {replacement === 'blank' ? 'New draft' : replacement === 'clear' ? 'Clear workspace' : 'Replace with example'}
         </button>
       </div>
     </Dialog>
@@ -1261,6 +1396,7 @@ export function App() {
   if (view === 'soundings') {
     return (
       <Soundings
+        session={evaluation}
         local={localRuntime}
         cloud={cloudRuntime}
         theme={theme}
@@ -1321,17 +1457,17 @@ export function App() {
 
 
   const workingMessage = cloudBusy
-    ? !cloudLive
-      ? 'Rehearsal: playing a scripted outside reading. Nothing was sent.'
-      : `Gemini is reading version ${state.activeCloudJob?.snapshot.candidateVersion ?? ''} in the cloud…`
+    ? state.activeCloudJob?.rehearsal
+      ? 'Showing the scripted example review…'
+      : `Gemini is reviewing version ${state.activeCloudJob?.snapshot.candidateVersion ?? ''}…`
     : localRehearsal
       ? lastRetrievalCount
-        ? 'Picking the earlier posts worth reading, on this device'
-        : 'Rehearsal: preparing on this device. No model is running.'
+        ? 'Sorting earlier posts by relevance…'
+        : 'Showing the scripted local edit…'
       : localStage ||
         (lastRetrievalCount
-          ? 'Picking the earlier posts worth reading, on this device'
-          : `${localModelName} is reading the post and your concerns, on this device…`);
+          ? 'Sorting earlier posts by relevance…'
+          : `${localModelName} is checking your draft and private note…`);
 
   const workingCountLabel = cloudBusy
     ? `${state.activeCloudJob?.snapshot.excerpts.length ?? 0} posts`
@@ -1342,9 +1478,9 @@ export function App() {
         : '';
 
   const showDraftBudget = !proposalView && draft.length > LIMITS.MAX_DRAFT_CHARS * 0.7;
-  const sentCount = state.receipts.length;
-  const isRehearsedResult =
-    review?.requestedModel === REHEARSAL_MODEL || proposal?.observedModel === REHEARSAL_MODEL;
+  const failedExample = state.lastRetryableCloudSnapshot;
+  const showScriptedExample = cloudFailed && exampleContextMatches && hasScriptedSnapshot(failedExample) &&
+    draft === failedExample.candidateText ? () => void sendSnapshot(failedExample, true) : undefined;
   const modelSwitchingDisabled = downloading || localBusy || cloudBusy;
   const selectedWebGpuOption = WEBGPU_MODEL_OPTIONS.find((m) => m.id === selectedWebGpuModel);
 
@@ -1360,7 +1496,6 @@ export function App() {
       needsLogin={needsDriveLogin}
       syncState={driveSyncState}
       syncError={driveSyncError}
-      sentCount={sentCount}
       onRenameLocalAlias={setLocalAliasName}
       onSignIn={() => void handleDriveSignIn()}
       onSignOut={() => void handleDriveSignOut()}
@@ -1371,7 +1506,6 @@ export function App() {
       onExportJson={handleExportLibrary}
       onImportJson={handleImportLibrary}
       onReadError={() => setNotice('Could not read the library file. Choose it again.')}
-      onOpenReceipts={() => setReceiptsOpen(true)}
       onClearWorkspace={() => requestClear(false)}
     />
   );
@@ -1396,8 +1530,8 @@ export function App() {
           onClick={() => setPanel(panel === 'posts' ? 'none' : 'posts')}
         >
           {nonEmptyExcerpts.length === 0
-            ? 'no earlier posts'
-            : `${nonEmptyExcerpts.length.toLocaleString()} ${nonEmptyExcerpts.length === 1 ? 'post' : 'posts'}`}
+            ? 'Import earlier posts'
+            : `Earlier posts (${nonEmptyExcerpts.length.toLocaleString()})`}
         </button>
       </span>
     ) : (
@@ -1408,18 +1542,11 @@ export function App() {
         <button type="button" className="ws-tok" onClick={() => setPanel('posts')}>
           Import earlier posts
         </button>
-        <button
-          type="button"
-          className="ws-plain-link"
-          onClick={() => chooseExample(FICTIONAL_EXAMPLES[0]!)}
-        >
-          Try the example
-        </button>
       </span>
     );
 
   return (
-    <div className="ws-m17">
+    <div className={'ws-m17 ws-shell' + (sidebarOpen ? ' has-sidebar' : '')}>
       <header className="ws-top">
         <button
           type="button"
@@ -1429,9 +1556,12 @@ export function App() {
         >
           <Wordmark />
         </button>
+        <button type="button" id="sidebar-toggle" className="rail-toggle" aria-label="Run history" aria-expanded={sidebarOpen} aria-controls="workspace-sidebar" onClick={() => toggleSidebar(!sidebarOpen)} title={sidebarOpen ? 'Hide sidebar' : 'Show run history'}>
+          <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2.5" /><path d="M7 3v14" /></svg>
+        </button>
         <span className="ws-top-sp" />
         <nav className="ws-top-tools" aria-label="Session">
-          <Menu label="Examples">
+          {view === 'work' && <Menu label="Examples">
             {(close) => (
               <ul className="menu" role="menu">
                 {FICTIONAL_EXAMPLES.map((ex) => {
@@ -1471,14 +1601,29 @@ export function App() {
                     </button>
                   </li>
                 )}
-                <li className="menu-note">Fictional. Opening one replaces what is in the workspace.</li>
+                <li className="menu-note">Opening an example replaces the contents of this workspace.</li>
               </ul>
             )}
-          </Menu>
-          <ThemeSwitch theme={theme} onTheme={setTheme} variant="dots" />
+          </Menu>}
+          {!sidebarOpen && <AccountMenu {...accountActions} />}
+          <ThemeSwitch theme={theme} onTheme={setTheme} />
         </nav>
       </header>
 
+      <WorkspaceSidebar key={runScope} open={sidebarOpen} onClose={() => toggleSidebar(false)}
+        settingsOpen={settingsOpen} onSettings={setSettingsOpen} themeControl={<ThemeSwitch theme={theme} onTheme={setTheme} />}
+        scope={runScope} history={history} library={driveSession ? currentLibrary : null}
+        account={identity} connected={Boolean(driveSession)} onPage={setView}
+        configured={driveConfigured} syncState={driveSyncState} error={driveSyncError}
+        needsLogin={needsDriveLogin} onConnect={() => void handleDriveSignIn()} onSync={handleSyncNow}
+        onSignOut={() => void handleDriveSignOut()} onHistoryChange={patch => setDriveLibrary(lib => lib && { ...lib, ...patch, updatedAt: new Date().toISOString() })}
+        archiveOpen={view === 'work' && activePanelMode === 'posts'}
+        onNewDraft={() => { setView('work'); requestClear(true); }} onArchive={() => { setView('work'); setPanel('posts'); }} archiveDisabled={working || Boolean(stage)}
+      />
+      {view === 'profile' || view === 'support' ? <AccountPages page={view} account={identity}
+        runs={history.rows.flatMap(row => row.saved ? [row.saved] : [])}
+        writingCount={currentLibrary ? currentLibrary.aliases.reduce((sum, alias) => sum + alias.writings.length, 0) : isExample ? 0 : nonEmptyExcerpts.length}
+        waitingForDrive={Boolean(identity && !driveSession)} onSettings={() => setSettingsOpen(true)} onBack={() => setView('work')} /> :
       <main className="ws-main">
         <div className="ws-col">
           <div className={`ws-box ${boxFocused && activePanelMode === 'ready' ? 'is-focus' : ''}`}>
@@ -1491,6 +1636,7 @@ export function App() {
             {/* ---------- The Post ---------- */}
             <div
               className="ws-text"
+              hidden={activePanelMode === 'posts'}
               onFocus={() => setBoxFocused(true)}
               onBlur={() => setBoxFocused(false)}
             >
@@ -1656,15 +1802,25 @@ export function App() {
                 )}
 
                 {activePanelMode === 'posts' && (
-                  <PostsPanel
+                  <><div className="archive-account">
+                    <span>{isExample ? 'Fictional example archive' : driveSession ? driveSyncError || (driveSyncState === 'syncing' ? 'Saving writing to Drive…' : libraryAttached ? 'Writing archive in Google Drive' : 'New imports will create an alias in Drive') : 'This archive is in this tab. Sign in to keep it across devices.'}</span>
+                    {!driveSession && !isExample && <button type="button" className="ws-mini-btn" onClick={() => driveConfigured ? void handleDriveSignIn() : setSettingsOpen(true)} disabled={driveSyncState === 'connecting'}>Connect Google Drive</button>}
+                  </div><PostsPanel
                     key={JSON.stringify([state.sessionGeneration, driveSession?.uid, currentLibrary?.activeAliasId])}
                     excerpts={state.excerpts}
                     pickedIds={lastPickedIds}
                     onImportComplete={(msg) => setNotice(msg)}
                     onLoadExample={() => chooseExample(FICTIONAL_EXAMPLES[0]!)}
                     onExportLibrary={handleExportLibrary}
-                    dispatch={dispatch}
-                  />
+                    dispatch={action => {
+                      if (driveSession && !libraryAttached && !isExample && currentLibrary &&
+                        (action.type === 'ADD_EXCERPT' || action.type === 'BULK_ADD_EXCERPTS')) {
+                        setDriveLibrary(addAliasToLibrary(currentLibrary, localAliasName || 'Imported writing'));
+                        setAttached(true);
+                      }
+                      dispatch(action);
+                    }}
+                  /></>
                 )}
 
                 {activePanelMode === 'results' && (
@@ -1690,6 +1846,7 @@ export function App() {
                     )}
                     onToggleEdit={toggleEdit}
                     onEditReplacement={editReplacement}
+                    onScriptedExample={showScriptedExample}
                     onRetryCloud={() =>
                       state.lastRetryableCloudSnapshot && openOutgoing(state.lastRetryableCloudSnapshot)
                     }
@@ -1729,11 +1886,11 @@ export function App() {
                     aria-expanded={askDetailsOpen}
                     onClick={() => setAskDetailsOpen((v) => !v)}
                   >
-                    {askDetailsOpen ? 'Hide details' : 'Every word that is sent'}
+                    {askDetailsOpen ? 'Hide details' : 'Review details'}
                   </button>
                   <span className="ws-foot-sp" />
                   <button type="button" className="ws-btn ghost" onClick={closePreview}>
-                    Keep it here <kbd>esc</kbd>
+                    Back to draft <kbd>esc</kbd>
                   </button>
                   <button
                     type="button"
@@ -1753,7 +1910,7 @@ export function App() {
               {activePanelMode === 'concerns' && (
                 <>
                   {aliasTrigger}
-                  <span className="ws-foot-note">Stays strictly on this device</span>
+                  <span className="ws-foot-note">Private to this tab</span>
                   <span className="ws-foot-sp" />
                   <button
                     type="button"
@@ -1805,8 +1962,8 @@ export function App() {
                     </button>
                   </span>
                   <span className="ws-foot-note">
-                    {isRehearsedResult
-                      ? 'Rehearsal · nothing was sent'
+                    {proposal?.observedModel === REHEARSAL_MODEL
+                      ? 'Scripted example edit'
                       : tally
                         ? `${tally.changed} ${tally.changed === 1 ? 'word' : 'words'} changed · ${tally.kept} kept`
                         : 'Edited on this device'}
@@ -1892,7 +2049,7 @@ export function App() {
                     className={`ws-btn ${canCheck ? 'primary' : 'off'}`}
                     disabled={!canCheck}
                     onClick={check}
-                    title="Checks on this device first. Nothing leaves without your approval."
+                    title="Check the draft and preview what Gemini would receive."
                   >
                     {isExample && localRehearsal ? 'Check example' : 'Check'}{' '}
                     <kbd>
@@ -1910,7 +2067,7 @@ export function App() {
             <div role="status">
               {copied && (
                 <div className="ws-notice-strip">
-                  <span>Copied exactly the post shown. Oversaid does not post anything for you.</span>
+                  <span>Post copied to clipboard.</span>
                   {copiedExcerpt && state.excerpts.length < LIMITS.MAX_LIBRARY_EXCERPTS && !copiedExcerptExists && (
                       <button type="button" className="ws-mini-btn" onClick={saveToEarlierPosts}>
                         Save to earlier posts
@@ -1927,6 +2084,8 @@ export function App() {
               {state.localStatus === 'failed' && state.localError && (
                 <div className="ws-notice-strip is-warn" role="alert">
                   The on-device editor could not finish. {state.localError}
+                  {cloudLive && !working && !stage && hasDraft && envelopeIssues.length === 0 &&
+                    <button className="ws-mini-btn" onClick={() => openOutgoing()}>Preview cloud review</button>}
                 </div>
               )}
             </div>
@@ -1938,7 +2097,7 @@ export function App() {
               <i className={`ws-dot ${localLive ? 'is-on' : ''}`} aria-hidden="true" />
               <span>
                 {localRehearsal
-                  ? `Rehearsal · scripted local edit${cloudLive ? ' · cloud Gemini live' : ' · scripted reading'}`
+                  ? `Rehearsal · scripted local edit${cloudLive ? ' · live Gemini review available' : ' and review'}`
                   : readiness}
               </span>
               {isWebGpuEngine && (
@@ -1994,14 +2153,6 @@ export function App() {
 
             <div className="ws-under-right">
               <span>version {state.candidateVersion}</span>
-              <button
-                type="button"
-                className="ws-u-link"
-                aria-label={`Sent in this session (${sentCount})`}
-                onClick={() => setReceiptsOpen(true)}
-              >
-                Sent · {sentCount}
-              </button>
               {occupied && (
                 <button
                   type="button"
@@ -2014,9 +2165,8 @@ export function App() {
             </div>
           </div>
         </div>
-      </main>
+      </main>}
 
-      {receiptsOpen && <Receipts receipts={state.receipts} onClose={() => setReceiptsOpen(false)} />}
       {replacementDialog}
     </div>
   );

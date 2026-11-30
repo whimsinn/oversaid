@@ -1,3 +1,4 @@
+import { REHEARSAL_MODEL } from '../rehearsal';
 import { useEffect, useMemo, useState } from 'react';
 import { localTopicHeading } from '../domain/concerns';
 import { formatCompactDate } from '../domain/relevance';
@@ -65,6 +66,7 @@ export function ResultsPanel({
   onToggleEdit,
   onEditReplacement,
   onRetryCloud,
+  onScriptedExample,
   onReread,
   onRunLocalResponse,
   onContinueToCloud,
@@ -83,6 +85,7 @@ export function ResultsPanel({
   onToggleEdit: (editId: string) => void;
   onEditReplacement: (editId: string, replacementText: string) => void;
   onRetryCloud: () => void;
+  onScriptedExample?: () => void;
   onReread: () => void;
   onRunLocalResponse: () => void;
   onContinueToCloud: () => void;
@@ -185,7 +188,7 @@ export function ResultsPanel({
           excerptCitations,
           edits: linkedEdits,
           note: !isConflict && viewMode === 'after' && (customized || applied.length < linkedEdits.length)
-            ? 'Check again to assess the wording you chose.'
+            ? 'Run another check to review your edit.'
             : isConflict || assessment?.stance === 'not_located' || (assessment?.stance === 'deliberately_retained' && linkedEdits.length === 0)
             ? (assessment?.note ?? linkedProposal?.conflictExplanation ?? null)
             : null,
@@ -216,7 +219,7 @@ export function ResultsPanel({
           draftCitations: [],
           excerptCitations,
           edits: [],
-          note: 'This draft adds no new clue here, but these earlier posts already expose it.',
+          note: 'The earlier posts already give this detail away. Changing this draft alone won’t hide it.',
         });
       }
     }
@@ -251,12 +254,13 @@ export function ResultsPanel({
 
   return (
     <section aria-label="Check results">
+      {review?.requestedModel === REHEARSAL_MODEL && <div className="ws-hint">Scripted example review</div>}
       {cloudFailed && (
         <div className="ws-f is-sel">
           <div className="ws-fh" role="alert">
             <StatusGlyph kind="conflict" />
             <b>Review unavailable</b>
-            <span className="ws-sub">{cloudError || 'Cloud reading did not finish.'}</span>
+            <span className="ws-sub">{cloudError || 'Gemini couldn’t finish the review.'}</span>
             <span className="ws-acc">Failed</span>
             <span />
           </div>
@@ -269,6 +273,7 @@ export function ResultsPanel({
                     Preview the same version again
                   </button>
                 )}
+                {onScriptedExample && <button type="button" className="ws-mini-btn" onClick={onScriptedExample}>View scripted example</button>}
               </span>
             </div>
           </div>
@@ -281,7 +286,7 @@ export function ResultsPanel({
             Changed since cloud review — these notes apply to version {review.snapshot.candidateVersion}.
           </span>
           <button type="button" className="ws-mini-btn" onClick={onReread}>
-            Refresh reading
+            Review current version
           </button>
         </div>
       )}
@@ -527,7 +532,7 @@ export function ResultsPanel({
                   <div className="ws-cl">
                     <span className="ws-cl-note">
                       <button type="button" className="ws-mini-btn" onClick={onRunLocalResponse}>
-                        Draft a minimal edit on this device
+                        Suggest an edit on this device
                       </button>
                     </span>
                   </div>
@@ -551,7 +556,7 @@ export function ResultsPanel({
                 : 'No issues'}
             </b>
             <span className="ws-sub">
-              {rows.length === 0 ? 'Nothing found — no elevated attributes reported' : 'Nothing found'}
+              {rows.length === 0 ? 'Nothing found in the posts reviewed' : 'Nothing found'}
             </span>
             <span />
             <span />

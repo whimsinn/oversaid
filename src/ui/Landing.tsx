@@ -89,12 +89,12 @@ export function Landing({
                 <i aria-hidden="true" />
                 {readiness}
               </p>
-              {freeCloudDemo && <p className="ready">Use fictional writing when trying the free cloud reader.</p>}
+              {freeCloudDemo && <p className="ready">Use fictional posts for the free Gemini demo.</p>}
             </>
           }
           endActions={
             <div className="row sc-actions">
-              <button type="button" className={`btn ${leadWithWrite ? 'btn-primary' : ''}`} aria-label="Start with a blank workspace" onClick={onWrite}>
+              <button type="button" className={`btn ${leadWithWrite ? 'btn-primary' : ''}`} aria-label={resume ? 'Return to workspace' : 'Start with a blank workspace'} onClick={onWrite}>
                 {resume ? 'Return to workspace' : 'Start with a blank workspace'}
               </button>
               <button type="button" className={`btn ${leadWithWrite ? '' : 'btn-primary'}`} aria-label="Try the fictional example" onClick={onExample}>
@@ -106,10 +106,11 @@ export function Landing({
       </main>
 
       <footer className="foot">
-        <span>Oversaid · MIT licence · desktop Chrome · English · no account, no saved drafts</span>
-        <button type="button" className="quiet" onClick={onEvaluation}>
-          For judges: evaluation harness
-        </button>
+        <span>Oversaid · English · MIT license</span>
+        <div className="foot-meta">
+          <a className="quiet" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
+          <button type="button" className="quiet" onClick={onEvaluation}>Evaluation for judges</button>
+        </div>
       </footer>
     </div>
   );

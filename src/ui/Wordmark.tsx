@@ -1,4 +1,4 @@
-/** Oversaid: two strokes meeting at a point, and the name set wide. */
+/** The offset rings echo the narrowing field in the landing illustration. */
 export function Wordmark() {
   return (
     <span className="wordmark" aria-label="Oversaid" role="img">

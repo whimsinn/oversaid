@@ -10,7 +10,7 @@ import { parseBulkExcerpts } from '../importExcerpts';
 import { formatArchiveSpan, formatCompactDate, selectRelevantExcerpts } from '../relevance';
 import { createInitialWorkspaceState, isCloudReviewStale, workspaceReducer } from '../reducer';
 import { buildPublicSnapshot } from '../boundary';
-import type { Excerpt } from '../types';
+import { LIMITS, type Excerpt } from '../types';
 
 describe('Multi-concern parsing, bulk archive import, and 800-post on-device retrieval', () => {
   it('maps 4+ private concern lines locally without dropping later concerns or flagging pure tone notes', () => {
@@ -70,6 +70,27 @@ describe('Multi-concern parsing, bulk archive import, and 800-post on-device ret
       selected: false,
     });
     expect(s.excerpts.map((e) => e.selected)).toEqual([false, true, false]);
+  });
+
+  it('reports overflow only when the archive contains another distinct public post', () => {
+    const rows = ['visibility,text', ...Array.from({ length: LIMITS.MAX_LIBRARY_EXCERPTS }, (_, i) => 'public,Post ' + i)];
+    rows.push('public,Post 0', 'private,Private overflow');
+    expect(parseBulkExcerpts(rows.join('\n'), 'posts.csv').exceedsLibraryLimit).toBeFalsy();
+    rows.push('public,Extra public post');
+    const parsed = parseBulkExcerpts(rows.join('\n'), 'posts.csv');
+    expect(parsed.items).toHaveLength(LIMITS.MAX_LIBRARY_EXCERPTS);
+    expect(parsed.exceedsLibraryLimit).toBe(true);
+    expect(parsed.notice).toContain('Skipped 1');
+  });
+
+  it('keeps private CSV rows out of the writing archive and accepts single-column post exports', () => {
+    const mixed = parseBulkExcerpts('visibility,text\nprivate,Followers only\ndirect,A private reply\npublic,A public post\nunlisted,A public link', 'posts.csv');
+    expect(mixed.items.map(p => p.text)).toEqual(['A public post', 'A public link']);
+    expect(mixed.notice).toContain('Skipped 2');
+    const messages = parseBulkExcerpts('id,from,to,subject,body\n1,one,two,hello,Personal correspondence', 'messages.csv');
+    expect(messages.items).toHaveLength(0);
+    const single = parseBulkExcerpts('text\n"Hello, again"\nSecond post', 'posts.csv');
+    expect(single.items.map(p => p.text)).toEqual(['Hello, again', 'Second post']);
   });
 
   it('parses Reddit, Mastodon, X/Twitter, CSV, Oversaid JSON, and dated plain-text bulk imports cleanly', () => {

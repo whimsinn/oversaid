@@ -1,252 +1,92 @@
-import { useRef, useState } from 'react';
-import { Menu } from './Menu';
-import {
-  getActiveAlias,
-  type DriveUserSession,
-  type OversaidDriveLibrary,
-} from '../storage/driveLibrary';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpCircle, Bug, ChevronDown, CircleHelp, LogIn, LogOut, Settings, UserRound } from 'lucide-react';
+import type { DriveUserSession } from '../storage/driveLibrary';
 
 export type DriveSyncState = 'idle' | 'connecting' | 'syncing' | 'synced' | 'error';
+export type AccountIdentity = Pick<DriveUserSession, 'uid' | 'displayName' | 'photoURL' | 'email'>;
+export type AccountPage = 'profile' | 'support';
+export const supportEmail = 'whimsinn@gmail.com';
+export const bugReportUrl = 'mailto:' + supportEmail + '?subject=Oversaid%20bug%20report&body=' +
+  encodeURIComponent('What happened?\n\nSteps to reproduce\n\nWhat did you expect?\n\nBrowser and device\n');
 
-/**
- * Optional Google Sign-In + hidden Drive app-folder sync menu, plus local JSON export/import
- * for writers who prefer zero-account portability.
- */
-export function AccountMenu({
-  configured,
-  session,
-  library,
-  syncState,
-  syncError,
-  onSignIn,
-  onSignOut,
-  onSelectAlias,
-  onAddAlias,
-  onDeleteAlias,
-  onSyncNow,
-  onExportJson,
-  onImportJson,
-}: {
+export function accountName(account: AccountIdentity | null) {
+  return account?.displayName?.trim() || account?.email || (account ? 'Google account' : 'Guest');
+}
+
+export function Avatar({ account }: { account: AccountIdentity | null }) {
+  const [failed, setFailed] = useState('');
+  const photo = account?.photoURL;
+  const initials = accountName(account).split(/\s+/).slice(0, 2).map(word => Array.from(word)[0]).join('').toUpperCase();
+  return <span className="account-avatar" aria-hidden="true">{photo && photo !== failed
+    ? <img src={photo} alt="" referrerPolicy="no-referrer" onError={() => setFailed(photo)} />
+    : account ? initials : <UserRound />}</span>;
+}
+
+interface Props {
+  account: AccountIdentity | null;
+  connected: boolean;
   configured: boolean;
-  session: DriveUserSession | null;
-  library: OversaidDriveLibrary | null;
-  syncState: DriveSyncState;
-  syncError: string | null;
-  onSignIn: () => void;
+  connecting: boolean;
+  onSettings: () => void;
+  onPage: (page: AccountPage) => void;
+  onConnect: () => void;
   onSignOut: () => void;
-  onSelectAlias: (aliasId: string) => void;
-  onAddAlias: (name: string) => void;
-  onDeleteAlias: (aliasId: string) => void;
-  onSyncNow: () => void;
-  onExportJson: () => void;
-  onImportJson: (text: string) => void;
-}) {
-  const [adding, setAdding] = useState(false);
-  const [aliasName, setAliasName] = useState('');
-  const fileRef = useRef<HTMLInputElement>(null);
+}
 
-  const activeAlias = library ? getActiveAlias(library) : null;
-  const label = session && activeAlias
-    ? `${activeAlias.name}${syncState === 'syncing' ? ' · saving…' : syncState === 'error' ? ' · sync issue' : ''}`
-    : 'Drive sync';
-
-  return (
-    <>
-      <input
-        ref={fileRef}
-        type="file"
-        accept="application/json,.json"
-        hidden
-        aria-hidden="true"
-        onChange={(e) => {
-          const file = e.target.files?.[0];
-          if (!file) return;
-          void file.text().then((text) => {
-            onImportJson(text);
-            if (fileRef.current) fileRef.current.value = '';
-          });
-        }}
-      />
-      <Menu label={label}>
-        {(close) => (
-          <div className="menu acct-menu" role="menu">
-            {session && library && activeAlias ? (
-              <>
-                <div className="acct-head">
-                  <b>{session.displayName || session.email || 'Google account'}</b>
-                  <span>
-                    {syncState === 'syncing'
-                      ? 'Saving to hidden Drive app folder…'
-                      : syncState === 'error'
-                        ? syncError || 'Drive sync paused.'
-                        : 'Synced to hidden Google Drive app folder.'}
-                  </span>
-                </div>
-
-                <div className="acct-section">
-                  <p className="acct-kicker">Aliases</p>
-                  <ul className="acct-list">
-                    {library.aliases.map((alias) => {
-                      const active = alias.id === activeAlias.id;
-                      const includedCount = alias.writings.filter((w) => !w.excluded).length;
-                      return (
-                        <li key={alias.id} className="acct-alias-row">
-                          <button
-                            type="button"
-                            role="menuitem"
-                            className={active ? 'is-active' : undefined}
-                            aria-current={active ? 'true' : undefined}
-                            onClick={() => {
-                              onSelectAlias(alias.id);
-                              close();
-                            }}
-                          >
-                            <b>{alias.name}</b>
-                            <span>
-                              {alias.writings.length === 0
-                                ? 'No earlier posts yet'
-                                : `${includedCount}/${alias.writings.length} earlier ${alias.writings.length === 1 ? 'post' : 'posts'} included`}
-                            </span>
-                          </button>
-                          {library.aliases.length > 1 && (
-                            <button
-                              type="button"
-                              className="quiet acct-del"
-                              aria-label={`Delete alias ${alias.name}`}
-                              onClick={() => onDeleteAlias(alias.id)}
-                            >
-                              ×
-                            </button>
-                          )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {adding ? (
-                    <form
-                      className="acct-add-form"
-                      onSubmit={(ev) => {
-                        ev.preventDefault();
-                        if (!aliasName.trim()) return;
-                        onAddAlias(aliasName);
-                        setAliasName('');
-                        setAdding(false);
-                        close();
-                      }}
-                    >
-                      <input
-                        type="text"
-                        className="note-edit-input"
-                        placeholder="Alias name (e.g. Work throwaway)"
-                        value={aliasName}
-                        autoFocus
-                        onChange={(ev) => setAliasName(ev.target.value)}
-                      />
-                      <button type="submit" className="quiet">
-                        Create
-                      </button>
-                    </form>
-                  ) : (
-                    <button
-                      type="button"
-                      className="acct-action"
-                      onClick={() => setAdding(true)}
-                    >
-                      <b>+ New alias</b>
-                      <span>Keep separate earlier-post histories per pseudonym.</span>
-                    </button>
-                  )}
-                </div>
-
-                <div className="acct-foot">
-                  <button
-                    type="button"
-                    className="quiet"
-                    onClick={() => {
-                      onSyncNow();
-                    }}
-                  >
-                    {syncState === 'error' ? 'Reconnect Drive' : 'Sync now'}
-                  </button>
-                  <button
-                    type="button"
-                    className="quiet"
-                    onClick={() => {
-                      onExportJson();
-                      close();
-                    }}
-                  >
-                    Export JSON
-                  </button>
-                  <button
-                    type="button"
-                    className="quiet"
-                    onClick={() => {
-                      onSignOut();
-                      close();
-                    }}
-                  >
-                    Sign out
-                  </button>
-                </div>
-                <p className="menu-note">
-                  Only your earlier posts sync to Drive. Private notes, keep-outs and drafts stay only in this tab.
-                </p>
-              </>
-            ) : (
-              <>
-                <div className="acct-head">
-                  <b>Save earlier posts privately</b>
-                  <span>
-                    Sign in with Google to store each alias’s earlier posts in your hidden Drive app folder
-                    (included in reviews by default unless you exclude them).
-                  </span>
-                </div>
-                {syncError && <p className="menu-note warn">{syncError}</p>}
-                <button
-                  type="button"
-                  role="menuitem"
-                  disabled={!configured || syncState === 'connecting'}
-                  onClick={() => {
-                    onSignIn();
-                    close();
-                  }}
-                >
-                  <b>{syncState === 'connecting' ? 'Connecting Google Drive…' : 'Sign in with Google Drive'}</b>
-                  <span>
-                    {configured
-                      ? 'Uses hidden appDataFolder only. Private notes never leave this device.'
-                      : 'Configure Firebase web app credentials in .env.local to enable Google Sign-In.'}
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    fileRef.current?.click();
-                    close();
-                  }}
-                >
-                  <b>Import earlier posts (.json)</b>
-                  <span>Load a saved alias file locally with no account required.</span>
-                </button>
-                <button
-                  type="button"
-                  role="menuitem"
-                  onClick={() => {
-                    onExportJson();
-                    close();
-                  }}
-                >
-                  <b>Export earlier posts (.json)</b>
-                  <span>Download your current earlier posts to keep offline.</span>
-                </button>
-                <p className="menu-note">Optional. Without sign-in, everything stays ephemeral in this tab.</p>
-              </>
-            )}
-          </div>
-        )}
-      </Menu>
-    </>
-  );
+export function AccountMenu(p: Props) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const popup = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    popup.current?.querySelector<HTMLElement>('[role="menuitem"]:not(:disabled)')?.focus();
+    function outside(e: PointerEvent) {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    }
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
+  }, [open]);
+  function close() {
+    trigger.current?.focus();
+    setOpen(false);
+  }
+  function choose(action: () => void) { close(); action(); }
+  const name = accountName(p.account);
+  return <div className="account-menu" ref={root} onBlur={e => {
+    if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+  }}>
+    <button className="rail-account" ref={trigger} type="button" aria-label={'Account menu, ' + name}
+      aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}
+      onKeyDown={e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setOpen(true); } }}>
+      <Avatar account={p.account} /><strong>{name}</strong>{!p.account && <span className="account-sign-in-hint">Sign in</span>}<ChevronDown className="account-chevron" />
+    </button>
+    {open && <div className="account-popup" ref={popup} role="menu" aria-label="Account actions"
+      onMouseDown={e => {
+        // Safari focuses the surrounding dialog on button presses. Keep the item
+        // focused until its click runs, including when the pointer hits its icon.
+        const item = (e.target as Element).closest<HTMLElement>('[role="menuitem"]:not(:disabled)');
+        if (e.button === 0 && item) { e.preventDefault(); item.focus(); }
+      }}
+      onKeyDown={e => {
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+        if (!['ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+        const items = [...e.currentTarget.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled)')];
+        const at = items.indexOf(document.activeElement as HTMLElement);
+        const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (at + (e.key === 'ArrowUp' ? -1 : 1) + items.length) % items.length;
+        e.preventDefault();
+        items[next]?.focus();
+      }}>
+      {p.account?.email && <div className="account-email" title={p.account.email}>{p.account.email}</div>}
+      {!p.connected && <button role="menuitem" disabled={!p.configured || p.connecting} onClick={() => choose(p.onConnect)}><LogIn />{p.connecting ? 'Connecting…' : p.account ? 'Reconnect Google Drive' : 'Sign in with Google'}</button>}
+      <button role="menuitem" onClick={() => choose(() => p.onPage('profile'))}><UserRound />Profile</button>
+      <button role="menuitem" onClick={() => choose(p.onSettings)}><Settings />Settings</button>
+      <hr />
+      <button role="menuitem" onClick={() => choose(() => p.onPage('support'))}><CircleHelp />Get help</button>
+      <a role="menuitem" href={bugReportUrl} onClick={close}><Bug />Report a bug</a>
+      <hr />
+      <button role="menuitem" disabled><ArrowUpCircle />Upgrade plan <small>Soon</small></button>
+      {p.account && <button role="menuitem" onClick={() => choose(p.onSignOut)}><LogOut />Sign out</button>}
+    </div>}
+  </div>;
 }

@@ -23,7 +23,7 @@ const ROW_PAGE = 200;
  * Inline approval panel inside the m17 workspace box ("Send to Gemini?").
  * Stages the writer's whole archive by default (most relevant first) so the writer excludes posts
  * rather than picking them. Supports search and bulk exclusion, adds posts that did not fit a very
- * large archive's send, and expands "Every word that is sent" for full wire inspection, topic
+ * large archive's send, and expands "Review details" for full wire inspection, topic
  * controls, cloud model details, and the local-only exclusion seal.
  */
 export function AskPanel({
@@ -134,7 +134,7 @@ export function AskPanel({
     ['Your private note', seal.noteChars > 0 ? `${seal.noteChars} characters` : 'empty', seal.noteChars > 0],
     ['The point of the post', seal.hasPoint ? 'written' : 'empty', seal.hasPoint],
     ['Phrases that must stay out', String(seal.keepOuts), seal.keepOuts > 0],
-    ['Words kept exactly', String(seal.pins), seal.pins > 0],
+    ['Words marked to keep', String(seal.pins), seal.pins > 0],
     ['Earlier posts over the size limit', String(seal.unpicked), seal.unpicked > 0],
     ['Earlier posts you left out', String(seal.leftOut), seal.leftOut > 0],
     ['Your labels for earlier posts', String(seal.labels), seal.labels > 0],
@@ -142,7 +142,7 @@ export function AskPanel({
   ];
 
   const subtitle = (() => {
-    const topicPart = topicPhrase ? `, to look for ${topicPhrase}.` : '.';
+    const topicPart = topicPhrase ? `. Checks for clues about ${topicPhrase}.` : '.';
     if (selectedCount === 0) return `This post only${topicPart}`;
     const n = selectedCount.toLocaleString();
     let postPart: string;
@@ -151,16 +151,16 @@ export function AskPanel({
     } else if (selectedCount < totalLibraryEligible) {
       postPart = `This post and ${n} of ${totalLibraryEligible.toLocaleString()} earlier posts`;
     } else {
-      postPart = selectedCount === 1 ? 'This post and your 1 earlier post' : `This post and all ${n} earlier posts`;
+      postPart = selectedCount === 1 ? 'This post and your earlier post' : `This post and all ${n} earlier posts`;
     }
     return `${postPart}${topicPart}`;
   })();
   const scopeNote = retry
     ? ''
     : seal.unpicked > 0
-      ? `${seal.unpicked.toLocaleString()} more ${seal.unpicked === 1 ? 'post does' : 'posts do'} not fit in one review, so the most relevant go first. Uncheck posts to make room for others.`
+      ? `${seal.unpicked.toLocaleString()} more ${seal.unpicked === 1 ? 'post does' : 'posts do'} not fit in this review. Uncheck a post to make room for another.`
       : selectedCount > 0
-        ? 'Every earlier post is included. Uncheck any you want left out of this and later checks.'
+        ? 'Uncheck a post to leave it out of this review and future checks.'
         : '';
 
   return (
@@ -173,14 +173,14 @@ export function AskPanel({
           {retry
             ? 'Send this exact version to Gemini again?'
             : !live && rehearsal
-              ? 'Rehearse with scripted reading?'
+              ? 'Preview the scripted review?'
               : 'Send to Gemini?'}
         </b>
         <p>{subtitle}</p>
         {scopeNote && <p style={{ fontSize: 12, color: 'var(--ws-faint)', marginTop: 3 }}>{scopeNote}</p>}
         {!live && !rehearsal && (
           <p style={{ color: 'var(--ws-risk)', marginTop: 4 }}>
-            Cloud reader unavailable. {cloudDetail}
+            Gemini is unavailable. {cloudDetail}
           </p>
         )}
         {live && (
@@ -188,14 +188,14 @@ export function AskPanel({
             {billingTier === 'paid'
               ? 'Google processes the approved text under its paid Gemini API terms.'
               : 'Use fictional posts for the free-tier demo.'}{' '}
-            Your private note stays on this device.
+              Your private note stays on this device. <a href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
           </p>
         )}
       </div>
 
       {visibleKeepOuts.length > 0 && (
         <p className="ws-ask-warn" role="alert">
-          Something you asked to keep out still appears in {visibleKeepOuts.join(' and ')}. Review before sending.
+          A phrase you marked private still appears in {visibleKeepOuts.join(' and ')}. Check the wording before you send it.
         </p>
       )}
 
@@ -336,7 +336,7 @@ export function AskPanel({
         <div className="ws-wire-drawer" role="region" aria-label="Will be sent">
           <div>
             <p className="ws-wire-sec-title">
-              Monitored categories sent as generic labels ({topics.length}/{LIMITS.MAX_CLOUD_FINDINGS})
+              Topic labels sent to Gemini ({topics.length}/{LIMITS.MAX_CLOUD_FINDINGS})
             </p>
             <div className="ws-wire-topics">
               {topics.map((topic) => (
@@ -365,7 +365,7 @@ export function AskPanel({
                   aria-expanded={addingTopic}
                   onClick={() => setAddingTopic((v) => !v)}
                 >
-                  {addingTopic ? 'Done' : '+ Add attribute'}
+                  {addingTopic ? 'Done' : '+ Add topic'}
                 </button>
               )}
             </div>
@@ -390,7 +390,7 @@ export function AskPanel({
 
           {live && (
             <div>
-              <p className="ws-wire-sec-title">Cloud Gemini model</p>
+              <p className="ws-wire-sec-title">Gemini model</p>
               <p>
                 {CLOUD_MODEL_LABEL} · {cloudThinkingForPostCount(snapshot.excerpts.length) === 'high'
                   ? 'High thinking'
@@ -402,7 +402,7 @@ export function AskPanel({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
               <span className="ws-wire-sec-title" style={{ marginBottom: 0 }}>
-                Exact outbound payload · {bytes.toLocaleString()} bytes
+                Review text · {bytes.toLocaleString()} bytes
               </span>
               <button
                 type="button"
@@ -410,14 +410,14 @@ export function AskPanel({
                 aria-expanded={rawOpen}
                 onClick={() => setRawOpen((v) => !v)}
               >
-                Exact personal content
+                {rawOpen ? 'Hide text' : 'Show text to send'}
               </button>
             </div>
             {rawOpen && <pre className="ws-wire-pre">{rawJson}</pre>}
           </div>
 
           <div>
-            <p className="ws-wire-sec-title">Excluded — kept strictly on this device</p>
+            <p className="ws-wire-sec-title">Excluded from this review</p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(190px, 1fr))', gap: '4px 12px', fontSize: 12.5 }}>
               {sealRows
                 .filter((r) => r[2])

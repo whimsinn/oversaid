@@ -70,7 +70,7 @@ export function ConcernsPanel({
   return (
     <section aria-label="Only you: stays on this device">
       <div className="ws-hint">
-        <span>Keep private, one per line in your own words. Stays on this device.</span>
+        <span>What would you like to keep private? Add one concern per line.</span>
         {privateCount > LIMITS.MAX_PRIVATE_CONTEXT_CHARS * 0.75 && (
           <span className={`ws-budget-pill ${privateCount > LIMITS.MAX_PRIVATE_CONTEXT_CHARS ? 'is-over' : ''}`}>
             {privateCount}/{LIMITS.MAX_PRIVATE_CONTEXT_CHARS}
@@ -159,7 +159,7 @@ export function ConcernsPanel({
 
       {readback && readback !== point && (
         <div className="ws-hint">
-          <span>Editor read your point as: “{readback}”</span>
+          <span>The editor understood your point as “{readback}”.</span>
           <button
             type="button"
             className="ws-mini-btn"
@@ -208,8 +208,8 @@ export function ConcernsPanel({
         onClick={onToggleMore}
       >
         {moreOpen
-          ? 'Hide the point and keep-outs'
-          : `The point, and what to keep out${constraintCount > 0 ? ` · ${constraintCount} set` : ''}`}
+          ? 'Hide editing instructions'
+          : `Editing instructions${constraintCount > 0 ? ` · ${constraintCount} set` : ''}`}
       </button>
 
       {moreOpen && (
@@ -220,7 +220,7 @@ export function ConcernsPanel({
               type="text"
               aria-label="Intended point"
               value={point}
-              placeholder="Ask for advice · find solidarity · just say it"
+              placeholder="What do you want readers to take away?"
               onChange={(e) => dispatch({ type: 'SET_INTENDED_POINT', text: e.target.value })}
             />
           </label>

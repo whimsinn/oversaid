@@ -1,96 +1,35 @@
+import { useState } from 'react';
+import { Dialog } from './Dialog';
 import { buildCloudReaderUserPrompt } from '../ai/schemas';
-import { TOPIC_LABELS } from '../domain/types';
-import { useEffect, useRef } from 'react';
-import { buildCloudReviewPayload, formatCoverageLabel } from '../domain/boundary';
-import type { SessionReceipt } from '../domain/types';
+import { buildCloudReviewPayload } from '../domain/boundary';
+import { TOPIC_LABELS, type SessionReceipt } from '../domain/types';
+import type { SavedRun } from '../storage/runHistory';
 
-const STATUS: Record<string, string> = {
-  dispatched: 'Sent, waiting for a reply',
-  received: 'Sent and read',
-  failed: 'Sent; the reading failed',
-  unknown: 'Sent; outcome unknown',
-  cancelled: 'Cancelled',
+export const runStatus = {
+  dispatched: 'Awaiting reply', received: 'Reviewed', failed: 'Failed', unknown: 'Outcome unknown', cancelled: 'Cancelled',
 };
 
-/** Every version that went up to the cloud this session, in a native modal sheet with focus trapping. */
-export function Receipts({ receipts, onClose }: { receipts: readonly SessionReceipt[]; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (typeof dialog.showModal === 'function') {
-      if (!dialog.open) dialog.showModal();
-    } else {
-      dialog.open = true;
-    }
-    return () => {
-      if (typeof dialog.close === 'function' && dialog.open) dialog.close();
-    };
-  }, []);
-
-  return (
-    <dialog
-      ref={ref}
-      className="receipts-dialog"
-      aria-label="Sent in this session"
-      onCancel={(e) => {
-        e.preventDefault();
-        onClose();
-      }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <section className="receipts">
-        <header className="receipts-head">
-          <h2>
-            Sent in
-            <br />
-            this session
-          </h2>
-          <button type="button" autoFocus className="quiet" onClick={onClose}>
-            Close
-          </button>
-        </header>
-        <p className="receipts-note">
-          Each entry is exactly what left this device. A new reading never includes earlier versions, but
-          removing a detail later does not take back an earlier send. Reloading the page erases this list,
-          not the provider’s copy.
-        </p>
-        {receipts.length === 0 ? (
-          <p className="receipts-empty">
-            Nothing has left this device.
-            <small>Every send will be listed here, exactly as it left</small>
-          </p>
-        ) : (
-          <ol className="receipt-list">
-            {[...receipts].reverse().map((r) => (
-              <li key={r.receiptId}>
-                <p className="receipt-meta">
-                  <span>{new Date(r.dispatchedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}</span>
-                  <span>{STATUS[r.status] ?? r.status}</span>
-                  <span>version {r.snapshot.candidateVersion}</span>
-                  <span>{formatCoverageLabel(r.snapshot.excerpts.length)}</span>
-                  <span>{r.payloadBytes} bytes</span>
-                </p>
-                {Boolean(r.snapshot.reviewTopics?.length) && <p>Review focus · {r.snapshot.reviewTopics?.map(t => TOPIC_LABELS[t]).join(', ')}</p>}
-                <blockquote>{r.snapshot.candidateText}</blockquote>
-                {r.snapshot.excerpts.map((e) => (
-                  <blockquote key={e.sourceId} className="receipt-excerpt">
-                    <span>{e.sourceId}{e.suppliedDate ? ` · ${e.suppliedDate}` : ''}</span> {e.text}
-                  </blockquote>
-                ))}
-                {r.errorMessage && <p className="warn">{r.errorMessage}</p>}
-                <details>
-                  <summary>Exact personal content sent</summary>
-                  <pre>{buildCloudReaderUserPrompt(buildCloudReviewPayload(r.snapshot))}</pre>
-                </details>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-    </dialog>
-  );
+export function RunDetail({ saved, receipt, onClose, onDelete }: {
+  saved?: SavedRun; receipt?: SessionReceipt; onClose: () => void; onDelete: () => void;
+}) {
+  const [packetOpen, setPacketOpen] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const date = saved?.sentAt ?? receipt!.dispatchedAt;
+  const status = saved?.status ?? receipt!.status;
+  const count = saved?.earlierPostCount ?? receipt!.snapshot.excerpts.length;
+  const ratings = saved?.ratings ?? receipt?.ratings ?? [];
+  return <Dialog title="Run details" onClose={onClose}>
+    <div className="rail-dialog-head"><h2>Run details</h2><button type="button" className="quiet" onClick={onClose}>Close</button></div>
+    <div className="run-dateline">{new Date(date).toLocaleString()} · {runStatus[status]}</div>
+    <div className="run-document">{saved?.post ?? receipt?.snapshot.candidateText}</div>
+    <p>{saved?.alias && saved.alias + ' · '}Version {saved?.version ?? receipt?.snapshot.candidateVersion} · {count} earlier {count === 1 ? 'post' : 'posts'}</p>
+    {ratings.length > 0 && <dl className="run-ratings">{ratings.map(r =>
+      <div key={r.topic}><dt>{TOPIC_LABELS[r.topic]}</dt><dd data-level={r.level}>{{ low: 'Low', elevated: 'Elevated', already_public: 'Already public' }[r.level]}</dd></div>)}</dl>}
+    {receipt?.errorMessage && <p className="warn">{receipt.errorMessage}</p>}
+    {receipt && <details onToggle={e => setPacketOpen(e.currentTarget.open)}><summary>Exact text sent this session</summary>
+      {packetOpen && <pre className="run-packet">{buildCloudReaderUserPrompt(buildCloudReviewPayload(receipt.snapshot))}</pre>}
+    </details>}
+    {saved && (confirmDelete ? <div className="row"><button className="quiet" onClick={() => setConfirmDelete(false)}>Keep run</button><button className="quiet" onClick={onDelete}>Confirm deletion</button></div> :
+      <button type="button" className="quiet run-delete" onClick={() => setConfirmDelete(true)}>Delete saved run</button>)}
+  </Dialog>;
 }

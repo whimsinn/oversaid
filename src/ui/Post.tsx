@@ -72,7 +72,7 @@ export function Post({
           className="post-input"
           aria-label="Draft post text"
           value={text}
-          placeholder="Paste the post you want to publish under your alias."
+          placeholder="Write or paste your draft here."
           spellCheck
           onChange={(e) => onChange(e.target.value)}
           onBlur={onBlur}

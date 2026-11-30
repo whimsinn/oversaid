@@ -29,6 +29,7 @@ export function PostsPanel({
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState<'all' | 'included' | 'leftout' | 'picked'>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [blankEdit, setBlankEdit] = useState<string | null>(null);
   const [addingMode, setAddingMode] = useState<'none' | 'single' | 'paste'>('none');
   const [singleText, setSingleText] = useState('');
   const [singleDate, setSingleDate] = useState('');
@@ -47,7 +48,7 @@ export function PostsPanel({
       if (tab === 'included' && !ex.selected) return false;
       if (tab === 'leftout' && ex.selected) return false;
       if (tab === 'picked' && (!pickedIds || !pickedIds.has(ex.id))) return false;
-      if (!q) return true;
+      if (!q || ex.id === expandedId) return true;
       return (
         ex.text.toLowerCase().includes(q) ||
         ex.suppliedDate.toLowerCase().includes(q) ||
@@ -63,7 +64,7 @@ export function PostsPanel({
       if (!da && db) return 1;
       return 0;
     });
-  }, [nonEmpty, tab, pickedIds, query]);
+  }, [nonEmpty, tab, pickedIds, query, expandedId]);
 
   const pastePreview = useMemo(() => (pasteText.trim() ? parseBulkExcerpts(pasteText) : null), [pasteText]);
 
@@ -89,7 +90,7 @@ export function PostsPanel({
     const dupes = result.items.length - freshCount;
     if (dupes > 0) parts.push(`${dupes} duplicate${dupes === 1 ? '' : 's'} skipped`);
     if (result.truncatedCount > 0) parts.push(`${result.truncatedCount} trimmed to ${LIMITS.MAX_EXCERPT_CHARS} chars`);
-    if (freshCount > room) parts.push(`library limit (${LIMITS.MAX_LIBRARY_EXCERPTS}) reached`);
+    if (result.exceedsLibraryLimit || freshCount > room) parts.push(`additional posts skipped at the ${LIMITS.MAX_LIBRARY_EXCERPTS.toLocaleString()}-post limit`);
     onImportComplete([parts.join(' · ') + '.', result.notice].filter(Boolean).join(' '));
   };
 
@@ -97,6 +98,10 @@ export function PostsPanel({
     const input = fileRef.current;
     if (!input) return;
     input.value = '';
+    if (/\.(zip|tar|gz|tgz|bz2|zst)$/i.test(file.name)) {
+      onImportComplete('Extract the archive first, then choose the file containing your posts, such as outbox.json or tweets.js.');
+      return;
+    }
     try {
       const text = await file.text();
       if (input.isConnected) handleBulkImport(text, file.name);
@@ -107,10 +112,10 @@ export function PostsPanel({
 
   const addSinglePost = () => {
     const cleaned = singleText.trim();
-    if (!cleaned) return;
+    if (!cleaned || cleaned.length > LIMITS.MAX_EXCERPT_CHARS || excerpts.length >= LIMITS.MAX_LIBRARY_EXCERPTS) return;
     dispatch({
       type: 'ADD_EXCERPT',
-      text: cleaned.slice(0, LIMITS.MAX_EXCERPT_CHARS),
+      text: cleaned,
       suppliedDate: singleDate.trim(),
       selected: true,
     });
@@ -171,6 +176,7 @@ export function PostsPanel({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            setExpandedId(null);
             setVisibleCount(PAGE_SIZE);
           }}
         />
@@ -186,7 +192,7 @@ export function PostsPanel({
           className="ws-mini-btn"
           onClick={() => setAddingMode(addingMode === 'paste' ? 'none' : 'paste')}
         >
-          Paste many
+          Paste multiple
         </button>
         <button
           type="button"
@@ -201,16 +207,18 @@ export function PostsPanel({
         <div className="ws-import-box">
           <textarea
             aria-label="Text of new earlier post"
-            placeholder="Paste one earlier post published under this alias."
+            placeholder="Paste a post you’ve published under this name."
             value={singleText}
             autoFocus
             onChange={(e) => setSingleText(e.target.value)}
           />
+          {singleText.trim().length > LIMITS.MAX_EXCERPT_CHARS && <span role="status">Shorten this post to {LIMITS.MAX_EXCERPT_CHARS.toLocaleString()} characters to add it.</span>}
+          {excerpts.length >= LIMITS.MAX_LIBRARY_EXCERPTS && <span role="status">Your archive is full. Remove a post to add another.</span>}
           <div className="ws-prow-edit-bar">
             <input
               type="text"
               aria-label="Date of new earlier post"
-              placeholder="YYYY-MM (opt.)"
+              placeholder="YYYY-MM (optional)"
               value={singleDate}
               onChange={(e) => setSingleDate(e.target.value)}
             />
@@ -221,7 +229,7 @@ export function PostsPanel({
             <button
               type="button"
               className="ws-btn primary no-kbd"
-              disabled={!singleText.trim()}
+              disabled={!singleText.trim() || singleText.trim().length > LIMITS.MAX_EXCERPT_CHARS || excerpts.length >= LIMITS.MAX_LIBRARY_EXCERPTS}
               onClick={addSinglePost}
             >
               Add post
@@ -233,7 +241,7 @@ export function PostsPanel({
       {addingMode === 'paste' && (
         <div className="ws-import-box">
           <span style={{ fontSize: 12.5, color: 'var(--ws-muted)' }}>
-            Paste multiple posts separated by blank lines (optional leading date like <code>2025-09: …</code>), or paste JSON/CSV.
+            Leave a blank line between posts. To add a date, start the post with <code>2025-09:</code>. You can also paste JSON or CSV.
           </span>
           <textarea
             aria-label="Bulk paste earlier posts"
@@ -245,8 +253,8 @@ export function PostsPanel({
           <div className="ws-prow-edit-bar">
             <span style={{ fontSize: 12, color: 'var(--ws-faint)' }}>
               {pastePreview
-                ? [`Detected ${pastePreview.items.length} ${pastePreview.items.length === 1 ? 'post' : 'posts'} (${pastePreview.format})`, pastePreview.notice].filter(Boolean).join(' ')
-                : 'Stays strictly on this device.'}
+                ? [`Detected ${pastePreview.items.length.toLocaleString()}${pastePreview.exceedsLibraryLimit ? '+' : ''} ${pastePreview.items.length === 1 ? 'post' : 'posts'} (${pastePreview.format})`, pastePreview.notice].filter(Boolean).join(' ')
+                : 'Posts are added to your current alias.'}
             </span>
             <span className="ws-foot-sp" />
             <button type="button" className="ws-btn ghost no-kbd" onClick={() => setAddingMode('none')}>
@@ -266,10 +274,9 @@ export function PostsPanel({
 
       {nonEmpty.length === 0 && addingMode === 'none' ? (
         <div className="ws-empty-posts">
-          <b>Bring in what you have already posted under this name.</b>
+          <b>Add earlier posts from this account</b>
           <p>
-            A stranger reads your new post next to your old ones. Paste a few, or import a whole history.
-            They stay on this device until you send a check. Every post is included unless you leave it out.
+            Oversaid checks these alongside your draft. You can leave posts out before sending anything to Gemini.
           </p>
           <div className="ws-empty-actions">
             <button type="button" className="ws-btn primary no-kbd" onClick={() => fileRef.current?.click()}>
@@ -286,7 +293,7 @@ export function PostsPanel({
             </button>
           </div>
           <span style={{ fontSize: 12, color: 'var(--ws-faint)' }}>
-            Drop or import up to {LIMITS.MAX_LIBRARY_EXCERPTS.toLocaleString()} posts: Oversaid JSON, Reddit, Mastodon, X archives, CSV, or plain text.
+            Import up to {LIMITS.MAX_LIBRARY_EXCERPTS.toLocaleString()} posts. Extract your archive first, then choose the posts file, such as Mastodon’s outbox.json or X’s tweets.js. Reddit exports, Oversaid JSON, CSV and plain text also work.
           </span>
         </div>
       ) : (
@@ -311,7 +318,7 @@ export function PostsPanel({
               >
                 Eligible <span>{includedCount.toLocaleString()}</span>
               </button>
-              {leftOutCount > 0 && (
+              {(leftOutCount > 0 || tab === 'leftout') && (
                 <button
                   type="button"
                   role="tab"
@@ -377,7 +384,7 @@ export function PostsPanel({
                     type="button"
                     className="ws-prow-head"
                     aria-expanded={isOpen}
-                    onClick={() => setExpandedId(isOpen ? null : ex.id)}
+                    onClick={() => { setBlankEdit(null); setExpandedId(isOpen ? null : ex.id); }}
                   >
                     <span className="ws-prow-d">{formatCompactDate(ex.suppliedDate, ex.sourceId)}</span>
                     <span className="ws-prow-t">{ex.text}</span>
@@ -389,10 +396,15 @@ export function PostsPanel({
                     <div className="ws-prow-edit">
                       <textarea
                         aria-label={`Text of earlier post ${ex.sourceId}`}
-                        value={ex.text}
-                        onChange={(e) =>
-                          dispatch({ type: 'UPDATE_EXCERPT', id: ex.id, patch: { text: e.target.value } })
-                        }
+                        value={blankEdit ?? ex.text}
+                        maxLength={LIMITS.MAX_EXCERPT_CHARS}
+                        onBlur={() => setBlankEdit(null)}
+                        onChange={e => {
+                          const text = e.target.value;
+                          // An empty field is an intermediate typing state. Remove is the deletion action.
+                          setBlankEdit(text.trim() ? null : text);
+                          if (text.trim()) dispatch({ type: 'UPDATE_EXCERPT', id: ex.id, patch: { text } });
+                        }}
                       />
                       <div className="ws-prow-edit-bar">
                         <input
@@ -435,7 +447,7 @@ export function PostsPanel({
             })}
             {shown.length === 0 && nonEmpty.length > 0 && (
               <div className="ws-hint">
-                <span>No earlier posts match “{query}”.</span>
+                <span>{query.trim() ? 'No earlier posts match “' + query + '”.' : tab === 'leftout' ? 'Every earlier post is included.' : 'No posts in this filter.'}</span>
               </div>
             )}
           </div>
