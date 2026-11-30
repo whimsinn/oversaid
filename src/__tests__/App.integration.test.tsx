@@ -7,7 +7,6 @@ import { takeSignInReturn } from '../storage/signInReturn';
 import * as hybridService from '../ai/hybridService';
 import * as firebaseClient from '../ai/firebaseClient';
 import * as drive from '../storage/driveLibrary';
-import * as evaluation from '../eval/runner';
 import type { LocalProposal } from '../domain/types';
 import { buildCloudReviewPayload } from '../domain/boundary';
 import { buildCloudReaderUserPrompt } from '../ai/schemas';
@@ -23,11 +22,6 @@ vi.mock('../domain/examples', async importOriginal => {
     },
   };
 });
-
-vi.mock('../eval/runner', async importOriginal => ({
-  ...await importOriginal<typeof import('../eval/runner')>(),
-  runSingleEvaluationWorkflow: vi.fn(),
-}));
 
 vi.mock('../storage/driveLibrary', async (importOriginal) => ({
   ...await importOriginal<typeof import('../storage/driveLibrary')>(),
@@ -242,22 +236,11 @@ describe('Oversaid m17 workspace', () => {
     expect(hybridService.runApprovedCloudReview).toHaveBeenCalledTimes(1);
   });
 
-  it('stops scheduling evaluations on leaving and retains the finished run for retry', async () => {
-    type Record = Awaited<ReturnType<typeof evaluation.runSingleEvaluationWorkflow>>;
-    let finish!: (record: Record) => void;
-    vi.mocked(evaluation.runSingleEvaluationWorkflow).mockImplementation(() => new Promise(resolve => { finish = resolve; }));
-    const user = userEvent.setup();
+  it('opens the landing page from an old evaluation bookmark', () => {
+    window.history.replaceState(null, '', '/#/evaluation');
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Evaluation for judges' }));
-    await user.click(screen.getByRole('button', { name: 'Run available workflows' }));
-    const [testCase, workflowId] = vi.mocked(evaluation.runSingleEvaluationWorkflow).mock.calls[0]!;
-    await user.click(screen.getByRole('button', { name: 'Back' }));
-    await act(async () => finish({ caseId: testCase.id, workflowId, status: 'failed', error: 'Model busy' } as Record));
-    expect(evaluation.runSingleEvaluationWorkflow).toHaveBeenCalledTimes(1);
-    await user.click(screen.getByRole('button', { name: 'Evaluation for judges' }));
-    expect(screen.getByText('1 of 32 runs recorded')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Retry' }));
-    expect(evaluation.runSingleEvaluationWorkflow).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole('button', { name: 'Write a post' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Evaluation for judges' })).toBeNull();
   });
 
   it('archives the original post when the writer copies Before', async () => {

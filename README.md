@@ -13,7 +13,7 @@ Each alias holds up to 5,000 earlier posts. Each check sends every earlier post 
 
 Open **Guest** at the foot of the sidebar and choose **Sign in with Google**. Your Google photo and name then open the account menu. On a narrow screen, open the sidebar beside the Oversaid wordmark. **Writing archive** opens the importer. Imported earlier posts save to the active alias in your private Drive app folder. Wait for **Saved to Google Drive** before closing the tab. On another device, sign in to the same Google account to reopen the archive. **Settings → Sync now** fetches current account data in an open workspace. Guests can export their earlier posts as JSON.
 
-**Run history** in the sidebar lists Gemini sends. Select a run to read its approved post and ratings. Signed-in accounts save finished runs to Drive by default. **Settings** lets you turn saving off, delete saved history, or copy older browser-only account runs to Drive. Guests can opt in to browser-only saving. Open **Profile** in the account menu for saved runs, archived posts and daily activity. **Get help** opens the support and contact page. Unsent drafts, private instructions and the exact send receipt stay in the current tab. The fictional rehearsal and local-only edits do not send posts. The evaluation lab is at `#/evaluation`.
+**Run history** in the sidebar lists Gemini sends. Select a run to read its approved post and ratings. Signed-in accounts save finished runs to Drive by default. **Settings** lets you turn saving off, delete saved history, or copy older browser-only account runs to Drive. Guests can opt in to browser-only saving. Open **Profile** in the account menu for saved runs, archived posts and daily activity. **Get help** opens the support and contact page. Unsent drafts, private instructions and the exact send receipt stay in the current tab. The fictional rehearsal and local-only edits do not send posts.
 
 For a separate installation, enable Google as a Firebase Authentication provider, authorize the site’s domain, enable the Google Drive API in the same Cloud project and provide the Firebase web app settings below. Oversaid requests the Drive app-data folder scope. A new browser session may ask for Google authorization again.
 
@@ -82,15 +82,7 @@ During implementation we inspected `@firebase/ai@3.1.0` directly and accounted f
 
 ---
 
-## Evaluation Lab (Appendix D)
-
-Open `#/evaluation` (linked as *For judges: evaluation harness* in the landing footer) to run the **8 frozen fictional cases** (kept strictly separate from the 3 workspace demo examples) across all **4 recorded workflows** (32 runs):
-1. **Local preparation only** (private instructions and literal omissions)
-2. **Cloud public-only** (Cloud reader + Cloud edit without private note)
-3. **Cloud full-private** (fictional evaluation reference only — strictly restricted to `eval-*` fixtures)
-4. **Oversaid Hybrid** (Nano prep → approved Cloud reader → Nano revision)
-
-The evaluation page records model identifiers, observed inference sources, Chrome version, the pinned Firebase SDK version (`13.4.0`), latency, payloads, and pin and keep-out checks. It exports raw JSON and a blind-reader evaluation sheet. The preparation comparator makes no detection call. Live cloud quality requires a configured Firebase project and a run with the selected cloud model.
+## Model reliability checks
 
 The [website handoff capture](./eval-results/attribute-ratings/workspace.fictional.json) records real Nano preparation, the approved packet, the intercepted Firebase request, the scripted attribute ratings and the local revision. The test notes and posts are fictional.
 
@@ -112,7 +104,7 @@ The `frozen` suite runs private preparation on all eight original fixtures. The 
 
 For a live check, use the same command with `workspace-live` and the port of your configured Firebase dev server. This uses the website to approve a single fictional packet, calls the configured Firebase endpoint, compares the actual request with the preview, and checks the returned ratings and local edits. It records Firebase operation names and HTTP status codes. App Check headers and credentials stay out of the report.
 
-`ratings-live` compares ten fictional cases against expected cloud levels with a fixed topic per case, including a writer’s direct contact address and an address quoted from a sample form. It runs the private editor only for elevated ratings. `hybrid-live` runs the evaluation lab’s eight frozen cases through both Nano stages and the real cloud reader. The latter checks routing, pins, and omissions. Review the returned ratings and wording separately when judging model quality.
+`ratings-live` compares ten fictional cases against expected cloud levels with a fixed topic per case, including a writer’s direct contact address and an address quoted from a sample form. It runs the private editor only for elevated ratings. `hybrid-live` runs the eight frozen cases through both Nano stages and the real cloud reader. The latter checks routing, pins, and omissions. Review the returned ratings and wording separately when judging model quality.
 
 ---
 

@@ -41,7 +41,7 @@ export function useTheme(): [ThemeId, (t: ThemeId) => void] {
 
 /**
  * Landing keeps the four tactile split-swatches exposed.
- * Off the landing page (workspace, preview, evaluation), themes condense into an instrument dropdown
+ * Off the landing page (workspace, preview), themes condense into an instrument dropdown
  * showing the active palette directly (swatch + name) and using Oversaid's diamond mark inside.
  */
 export function ThemeSwitch({

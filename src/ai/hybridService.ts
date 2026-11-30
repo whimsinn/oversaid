@@ -1432,7 +1432,7 @@ export async function runLocalPrivateEdit(params: {
   };
 }
 
-// Make one cloud request per approval. Use the same timeout and provider feedback in the evaluation lab.
+// Make one cloud request per approval. Use the same timeout and provider feedback in the reliability checks.
 export async function generateCloudContent(model: GenerativeModel, prompt: string, signal?: AbortSignal) {
   const modelName = model.model.split('/').at(-1);
   // Full-archive packets can reach several hundred thousand characters; allow 30s more per 100K, up to 3 minutes.

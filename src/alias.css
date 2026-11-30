@@ -795,8 +795,7 @@ input:focus-visible {
    ========================================================================== */
 
 .ws,
-.lp,
-.soundings {
+.lp {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -813,21 +812,8 @@ input:focus-visible {
 }
 
 .ws .bar,
-.ws .foot,
-.soundings .bar {
+.ws .foot {
   max-width: var(--shell);
-}
-
-.soundings .bar {
-  flex-wrap: wrap;
-  height: auto;
-  min-height: 54px;
-  padding-block: 8px;
-}
-
-.soundings .tools {
-  flex-wrap: wrap;
-  min-width: 0;
 }
 
 .lp .bar,
@@ -4501,184 +4487,6 @@ p.knot-title {
 }
 
 /* ==========================================================================
-   Evaluation harness (for judges; not part of the writer's path)
-   ========================================================================== */
-
-.led {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.led i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 1px var(--faint);
-}
-
-.led.is-on i {
-  background: var(--new);
-  box-shadow: none;
-}
-
-.sound-head,
-.sound-body {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: 24px 56px;
-  width: 100%;
-  max-width: var(--shell);
-  margin: 0 auto;
-  padding: 48px var(--pad) 28px;
-}
-
-.sound-body {
-  align-items: start;
-  padding-top: 0;
-  padding-bottom: 72px;
-}
-
-.sound-head h1 {
-  font-size: clamp(28px, 3vw, 44px);
-  font-weight: 220;
-  letter-spacing: -0.03em;
-}
-
-.sound-head p {
-  max-width: 64ch;
-  color: var(--muted);
-}
-
-.sound-progress {
-  display: flex;
-  gap: 20px;
-  margin-top: 12px;
-  font-size: 13px;
-}
-
-.sound-note {
-  margin-top: 10px;
-  color: var(--keepout) !important;
-}
-
-.chart {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-}
-
-.chart th,
-.chart td {
-  padding: 8px 8px 8px 0;
-  border-top: 1px solid var(--line);
-  font-weight: 400;
-  text-align: left;
-}
-
-.chart thead th {
-  border-top: 0;
-  font-size: 12.5px;
-  vertical-align: bottom;
-  color: var(--muted);
-}
-
-.chart th button {
-  display: flex;
-  gap: 10px;
-  padding: 0;
-  border: 0;
-  background: none;
-  text-align: left;
-}
-
-.chart tr.on th button {
-  color: var(--quoted);
-}
-
-.chart-n {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--muted);
-}
-
-.cell {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  box-shadow: inset 0 0 0 1px var(--line-2);
-  transform: rotate(45deg);
-}
-
-.cell-ready {
-  box-shadow: inset 0 0 0 1px var(--muted);
-}
-
-.cell-done {
-  background: var(--ink);
-}
-
-.cell-failed {
-  background: var(--keepout);
-}
-
-.specimen {
-  display: grid;
-  gap: 18px;
-}
-
-.kicker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  margin-bottom: 6px;
-  font-size: 13px;
-  color: var(--faint);
-}
-
-.specimen-post {
-  font-size: 22px;
-  font-weight: 300;
-  line-height: 1.35;
-}
-
-.specimen-excerpt,
-.specimen-note,
-.hint {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-.wf-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.wf {
-  padding-top: 10px;
-  border-top: 1px solid var(--line-2);
-  font-size: 13.5px;
-}
-
-.wf h3 {
-  font-size: 15px;
-  font-weight: 500;
-}
-
-.wf-path,
-.wf-boundary,
-.wf-facts {
-  color: var(--muted);
-}
-
-.wf-cloud_full_private .wf-boundary {
-  color: var(--keepout);
-}
-
-/* ==========================================================================
    Landing on a phone: the seal stays whole as the figure, and the posts
    follow as a log you can read at arm's length.
    ========================================================================== */
@@ -4760,15 +4568,10 @@ p.knot-title {
     padding-bottom: 56px;
   }
 
-  .band,
-  .sound-head,
-  .sound-body {
+  .band {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .wf-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 959px) {
@@ -4824,10 +4627,6 @@ p.knot-title {
     letter-spacing: 0.17em;
   }
 
-  .soundings .chart {
-    display: block;
-    overflow-x: auto;
-  }
 
   .tools {
     gap: 8px;
@@ -5077,9 +4876,6 @@ p.knot-title {
     padding-right: 0;
   }
 
-  .wf-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

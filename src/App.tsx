@@ -53,7 +53,6 @@ import { Landing } from './ui/Landing';
 import { Wordmark } from './ui/Wordmark';
 import { ThemeSwitch, useTheme } from './ui/theme';
 import { WorkspaceSidebar } from './ui/WorkspaceSidebar';
-import { Soundings, useEvaluationSession } from './ui/Soundings';
 import { AccountMenu, type AccountIdentity, type AccountPage, type DriveSyncState } from './ui/AccountMenu';
 import { AccountPages } from './ui/AccountPages';
 import { useWorkspaceHistory } from './ui/useWorkspaceHistory';
@@ -90,10 +89,10 @@ function makeId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 }
 
-type View = 'landing' | 'work' | 'soundings' | AccountPage;
+type View = 'landing' | 'work' | AccountPage;
 type InlinePanel = 'none' | 'concerns' | 'posts';
 
-const HASH: Record<View, string> = { landing: '', work: '#/workspace', soundings: '#/evaluation', profile: '#/profile', support: '#/support' };
+const HASH: Record<View, string> = { landing: '', work: '#/workspace', profile: '#/profile', support: '#/support' };
 function viewFromHash(): View {
   if (typeof window === 'undefined') return 'landing';
   const h = window.location.hash;
@@ -132,7 +131,6 @@ export function App({ signInReturn = null }: { signInReturn?: SignInReturn | nul
 
   const live = useMemo(() => ({ ...state, candidateText: draft }), [state, draft]);
 
-  const evaluation = useEvaluationSession();
   const [view, setViewState] = useState<View>(() => viewFromHash());
   useEffect(() => {
     document.title = view === 'profile' ? 'Profile | Oversaid' : view === 'support' ? 'Help & contact | Oversaid' : 'Oversaid | Post privacy editor';
@@ -1424,23 +1422,9 @@ export function App({ signInReturn = null }: { signInReturn?: SignInReturn | nul
           onTheme={setTheme}
           onWrite={enterWork}
           onExample={() => chooseExample(FICTIONAL_EXAMPLES[0]!)}
-          onEvaluation={() => setView('soundings')}
         />
         {replacementDialog}
       </>
-    );
-  }
-
-  if (view === 'soundings') {
-    return (
-      <Soundings
-        session={evaluation}
-        local={localRuntime}
-        cloud={cloudRuntime}
-        theme={theme}
-        onTheme={setTheme}
-        onBack={() => setView('landing')}
-      />
     );
   }
 

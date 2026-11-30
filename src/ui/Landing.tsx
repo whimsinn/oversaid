@@ -13,7 +13,6 @@ export function Landing({
   onTheme,
   onWrite,
   onExample,
-  onEvaluation,
 }: {
   readiness: string;
   ready: boolean;
@@ -24,7 +23,6 @@ export function Landing({
   onTheme: (t: ThemeId) => void;
   onWrite: () => void;
   onExample: () => void;
-  onEvaluation: () => void;
 }) {
   const writeLabel = resume ? 'Return to workspace' : 'Write a post';
   const leadWithWrite = !unavailable || resume;
@@ -109,7 +107,6 @@ export function Landing({
         <span>Oversaid · English · MIT license</span>
         <div className="foot-meta">
           <a className="quiet" href="/privacy.html" target="_blank" rel="noopener">Privacy policy</a>
-          <button type="button" className="quiet" onClick={onEvaluation}>Evaluation for judges</button>
         </div>
       </footer>
     </div>
