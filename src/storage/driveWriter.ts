@@ -1,5 +1,11 @@
 import { DriveWriteUnconfirmedError, saveLibraryToDrive, type OversaidDriveLibrary } from './driveLibrary';
 
+export interface DriveWriteCheckpoint {
+  fileId: string | null;
+  base: OversaidDriveLibrary | null;
+  unconfirmed: OversaidDriveLibrary[];
+}
+
 /** One writer per Drive connection. A newly created file ID belongs to this queue. */
 export class DriveWriter {
   private tail: Promise<void> = Promise.resolve();
@@ -49,5 +55,16 @@ export class DriveWriter {
   reconnect(token: string) {
     this.token = token;
     this.saved = null;
+  }
+
+  checkpoint(): DriveWriteCheckpoint {
+    if (this.pending) throw new Error('Drive is finishing a save. Try sign-in again in a moment.');
+    return { fileId: this.fileId, base: this.base, unconfirmed: this.unconfirmed };
+  }
+
+  static resume(token: string, checkpoint: DriveWriteCheckpoint) {
+    const writer = new DriveWriter(token, checkpoint.fileId, null, undefined, checkpoint.base);
+    writer.unconfirmed = checkpoint.unconfirmed;
+    return writer;
   }
 }

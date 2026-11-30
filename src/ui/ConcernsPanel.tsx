@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState, type RefObject } from 'react';
+import type { ConcernEntry } from '../storage/signInReturn';
 import { inferLineTopics, localTopicHeading } from '../domain/concerns';
 import { LIMITS, type ExactPin } from '../domain/types';
 
@@ -14,6 +15,7 @@ export function ConcernsPanel({
   privateCount,
   readback,
   moreOpen,
+  entry,
   onToggleMore,
   dispatch,
 }: {
@@ -24,11 +26,16 @@ export function ConcernsPanel({
   privateCount: number;
   readback: string | null;
   moreOpen: boolean;
+  entry: RefObject<ConcernEntry | null>;
   onToggleMore: () => void;
   dispatch: (action: any) => void;
 }) {
-  const [newLine, setNewLine] = useState('');
-  const [newKeepOut, setNewKeepOut] = useState('');
+  const [newLine, setNewLine] = useState(entry.current?.newLine ?? '');
+  const [newKeepOut, setNewKeepOut] = useState(entry.current?.newKeepOut ?? '');
+  useLayoutEffect(() => {
+    entry.current = { newLine, newKeepOut };
+    return () => { entry.current = null; };
+  }, [entry, newLine, newKeepOut]);
   const addInputRef = useRef<HTMLInputElement>(null);
 
   // Preserve raw un-trimmed lines while editing so spaces and Backspace never fight the cursor.

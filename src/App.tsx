@@ -26,10 +26,8 @@ import {
 import type {
   CloudReviewResult,
   CloudRuntimeStatus,
-  Excerpt,
   LocalRuntimeStatus,
   PublicSnapshot,
-  ReviewTopic,
 } from './domain/types';
 import { LIMITS, PINNED_CLOUD_MODEL } from './domain/types';
 import { waitWithSignal } from './ai/abort';
@@ -61,6 +59,7 @@ import { AccountMenu, type AccountIdentity, type AccountPage, type DriveSyncStat
 import { AccountPages } from './ui/AccountPages';
 import { useWorkspaceHistory } from './ui/useWorkspaceHistory';
 import { DriveWriter } from './storage/driveWriter';
+import { clearSignInReturn, saveSignInReturn, type SignInReturn, type OutgoingStage } from './storage/signInReturn';
 import { finishedRunSummary, historyEnabled, historyScope, saveFinishedRun, type SavedRun } from './storage/runHistory';
 import { AliasMenu } from './ui/AliasMenu';
 import { ConcernsPanel } from './ui/ConcernsPanel';
@@ -80,6 +79,7 @@ import {
   removeAliasFromLibrary,
   rememberDriveConnection,
   returningDriveAccount,
+  finishDriveRedirect,
   signInWithGoogleDrive,
   signOutGoogleDrive,
   updateAliasWritings,
@@ -101,25 +101,14 @@ function viewFromHash(): View {
   return (Object.keys(HASH) as View[]).find(view => HASH[view] === h) ?? 'landing';
 }
 
-interface OutgoingStage {
-  version: number;
-  text: string;
-  stagedExcerpts: readonly Excerpt[];
-  unpickedExcerpts: readonly Excerpt[];
-  reasonById: Readonly<Record<string, string>>;
-  narrowed: boolean;
-  topics: readonly ReviewTopic[];
-  retry: boolean;
-}
-
-export function App() {
-  const [state, dispatch] = useReducer(workspaceReducer, undefined, () => createInitialWorkspaceState(1));
+export function App({ signInReturn = null }: { signInReturn?: SignInReturn | null } = {}) {
+  const [state, dispatch] = useReducer(workspaceReducer, signInReturn, saved => saved?.state ?? createInitialWorkspaceState(1));
   const stateRef = useRef(state);
   stateRef.current = state;
 
   // The words being typed live here; a version is committed when the writer pauses,
   // leaves the field, or acts. Versions then mean something, and so does Undo.
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(signInReturn?.state.candidateText ?? '');
   const draftRef = useRef('');
   draftRef.current = draft;
   const ownCommit = useRef<string | null>(null);
@@ -170,13 +159,15 @@ export function App() {
   }, []);
 
   // ---------- m17 workspace UI state ----------
-  const [panel, setPanel] = useState<InlinePanel>('none');
-  const [stage, setStage] = useState<OutgoingStage | null>(null);
+  const [panel, setPanel] = useState<InlinePanel>(signInReturn?.panel ?? 'none');
+  const [stage, setStage] = useState<OutgoingStage | null>(signInReturn?.stage ?? null);
   const [askDetailsOpen, setAskDetailsOpen] = useState(false);
-  const [viewMode, setViewMode] = useState<'before' | 'after'>('after');
+  const [viewMode, setViewMode] = useState<'before' | 'after'>(signInReturn?.viewMode ?? 'after');
   const [boxFocused, setBoxFocused] = useState(false);
-  const [localAliasName, setLocalAliasName] = useState('');
-  const [morePrivateOpen, setMorePrivateOpen] = useState(false);
+  const [localAliasName, setLocalAliasName] = useState(signInReturn?.localAliasName ?? '');
+  const [morePrivateOpen, setMorePrivateOpen] = useState(signInReturn?.morePrivateOpen ?? false);
+  const postEntry = useRef(signInReturn?.postEntry ?? null);
+  const concernEntry = useRef(signInReturn?.concernEntry ?? null);
   const [lastPickedIds, setLastPickedIds] = useState<ReadonlySet<string>>(() => new Set());
   const [lastRetrievalCount, setLastRetrievalCount] = useState<{ picked: number; eligible: number } | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(() => {
@@ -189,7 +180,7 @@ export function App() {
       try { localStorage.setItem('oversaid.sidebar', open ? 'open' : 'closed'); } catch { /* Optional preference. */ }
     }
   };
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(signInReturn?.settingsOpen ?? false);
   const [returningAccount, setReturningAccount] = useState<AccountIdentity | null>(null);
   const [replacement, setReplacement] = useState<ExamplePreset | 'clear' | 'blank' | null>(null);
   const [selection, setSelection] = useState<{ start: number; end: number } | null>(null);
@@ -214,14 +205,16 @@ export function App() {
   // Optional Google Drive hidden appDataFolder sync for alias earlier-post histories.
   // Private notes, keep-outs, pins and drafts never leave this tab.
   const [driveSession, setDriveSession] = useState<DriveUserSession | null>(null);
-  const [driveLibrary, setDriveLibrary] = useState<OversaidDriveLibrary | null>(null);
-  const [attached, setAttached] = useState(true);
+  const [driveLibrary, setDriveLibrary] = useState<OversaidDriveLibrary | null>(signInReturn?.library ?? null);
+  const [attached, setAttached] = useState(signInReturn?.attached ?? true);
   const [driveSyncState, setDriveSyncState] = useState<DriveSyncState>('idle');
   const [driveSyncError, setDriveSyncError] = useState<string | null>(null);
   const [needsDriveLogin, setNeedsDriveLogin] = useState(false);
   const driveConfigured = useMemo(() => isDriveAuthConfigured(), []);
   const driveWriter = useRef<DriveWriter | null>(null);
-  const lastDriveAccount = useRef<string | null>(null);
+  const lastDriveAccount = useRef<string | null>(signInReturn?.owner ?? null);
+  const returningWriter = useRef(signInReturn?.writer ?? null);
+  const leavingForGoogle = useRef(false);
   const connectionAttempt = useRef(0);
   const saveAttempt = useRef(0);
   const libraryAttached = attached && state.exampleTag === null;
@@ -263,12 +256,32 @@ export function App() {
     }
   }, []);
 
-  const handleDriveSignIn = async (restored?: DriveUserSession) => {
+  const checkpointForGoogle = useRef<() => void>(() => {});
+  checkpointForGoogle.current = () => {
+    const current = stateRef.current;
+    if (current.activeCloudJob || current.activeLocalJob || downloading) {
+      throw new Error('Let the current review or download finish before signing in on this tab.');
+    }
+    saveSignInReturn({
+      state: workspaceReducer(current, { type: 'SET_CANDIDATE_TEXT', text: draftRef.current }),
+      library: latestLibrary.current, writer: driveWriter.current?.checkpoint() ?? returningWriter.current,
+      owner: driveSession?.uid ?? lastDriveAccount.current ?? identity?.uid ?? null,
+      attached, localAliasName, panel, stage, viewMode, settingsOpen, morePrivateOpen,
+      postEntry: postEntry.current, concernEntry: concernEntry.current,
+    });
+    leavingForGoogle.current = true;
+  };
+
+  const handleDriveSignIn = async (restored?: DriveUserSession, freshGrant = !restored) => {
     const attempt = ++connectionAttempt.current;
     setDriveSyncState('connecting');
     setDriveSyncError(null);
     try {
-      const session = restored ?? await signInWithGoogleDrive(identity?.uid);
+      const reconnectUid = returningWriter.current ? lastDriveAccount.current ?? undefined : identity?.uid;
+      const session = restored ?? await signInWithGoogleDrive(reconnectUid, () => {
+        if (attempt !== connectionAttempt.current) throw new Error('Sign-in cancelled.');
+        checkpointForGoogle.current();
+      });
       if (attempt !== connectionAttempt.current) return;
       if (driveSession && driveWriter.current && driveLibrary) {
         if (session.uid !== driveSession.uid) {
@@ -276,6 +289,10 @@ export function App() {
         }
         // The remote copy may predate local edits. Keep the tab's library on reconnect.
         driveWriter.current.reconnect(session.accessToken);
+      } else if (returningWriter.current) {
+        if (session.uid !== lastDriveAccount.current) throw new Error('Reconnect with the same Google account to save your changes.');
+        driveWriter.current = DriveWriter.resume(session.accessToken, returningWriter.current);
+        returningWriter.current = null;
       } else {
         const signingIntoDifferentAccount = lastDriveAccount.current !== null && lastDriveAccount.current !== session.uid;
         const tabHasEarlierPosts = stateRef.current.exampleTag === null &&
@@ -318,7 +335,7 @@ export function App() {
         setAttached(true);
       }
       lastDriveAccount.current = session.uid;
-      if (!restored) rememberDriveConnection(session);
+      if (freshGrant) rememberDriveConnection(session);
       setReturningAccount(session);
       setDriveSession(session);
       setDriveSyncState('synced');
@@ -326,21 +343,51 @@ export function App() {
       setNotice('Connected to Google Drive.');
     } catch (err) {
       if (attempt !== connectionAttempt.current) return;
+      if (leavingForGoogle.current) {
+        clearSignInReturn();
+        leavingForGoogle.current = false;
+      }
       setDriveSyncState('error');
       setDriveSyncError(err instanceof Error ? err.message : String(err));
       setNotice('Google Drive could not connect. Open Settings for details.');
     }
   };
 
+  const redirectResult = useRef<ReturnType<typeof finishDriveRedirect> | null>(null);
   useEffect(() => {
     let live = true;
     const attempt = connectionAttempt.current;
-    void returningDriveAccount().then(account => {
-      if (!live || attempt !== connectionAttempt.current || !account) return;
+    const current = () => live && attempt === connectionAttempt.current;
+    const restore = async () => {
+      if (signInReturn) {
+        setDriveSyncState('connecting');
+        const result = await (redirectResult.current ??= finishDriveRedirect());
+        if (!current()) return;
+        if (result) { await handleDriveSignIn(result, true); return; }
+        setNotice('Sign-in did not finish. Your workspace is back.');
+        setDriveSyncState('idle');
+      }
+      const account = await returningDriveAccount();
+      if (!current() || !account) return;
       setReturningAccount(account);
       if (account.accessToken) void handleDriveSignIn({ ...account, accessToken: account.accessToken });
-    }).catch(() => { /* Sign-in remains available if browser storage is blocked. */ });
-    return () => { live = false; };
+    };
+    void restore().catch(() => {
+      if (signInReturn && current()) {
+        setDriveSyncState('error');
+        setDriveSyncError('Google sign-in could not finish. Your workspace is back. Try connecting again.');
+      }
+    });
+    const returnedByBack = (event: PageTransitionEvent) => {
+      if (!event.persisted || !leavingForGoogle.current) return;
+      clearSignInReturn();
+      leavingForGoogle.current = false;
+      ++connectionAttempt.current;
+      setDriveSyncState('idle');
+      setNotice('Sign-in cancelled. Your workspace is back.');
+    };
+    window.addEventListener('pageshow', returnedByBack);
+    return () => { live = false; window.removeEventListener('pageshow', returnedByBack); };
   }, []);
 
   const handleDriveSignOut = async () => {
@@ -348,6 +395,7 @@ export function App() {
     const generation = stateRef.current.sessionGeneration;
     const writer = driveWriter.current;
     driveWriter.current = null;
+    returningWriter.current = null;
     setReturningAccount(null);
     setDriveSession(null);
     setDriveLibrary(null);
@@ -471,12 +519,12 @@ export function App() {
   useEffect(() => {
     if (!driveSession || !currentLibrary || driveWriter.current?.isSaved(currentLibrary)) return;
     const warn = (event: BeforeUnloadEvent) => {
-      if (driveWriter.current?.isSaved(currentLibrary)) return;
+      if (leavingForGoogle.current || driveWriter.current?.isSaved(currentLibrary)) return;
       event.preventDefault();
       event.returnValue = '';
     };
     const flush = () => {
-      if (document.visibilityState === 'hidden' && !needsDriveLogin) void persistDriveLibrary(currentLibrary);
+      if (!leavingForGoogle.current && document.visibilityState === 'hidden' && !needsDriveLogin) void persistDriveLibrary(currentLibrary);
     };
     window.addEventListener('beforeunload', warn);
     document.addEventListener('visibilitychange', flush);
@@ -1032,6 +1080,7 @@ export function App() {
       setDriveSyncState('idle');
     }
     const keepArchive = focusField && !state.exampleTag;
+    if (!keepArchive && !driveSession) returningWriter.current = null;
     setDriveLibrary(driveSession || keepArchive ? currentLibrary : null);
     setAttached(keepArchive ? attached : Boolean(focusField && driveSession));
     if (!keepArchive) setLocalAliasName('');
@@ -1789,6 +1838,7 @@ export function App() {
 
                 {activePanelMode === 'concerns' && (
                   <ConcernsPanel
+                    entry={concernEntry}
                     note={state.privateNote}
                     point={state.intendedPoint}
                     keepOuts={state.explicitKeepOuts}
@@ -1806,6 +1856,7 @@ export function App() {
                     <span>{isExample ? 'Fictional example archive' : driveSession ? driveSyncError || (driveSyncState === 'syncing' ? 'Saving writing to Drive…' : libraryAttached ? 'Writing archive in Google Drive' : 'New imports will create an alias in Drive') : 'This archive is in this tab. Sign in to keep it across devices.'}</span>
                     {!driveSession && !isExample && <button type="button" className="ws-mini-btn" onClick={() => driveConfigured ? void handleDriveSignIn() : setSettingsOpen(true)} disabled={driveSyncState === 'connecting'}>Connect Google Drive</button>}
                   </div><PostsPanel
+                    entry={postEntry}
                     key={JSON.stringify([state.sessionGeneration, driveSession?.uid, currentLibrary?.activeAliasId])}
                     excerpts={state.excerpts}
                     pickedIds={lastPickedIds}

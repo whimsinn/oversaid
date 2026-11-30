@@ -1,11 +1,15 @@
 import { initializeApp, getApps, type FirebaseApp } from 'firebase/app';
 import {
   getAuth,
+  getRedirectResult,
   GoogleAuthProvider,
   reauthenticateWithPopup,
+  reauthenticateWithRedirect,
   signInWithPopup,
+  signInWithRedirect,
   signOut as firebaseSignOut,
   type Auth,
+  type UserCredential,
 } from 'firebase/auth';
 import { isCloudConfigPresent, readFirebaseEnvConfig } from '../ai/firebaseClient';
 import { LIMITS, type Excerpt } from '../domain/types';
@@ -263,12 +267,17 @@ function getAccountAuth(): Auth {
     throw new Error('Google Sign-In requires Firebase web app settings in .env.local.');
   }
   const existing = getApps().find((a) => a.name === ACCOUNT_APP_NAME);
+  // On the project's Firebase Hosting domains, keep the redirect helper first-party.
+  // Local development uses the project's configured, registered Google callback.
+  const host = window.location.hostname;
+  const authDomain = [`${cfg.projectId}.web.app`, `${cfg.projectId}.firebaseapp.com`].includes(host)
+    ? host : cfg.authDomain || `${cfg.projectId}.firebaseapp.com`;
   const app: FirebaseApp =
     existing ??
     initializeApp(
       {
         apiKey: cfg.apiKey,
-        authDomain: cfg.authDomain || `${cfg.projectId}.firebaseapp.com`,
+        authDomain,
         projectId: cfg.projectId,
         storageBucket: cfg.storageBucket || undefined,
         messagingSenderId: cfg.messagingSenderId || undefined,
@@ -315,7 +324,19 @@ export async function returningDriveAccount() {
  * Signs in with Google via Firebase Auth and requests ONLY the hidden app-private
  * Google Drive folder scope (`drive.appdata`). Oversaid never sees any other Drive files.
  */
-export async function signInWithGoogleDrive(reconnectUid?: string): Promise<DriveUserSession> {
+function driveSessionFromResult(result: UserCredential): DriveUserSession {
+  const accessToken = GoogleAuthProvider.credentialFromResult(result)?.accessToken;
+  if (!accessToken) throw new Error('Approve Google Drive app-folder access and try signing in again.');
+  const { uid, email, displayName, photoURL } = result.user;
+  return { uid, email, displayName, photoURL, accessToken };
+}
+
+export async function finishDriveRedirect(): Promise<DriveUserSession | null> {
+  const result = await getRedirectResult(getAccountAuth());
+  return result ? driveSessionFromResult(result) : null;
+}
+
+export async function signInWithGoogleDrive(reconnectUid?: string, beforeRedirect?: () => void): Promise<DriveUserSession> {
   const auth = getAccountAuth();
   const provider = new GoogleAuthProvider();
   provider.addScope(DRIVE_APPDATA_SCOPE);
@@ -324,25 +345,16 @@ export async function signInWithGoogleDrive(reconnectUid?: string): Promise<Driv
   provider.setCustomParameters(sameAccount?.email ? { login_hint: sameAccount.email } : { prompt: 'select_account' });
   try {
     const result = sameAccount ? await reauthenticateWithPopup(sameAccount, provider) : await signInWithPopup(auth, provider);
-    const credential = GoogleAuthProvider.credentialFromResult(result);
-    const accessToken = credential?.accessToken;
-    if (!accessToken) {
-      throw new Error('Google Sign-In did not grant Drive app-folder access. Please approve the Drive permission and try again.');
-    }
-    return {
-      uid: result.user.uid,
-      email: result.user.email,
-      displayName: result.user.displayName,
-      photoURL: result.user.photoURL,
-      accessToken,
-    };
+    return driveSessionFromResult(result);
   } catch (err: unknown) {
     const code = typeof err === 'object' && err && 'code' in err ? String((err as { code: unknown }).code) : '';
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
       throw new Error('Sign-in cancelled.');
     }
     if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment') {
-      throw new Error('Allow pop-ups for Oversaid, then choose Sign in with Google again. In an in-app browser, open Oversaid in your browser first.');
+      if (!beforeRedirect) throw err;
+      beforeRedirect();
+      return sameAccount ? reauthenticateWithRedirect(sameAccount, provider) : signInWithRedirect(auth, provider);
     }
     if (code === 'auth/user-mismatch') {
       throw new Error('Choose the same Google account to reconnect this workspace.');

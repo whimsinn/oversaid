@@ -56,6 +56,8 @@ The release build checks the Firebase web configuration, public App Check site k
 
 The public privacy policy is served at `/privacy.html` and works without JavaScript. After publishing a release, check the homepage and privacy links under Google Auth Platform → Branding and the publishing status under Audience. For a separate installation, use its own site URL in the social metadata and its Firebase Auth domain in the Hosting Content Security Policy.
 
+Google sign-in normally opens a popup. When the browser blocks it, Oversaid saves the workspace in tab-local session storage and uses Firebase’s full-page redirect. The app uses a same-origin auth helper on its Firebase Hosting domains and the configured auth domain on localhost. Both `https://oversaid-editor.web.app/__/auth/handler` and `https://oversaid-editor.firebaseapp.com/__/auth/handler` are registered on Oversaid’s Google web client. Register the equivalent callback for a separate installation. [Firebase redirect setup](https://firebase.google.com/docs/auth/web/redirect-best-practices)
+
 ```bash
 npm run build:release
 npx firebase-tools login

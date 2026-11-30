@@ -2,6 +2,8 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App';
+import { StrictMode } from 'react';
+import { takeSignInReturn } from '../storage/signInReturn';
 import * as hybridService from '../ai/hybridService';
 import * as firebaseClient from '../ai/firebaseClient';
 import * as drive from '../storage/driveLibrary';
@@ -19,6 +21,7 @@ vi.mock('../storage/driveLibrary', async (importOriginal) => ({
   ...await importOriginal<typeof import('../storage/driveLibrary')>(),
   isDriveAuthConfigured: () => true,
   returningDriveAccount: vi.fn().mockResolvedValue(null),
+  finishDriveRedirect: vi.fn(),
   rememberDriveConnection: vi.fn(),
   signOutGoogleDrive: vi.fn().mockResolvedValue(undefined),
   signInWithGoogleDrive: vi.fn(),
@@ -127,8 +130,40 @@ describe('Oversaid m17 workspace', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
+    sessionStorage.clear();
     liveRuntimes();
     window.history.replaceState(null, '', '/');
+  });
+
+  it.each(['success', 'cancel', 'error'])('restores the draft and unfinished archive entry after a Google redirect (%s)', async outcome => {
+    const session = { uid: 'roundtrip', email: null, displayName: 'Writer', accessToken: 'fresh' };
+    vi.mocked(drive.signInWithGoogleDrive).mockImplementationOnce(async (_uid, beforeRedirect) => {
+      beforeRedirect!();
+      return new Promise(() => {});
+    });
+    if (outcome === 'error') vi.mocked(drive.finishDriveRedirect).mockRejectedValueOnce(new Error('Google unavailable'));
+    else vi.mocked(drive.finishDriveRedirect).mockResolvedValueOnce(outcome === 'success' ? session : null);
+    if (outcome === 'success') {
+      vi.mocked(drive.loadLibraryFromDrive).mockResolvedValueOnce({ fileId: null, library: drive.createDefaultLibrary() });
+    }
+    window.history.replaceState(null, '', '/#/workspace');
+    const first = render(<App />);
+    fireEvent.change(screen.getByLabelText('Draft post text'), { target: { value: 'Unsent fictional draft.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Import earlier posts' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Add one post' }));
+    fireEvent.change(screen.getByLabelText('Text of new earlier post'), { target: { value: 'An unfinished archive entry.' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Connect Google Drive' }));
+    const saved = takeSignInReturn();
+    expect(saved?.state.candidateText).toBe('Unsent fictional draft.');
+    expect(takeSignInReturn()).toBeNull();
+    first.unmount();
+    await act(async () => { render(<StrictMode><App signInReturn={saved} /></StrictMode>); });
+    expect(drive.finishDriveRedirect).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText('Text of new earlier post')).toHaveValue('An unfinished archive entry.');
+    fireEvent.click(screen.getByRole('button', { name: /^Done/ }));
+    expect(screen.getByLabelText('Draft post text')).toHaveValue('Unsent fictional draft.');
+    expect(drive.rememberDriveConnection).toHaveBeenCalledTimes(outcome === 'success' ? 1 : 0);
+    expect(hybridService.runApprovedCloudReview).not.toHaveBeenCalled();
   });
 
   it('starts a blank post after visiting the untouched example, and resumes a personal draft', async () => {
@@ -367,7 +402,7 @@ describe('Oversaid m17 workspace', () => {
       for (const account of ['other', 'writer']) {
         fireEvent.click(button(account === 'other' ? 'Writing' : 'Account menu, Writer'));
         await act(async () => { fireEvent.click(item(account === 'other' ? 'Reconnect Drive' : 'Reconnect Google Drive')); });
-        expect(drive.signInWithGoogleDrive).toHaveBeenLastCalledWith('writer');
+        expect(drive.signInWithGoogleDrive).toHaveBeenLastCalledWith('writer', expect.any(Function));
         if (account === 'other') expect(drive.saveLibraryToDrive).toHaveBeenCalledTimes(1);
       }
       await act(async () => { await vi.advanceTimersByTimeAsync(2000); });

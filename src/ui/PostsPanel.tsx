@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import type { PostEntry } from '../storage/signInReturn';
 import { parseBulkExcerpts } from '../domain/importExcerpts';
 import { formatCompactDate } from '../domain/relevance';
 import { LIMITS, type Excerpt } from '../domain/types';
@@ -14,6 +15,7 @@ const PAGE_SIZE = 20;
 export function PostsPanel({
   excerpts,
   pickedIds,
+  entry,
   onImportComplete,
   onLoadExample,
   onExportLibrary,
@@ -21,6 +23,7 @@ export function PostsPanel({
 }: {
   excerpts: readonly Excerpt[];
   pickedIds?: ReadonlySet<string>;
+  entry: RefObject<PostEntry | null>;
   onImportComplete: (message: string) => void;
   onLoadExample: () => void;
   onExportLibrary?: () => void;
@@ -30,10 +33,14 @@ export function PostsPanel({
   const [tab, setTab] = useState<'all' | 'included' | 'leftout' | 'picked'>('all');
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [blankEdit, setBlankEdit] = useState<string | null>(null);
-  const [addingMode, setAddingMode] = useState<'none' | 'single' | 'paste'>('none');
-  const [singleText, setSingleText] = useState('');
-  const [singleDate, setSingleDate] = useState('');
-  const [pasteText, setPasteText] = useState('');
+  const [addingMode, setAddingMode] = useState<PostEntry['addingMode']>(entry.current?.addingMode ?? 'none');
+  const [singleText, setSingleText] = useState(entry.current?.singleText ?? '');
+  const [singleDate, setSingleDate] = useState(entry.current?.singleDate ?? '');
+  const [pasteText, setPasteText] = useState(entry.current?.pasteText ?? '');
+  useLayoutEffect(() => {
+    entry.current = { addingMode, singleText, singleDate, pasteText };
+    return () => { entry.current = null; };
+  }, [entry, addingMode, singleText, singleDate, pasteText]);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [dragOver, setDragOver] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
