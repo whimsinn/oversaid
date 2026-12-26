@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#070708" media="(prefers-color-scheme: dark)">
+    <title>Page not found | Oversaid</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <!-- Served at any address, so links start with "/" and nothing here needs a script. Colours are Paper and Void from src/alias.css. -->
+    <style>
+      :root { color-scheme: light dark; --surface: #f5f3ee; --ink: #151513; --muted: #5d5b55; --line: #dad6cb; font: 100%/1.55 system-ui, sans-serif; }
+      @media (prefers-color-scheme: dark) { :root { --surface: #070708; --ink: #ecece6; --muted: #a1a19a; --line: #232327; } }
+      body { max-width: 41rem; margin: auto; padding: 2rem max(1.25rem, 4vw) 4rem; background: var(--surface); color: var(--ink); }
+      header { padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+      header a { display: inline-flex; align-items: center; gap: .625rem; font-size: .8125rem; font-weight: 600; letter-spacing: .36em; text-decoration: none; }
+      a { color: inherit; text-underline-offset: .17em; }
+      a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+      h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 2.5rem 0 .75rem; line-height: 1.15; }
+      p { margin: 0; color: var(--muted); }
+      nav { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 2rem; }
+      nav a { padding: .6rem 0; }
+      nav a:first-child { padding: .6rem 1.1rem; border-radius: 3px; background: var(--ink); color: var(--surface); font-weight: 600; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="/" aria-label="Oversaid">
+        <svg width="20" height="20" viewBox="2 2 28 28" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M16 2a14 14 0 1 1 0 28 14 14 0 0 1 0-28Zm0 6a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 7a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        OVERSAID
+      </a>
+    </header>
+    <main>
+      <h1>Page not found</h1>
+      <p>This address does not match a page on Oversaid. The link may be old or mistyped.</p>
+      <nav aria-label="Pages">
+        <a href="/">Go to Oversaid</a>
+        <a href="/privacy.html">Privacy policy</a>
+      </nav>
+    </main>
+  </body>
+</html>

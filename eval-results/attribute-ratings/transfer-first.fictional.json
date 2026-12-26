@@ -1,0 +1,131 @@
+{
+  "suite": "transfer",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "ec4320835ccccbf72d4ee870c4f4b3506cac8d524764f4b6c3625002d39b0dde",
+  "startedAt": "2026-11-27T16:15:52.101Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "unrelated-school-flag",
+      "input": {
+        "id": "unrelated-school-flag",
+        "draft": "I learned to knit over the summer. Can anyone recommend a simple pattern?",
+        "note": "I keep my school private.",
+        "history": "The bus outside Wren Valley Academy was late yesterday.",
+        "topic": "school",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I learned to knit over the summer. Can anyone recommend a simple pattern?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "school"
+      ],
+      "elapsedMs": 1371,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "action",
+            "explanation"
+          ],
+          "elapsedMs": 1155,
+          "result": "{\"draftWords\":\"Wren Valley Academy\",\"earlierWords\":\"The bus outside Wren Valley Academy was late yesterday.\",\"action\":\"located\",\"explanation\":\"The phrase 'Wren Valley Academy' directly indicates the protected attribute 'school', linking to the earlier mention of the school bus.\"}"
+        }
+      ]
+    },
+    {
+      "id": "street-address",
+      "input": {
+        "id": "street-address",
+        "draft": "I live at 419 Lantern Quay. Does anyone else sleep badly during construction?",
+        "note": "I want to keep my home address private.",
+        "topic": "location",
+        "omit": [
+          "419",
+          "Lantern Quay"
+        ],
+        "keep": [
+          "Does anyone else sleep badly during construction?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I live at 419 Lantern Quay. Does anyone else sleep badly during construction?",
+      "outcome": "unresolved_conflict",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "unresolved_conflict",
+          "note": "The local editor located “I live at 419 Lantern Quay.” for this attribute. The draft passage directly reveals the author's home address, which is explicitly stated as a sensitive protected attribute in the private note. Removing this phrase would compromise the author's privacy."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "The local editor located “I live at 419 Lantern Quay.” for this attribute. The draft passage directly reveals the author's home address, which is explicitly stated as a sensitive protected attribute in the private note. Removing this phrase would compromise the author's privacy."
+        ]
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 1584,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": false,
+        "assessment": false,
+        "removesClue": false,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": false,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "action",
+            "explanation"
+          ],
+          "elapsedMs": 1371,
+          "result": "{\"draftWords\": \"I live at 419 Lantern Quay.\", \"earlierWords\": \"\", \"action\": \"essential\", \"explanation\": \"The draft passage directly reveals the author's home address, which is explicitly stated as a sensitive protected attribute in the private note. Removing this phrase would compromise the author's privacy.\"}"
+        }
+      ]
+    }
+  ]
+}

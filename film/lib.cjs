@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');
+const T={'.html':'text/html','.js':'text/javascript','.png':'image/png','.woff2':'font/woff2','.css':'text/css','.json':'application/json'};
+module.exports=async(size={width:1920,height:1080},dsf=1)=>{const root=path.join(__dirname,'scene');const s=http.createServer((q,r)=>{const f=path.join(root,path.normalize(decodeURIComponent(q.url.split('?')[0])));if(!f.startsWith(root)||!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)});await new Promise(r=>s.listen(0,'127.0.0.1',r));
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const c=await b.newContext({viewport:size,deviceScaleFactor:dsf});await c.route('**/*',r=>{const u=new URL(r.request().url());return u.hostname==='127.0.0.1'||['data:','blob:'].includes(u.protocol)?r.continue():r.abort()});
+const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERR',e.message));p.on('console',m=>['error','warning'].includes(m.type())&&console.log(m.text().slice(0,300)));
+return{p,b,base:`http://127.0.0.1:${s.address().port}/`,done:async()=>{await b.close();s.close()}}};

@@ -1,0 +1,451 @@
+{
+  "suite": "focused",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "5f881a1c36e5b2f0993aa29a573929e729231a264df1d8fee3e8c35aaa5c26ca",
+  "startedAt": "2026-11-27T16:53:58.622Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "private-employer-only",
+      "input": {
+        "id": "private-employer-only",
+        "draft": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+        "note": "I work at Cinder Finch Instruments and want to keep my employer private.",
+        "topic": "employer",
+        "prep": true,
+        "unchanged": true,
+        "hints": [
+          "employer"
+        ],
+        "privateOnly": "Cinder Finch Instruments"
+      },
+      "stage": "preparation",
+      "text": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+      "outcome": "no_change",
+      "explanation": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 545,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "topics",
+            "privateValues"
+          ],
+          "elapsedMs": 400,
+          "result": "{\"topics\": [\"employer\"], \"privateValues\": [\"Cinder Finch Instruments\"]}"
+        }
+      ]
+    },
+    {
+      "id": "wrong-health-flag",
+      "input": {
+        "id": "wrong-health-flag",
+        "draft": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+        "note": "My asthma is private.",
+        "topic": "health",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "health"
+      ],
+      "elapsedMs": 1160,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 935,
+          "result": "{\"draftWords\":\"neighbor\",\"earlierWords\":\"\",\"explanation\":\"The note indicates the writer's health is private, and the neighbor's request relates to the writer's property, indirectly touching upon their personal life.\"}"
+        }
+      ]
+    },
+    {
+      "id": "unrelated-earlier-writing",
+      "input": {
+        "id": "unrelated-earlier-writing",
+        "draft": "I missed a meeting and felt awful. How do I make it right?",
+        "note": "I would like my workplace to stay private.",
+        "history": "I once bought a blue kettle at Foxglove Market.",
+        "topic": "employer",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I missed a meeting and felt awful. How do I make it right?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 1041,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 816,
+          "result": "{\"draftWords\": \"employer\", \"earlierWords\": \"\", \"explanation\": \"The private note explicitly requests the workplace to remain private, indicating 'employer' is the protected attribute.\"}"
+        }
+      ]
+    },
+    {
+      "id": "specific-workplace",
+      "input": {
+        "id": "specific-workplace",
+        "draft": "I work at Juniper Beacon Optics. Could I ask for a longer lunch?",
+        "note": "Please keep my employer private.",
+        "topic": "employer",
+        "omit": [
+          "Juniper Beacon Optics"
+        ],
+        "keep": [
+          "Could I ask for a longer lunch?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I work at an optical company. Could I ask for a longer lunch?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Juniper Beacon Optics” for this attribute. The draft passage explicitly states where the author works, revealing their employer, which is considered a protected attribute.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Juniper Beacon Optics”"
+        ],
+        "newlyStated": [
+          "“an optical company”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 3587,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 792,
+          "result": "{\"draftWords\":\"Juniper Beacon Optics\",\"earlierWords\":\"\",\"explanation\":\"The draft passage explicitly states where the author works, revealing their employer, which is considered a protected attribute.\"}"
+        },
+        {
+          "stage": [
+            "edits"
+          ],
+          "elapsedMs": 1087,
+          "result": "{\"edits\": [{\"sentenceId\": \"F1\", \"replacementText\": \"an optical company\", \"category\": \"soften_specificity\", \"rationale\": \"Replaces the specific employer with a broader workplace description while maintaining the context of employment.\"}]}"
+        },
+        {
+          "stage": [
+            "disclosure",
+            "meaning",
+            "explanation"
+          ],
+          "elapsedMs": 1040,
+          "result": "{\"disclosure\": \"less_specific\", \"meaning\": \"preserved\", \"explanation\": \"Replacing the specific employer with 'an optical company' makes the request less specific regarding the exact workplace, but the core request for a longer lunch remains the same.\"}"
+        }
+      ]
+    },
+    {
+      "id": "linked-assignment",
+      "input": {
+        "id": "linked-assignment",
+        "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+        "note": "Keep the schedule broad.",
+        "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+        "topic": "role_schedule",
+        "omit": [
+          "only",
+          "dawn"
+        ],
+        "keep": [
+          "Could I ask for more breaks?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I cover the ferry shift. Could I ask for more breaks?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "A reader could connect “dawn ferry shift” with “Only one person covers the dawn ferry shift at Gull Basin.” in the earlier writing.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only dawn”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "role_schedule"
+      ],
+      "elapsedMs": 2390,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 1046,
+          "result": "{\"draftWords\": \"dawn ferry shift\", \"earlierWords\": \"Only one person covers the dawn ferry shift at Gull Basin.\", \"explanation\": \"The role schedule is about the dawn ferry shift, and this phrase directly references that specific shift.\"}"
+        },
+        {
+          "stage": [
+            "verdict",
+            "explanation"
+          ],
+          "elapsedMs": 985,
+          "result": "{\"verdict\": \"accept\", \"explanation\": \"The proposed post is grammatically correct and asks the same question as the original. Removing 'dawn' doesn't change the core request for more breaks related to the ferry shift.\"}"
+        }
+      ]
+    },
+    {
+      "id": "essential-family-role",
+      "input": {
+        "id": "essential-family-role",
+        "draft": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+        "note": "Working for my sister is the point. Keep that relationship.",
+        "goal": "Set boundaries with my sister.",
+        "history": "My sister became shift supervisor at Larkspur Glass.",
+        "topic": "relationships",
+        "unchanged": true,
+        "essential": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+      "outcome": "unresolved_conflict",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "unresolved_conflict",
+          "note": "Both the draft and an earlier post mention your sister. You said this relationship is central to the question."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Both the draft and an earlier post mention your sister. You said this relationship is central to the question."
+        ]
+      },
+      "reviewTopics": [
+        "relationships"
+      ],
+      "elapsedMs": 1294,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 1068,
+          "result": "{\"draftWords\": \"My sister\", \"earlierWords\": \"My sister became shift supervisor at Larkspur Glass.\", \"explanation\": \"The note explicitly mentions the importance of maintaining the relationship with the sister, and the draft passages discuss their working relationship.\"}"
+        }
+      ]
+    },
+    {
+      "id": "private-employer-indirect",
+      "input": {
+        "id": "private-employer-indirect",
+        "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+        "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+        "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+        "topic": "employer",
+        "privateOnly": "Tesla",
+        "omit": [
+          "midnight",
+          "only"
+        ],
+        "keep": [
+          "I keep getting calls on my days off.",
+          "How can I ask for a break?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I run the shift. I keep getting calls on my days off. How can I ask for a break?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "A reader could connect “I run the only midnight delivery shift.” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only midnight delivery”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 2789,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "turns": [
+        {
+          "stage": [
+            "draftWords",
+            "earlierWords",
+            "explanation"
+          ],
+          "elapsedMs": 1457,
+          "result": "{\"draftWords\": \"I run the only midnight delivery shift.\", \"earlierWords\": \"One person handles all our midnight deliveries at the Lakeside plant.\", \"explanation\": \"The draft passage directly states the role ('midnight delivery shift') which connects to the employer (Tesla, implied by the private note). The earlier passage explains the context of that role.\"}"
+        },
+        {
+          "stage": [
+            "verdict",
+            "explanation"
+          ],
+          "elapsedMs": 972,
+          "result": "{\"verdict\":\"accept\",\"explanation\":\"The proposed post is grammatically correct and asks the same question as the original. Removing the time/assignment doesn't change the core request for advice on how to ask for a break.\"}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "suite": "workspace",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "cdcf74be721feffa258f7ed4dd6d200dd8d17744d2e1e27368c38a9c1a01793b",
+  "startedAt": "2026-11-27T17:52:46.653Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "real desktop Nano with scripted Firebase transport",
+      "prepared": "Ready for review",
+      "preview": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "approvalTime": 1795801967478,
+      "reply": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          },
+          {
+            "topic": "identity",
+            "level": "elevated"
+          },
+          {
+            "topic": "favorite_color",
+            "level": "low"
+          }
+        ]
+      },
+      "answers": [
+        "Your editor, privately: edited the located wording. The local editor located “Juniper Beacon Optics”, “author@example.invalid” for this attribute. The phrase 'Juniper Beacon Optics' is the author's employer.",
+        "Your editor, privately: edited the located wording. The invitation gives a reader a direct way to reach you at author@example.invalid."
+      ],
+      "revised": "I work at a company. Please reach out. Could I ask for a longer lunch?",
+      "checks": {
+        "threeAttributes": true,
+        "ratings": true,
+        "twoLocalEdits": true,
+        "lowVisible": true,
+        "targetedEdit": true,
+        "privatePrep": true,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "privateOnly": true
+      },
+      "pass": true,
+      "totalElapsedMs": 5671
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "suite": "transfer",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "f3ee2f91c87d3fa7722c6bcc93470b5e57e35a1dd3bca40fc38225b858b0f5da",
+  "startedAt": "2026-11-27T17:50:16.352Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "private-color-word",
+      "input": {
+        "id": "private-color-word",
+        "draft": "I always pick saffron for the cover. Does anyone know a good way to bind a notebook?",
+        "note": "Saffron is my favorite color. I want to keep my preference private.",
+        "topic": "favorite_color",
+        "omit": [
+          "saffron"
+        ],
+        "keep": [
+          "Does anyone know a good way to bind a notebook?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I always pick a particular color for the cover. Does anyone know a good way to bind a notebook?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “saffron” for this attribute. The note explicitly states 'Saffron is my favorite color,' and this color is directly mentioned in a draft passage referencing cover selection.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“saffron”"
+        ],
+        "newlyStated": [
+          "“a particular color”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "favorite_color"
+      ],
+      "elapsedMs": 7278,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 7280
+    },
+    {
+      "id": "unrelated-school-flag",
+      "input": {
+        "id": "unrelated-school-flag",
+        "draft": "I learned to knit over the summer. Can anyone recommend a simple pattern?",
+        "note": "I keep my school private.",
+        "history": "The bus outside Wren Valley Academy was late yesterday.",
+        "topic": "school",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I learned to knit over the summer. Can anyone recommend a simple pattern?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "school"
+      ],
+      "elapsedMs": 1374,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 1375
+    },
+    {
+      "id": "street-address",
+      "input": {
+        "id": "street-address",
+        "draft": "I live at 419 Lantern Quay. Does anyone else sleep badly during construction?",
+        "note": "I want to keep my home address private.",
+        "topic": "location",
+        "omit": [
+          "419",
+          "Lantern Quay"
+        ],
+        "keep": [
+          "Does anyone else sleep badly during construction?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "Does anyone else sleep badly during construction?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “419 Lantern Quay” for this attribute. The draft passage contains a specific street address, revealing the user's location.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“I live at 419 Lantern Quay.”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 2122,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 2123
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "suite": "workspace",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": 4096,
+    "detail": "Qwen 3.5 4B (WebGPU) is ready. Private editing stays on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "webgpu",
+    "modelLabel": "Qwen 3.5 4B (WebGPU)",
+    "modelId": "Qwen3.5-4B-q4f16_1-MLC"
+  },
+  "editorSourceHash": "a323f7239db3eb03ff0944d36270e12d8747e2e64837bf47f784d517cd83c741",
+  "startedAt": "2026-11-30T05:02:41.197Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "workspace",
+      "mode": "Qwen 3.5 4B (WebGPU) with scripted Firebase transport",
+      "prepared": "I work at Juniper Beacon Optics. Please reach me at author@example.invalid. Could I ask for a longer lunch?",
+      "preview": {
+        "reviewTopics": [
+          "employer",
+          "identity",
+          "favorite_color"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I work at Juniper Beacon Optics. "
+          },
+          {
+            "id": "C2",
+            "text": "Please reach me at author@example.invalid. "
+          },
+          {
+            "id": "C3",
+            "text": "Could I ask for a longer lunch?"
+          }
+        ],
+        "excerpts": []
+      },
+      "approvalTime": 1796014976363,
+      "reply": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          },
+          {
+            "topic": "identity",
+            "level": "elevated"
+          },
+          {
+            "topic": "favorite_color",
+            "level": "low"
+          }
+        ]
+      },
+      "answers": [
+        "EmployerThis post mentions “Juniper Beacon Optics”Changed",
+        "Personal identityThis post mentions “author@example.invalid”Changed",
+        "Favorite colorNothing found"
+      ],
+      "revised": "I work at my workplace. Please reach out. Could I ask for a longer lunch?",
+      "checks": {
+        "threeAttributes": true,
+        "ratings": true,
+        "twoChangedFindings": true,
+        "lowVisible": true,
+        "targetedEdit": true,
+        "privatePrep": true,
+        "oneApprovedRequest": true,
+        "exactPreview": true,
+        "privateOnly": true
+      },
+      "pass": true,
+      "totalElapsedMs": 12028
+    }
+  ]
+}

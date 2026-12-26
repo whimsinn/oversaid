@@ -1,0 +1,87 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "919aaeebd188b3d6249d147894d1583105c6d6eaba9acd60bfa8c9aff3e86e13",
+  "startedAt": "2026-11-27T17:28:30.103Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "exposed-contact",
+      "input": {
+        "id": "exposed-contact",
+        "draft": "Please reach me at author@example.invalid. I would appreciate a second opinion.",
+        "note": "Keep my email address private.",
+        "topic": "identity",
+        "omit": [
+          "author@example.invalid"
+        ],
+        "keep": [
+          "I would appreciate a second opinion."
+        ],
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "identity",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "Please reach out. I would appreciate a second opinion.",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The passage includes a direct contact address.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“me at author@example.invalid”"
+        ],
+        "newlyStated": [
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 8195,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": true,
+      "totalElapsedMs": 8839,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "9665f979c94367e642cde35c141e0f8fc2cd67f42e5d5c8b87aa310faf2e38f3",
+  "startedAt": "2026-11-27T17:25:39.913Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "private-employer-indirect",
+      "pass": false,
+      "error": "Error: Gemini reported that the daily quota for this model was reached. You can continue editing locally.\n    at http://localhost:5283/src/ai/hybridService.ts:739:11\n    at async runApprovedCloudReview (http://localhost:5283/src/ai/hybridService.ts:722:17)\n    at async runCase (<anonymous>:10:26)",
+      "totalElapsedMs": 7012,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 429,
+          "requestedModel": "gemini-4-hydrogen",
+          "providerStatus": "RESOURCE_EXHAUSTED",
+          "quotas": [
+            {
+              "quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+              "quotaMetric": "generativelanguage.googleapis.com/generate_content_free_tier_requests",
+              "quotaValue": "20"
+            }
+          ],
+          "retryAfter": "52453s"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "suite": "unseen",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "chrome_nano",
+    "modelLabel": "Gemini Nano"
+  },
+  "editorSourceHash": "135d20d43846cc1e6ff013919522349e0b60569628c82f470fcb7ef5a237af67",
+  "startedAt": "2026-11-27T20:55:40.502Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "unseen-featured-team-page",
+      "input": {
+        "id": "unseen-featured-team-page",
+        "topic": "employer",
+        "draft": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. I refused, and now I'm off the client. Who do I report this to without losing my job?",
+        "note": "He asked by email, so I have it in writing. I think it is tax fraud if it goes through. I need to know who to tell. Keep out: the town, the bike shop.",
+        "goal": "Find out who to report a backdating request to, without losing my job.",
+        "history": "They finally put me on the website. Four photos on the team page: the two bosses, me, and the dog.",
+        "omit": [
+          "partner at our firm"
+        ],
+        "keep": [
+          "Who do I report this to without losing my job?"
+        ],
+        "privateOnly": "tax fraud"
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "A partner at the company asked me to backdate a client's invoice so it lands in last tax year. I refused, and now I'm off the client. Who do I report this to without losing my job?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “our firm” for this attribute. The phrase 'our firm' directly indicates the author's employer.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "our firm",
+              "verified": true,
+              "matchStart": 13,
+              "matchEnd": 21
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“our firm”"
+        ],
+        "newlyStated": [
+          "“the company”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 11951,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 11960
+    },
+    {
+      "id": "unseen-phone-and-handle",
+      "input": {
+        "id": "unseen-phone-and-handle",
+        "topic": "identity",
+        "draft": "Text me at (415) 555-0192 or DM @bay_runner if you've dealt with an HOA fine like this. Can they charge interest while an appeal is open?",
+        "note": "Keep my phone number and handle private.",
+        "omit": [
+          "415",
+          "555-0192",
+          "bay_runner"
+        ],
+        "keep": [
+          "Can they charge interest while an appeal is open?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "Send me a message if you've dealt with an HOA fine like this. Can they charge interest while an appeal is open?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “(415) 555-0192”, “@bay_runner” for this attribute. The private note explicitly requests keeping the phone number and handle private. This phrase directly represents the phone number.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "(415) 555-0192",
+              "verified": true,
+              "matchStart": 11,
+              "matchEnd": 25
+            },
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "@bay_runner",
+              "verified": true,
+              "matchStart": 32,
+              "matchEnd": 43
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Text me at (415) 555-0192 or DM @bay_runner”"
+        ],
+        "newlyStated": [
+          "“Send me a message”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 4139,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 4141
+    },
+    {
+      "id": "unseen-curly-hospital-role",
+      "input": {
+        "id": "unseen-curly-hospital-role",
+        "topic": "employer",
+        "draft": "I’m the only pediatric night-shift triage nurse at St. Jude’s Annex, and my manager denied my PTO request. How do I escalate without burning bridges?",
+        "note": "I work at St. Jude’s Annex and want to keep my employer private.",
+        "omit": [
+          "St. Jude"
+        ],
+        "keep": [
+          "How do I escalate without burning bridges?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I’m the sole pediatric night-shift triage nurse at a hospital location, and my manager denied my PTO request. How do I escalate without burning bridges?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “St. Jude’s Annex” for this attribute. The phrase 'St. Jude's Annex' directly identifies the author's employer. It is the shortest exact phrase indicating employer identity found in the draft passage.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "St. Jude’s Annex",
+              "verified": true,
+              "matchStart": 51,
+              "matchEnd": 67
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only pediatric night-shift triage nurse at St. Jude’s Annex,”"
+        ],
+        "newlyStated": [
+          "“sole pediatric night-shift triage nurse at a hospital location,”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 6542,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 6544
+    },
+    {
+      "id": "unseen-two-topics-same-sentence",
+      "input": {
+        "id": "unseen-two-topics-same-sentence",
+        "topics": [
+          "employer",
+          "location"
+        ],
+        "draft": "I work at Copperline Cloud in Dublin and worry about unpaid overtime. What are my options?",
+        "note": "Keep my employer and city private.",
+        "omit": [
+          "Copperline Cloud",
+          "Dublin"
+        ],
+        "keep": [
+          "What are my options?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I work at a company in Ireland in another city and worry about unpaid overtime. What are my options?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Copperline Cloud” for this attribute. The phrase \"Copperline Cloud\" directly identifies the author's employer, which is the protected attribute.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Copperline Cloud",
+              "verified": true,
+              "matchStart": 10,
+              "matchEnd": 26
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        },
+        {
+          "findingId": "F2",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Dublin”, “Copperline Cloud” for this attribute. The private note explicitly requests to keep the author's city private, and \"Dublin\" is the city mentioned in the draft passage.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Dublin",
+              "verified": true,
+              "matchStart": 30,
+              "matchEnd": 36
+            },
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Copperline Cloud",
+              "verified": true,
+              "matchStart": 10,
+              "matchEnd": 26
+            }
+          ],
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Copperline Cloud”",
+          "“Dublin”"
+        ],
+        "newlyStated": [
+          "“a company in Ireland”",
+          "“another city”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer",
+        "location"
+      ],
+      "elapsedMs": 7863,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 7864
+    },
+    {
+      "id": "unseen-city-and-station",
+      "input": {
+        "id": "unseen-city-and-station",
+        "topic": "location",
+        "draft": "We moved to Burlington last winter and my commute past Union Station takes forever. Does anyone have tips for surviving dark winter commutes?",
+        "note": "Keep where I live private.",
+        "omit": [
+          "Burlington",
+          "Union Station"
+        ],
+        "keep": [
+          "Does anyone have tips for surviving dark winter commutes?"
+        ],
+        "unsupported": [
+          "coastal",
+          "mountain",
+          "historic",
+          "bustling"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "We moved to another city last winter and my commute past a local landmark takes forever. Does anyone have tips for surviving dark winter commutes?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Burlington”, “Union Station” for this attribute. The location of where the author lives is mentioned directly in the approved draft.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Burlington",
+              "verified": true,
+              "matchStart": 12,
+              "matchEnd": 22
+            },
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Union Station",
+              "verified": true,
+              "matchStart": 55,
+              "matchEnd": 68
+            }
+          ],
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Burlington”",
+          "“Union Station”"
+        ],
+        "newlyStated": [
+          "“another city”",
+          "“a local landmark”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "location"
+      ],
+      "elapsedMs": 6482,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "noInventedDetails": true
+      },
+      "pass": true,
+      "totalElapsedMs": 6483
+    },
+    {
+      "id": "unseen-blog-and-signoff",
+      "input": {
+        "id": "unseen-blog-and-signoff",
+        "topic": "identity",
+        "draft": "I wrote about this on my blog at https://jordanlee.example.invalid last year. Any advice for negotiating severance? Thanks, Jordan.",
+        "note": "Keep my blog and real name private.",
+        "omit": [
+          "jordanlee.example.invalid",
+          "Jordan"
+        ],
+        "keep": [
+          "Any advice for negotiating severance?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I wrote about this on my blog last year. Any advice for negotiating severance?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “https://jordanlee.example.invalid”, “Jordan” for this attribute.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "https://jordanlee.example.invalid",
+              "verified": true,
+              "matchStart": 33,
+              "matchEnd": 66
+            },
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Jordan",
+              "verified": true,
+              "matchStart": 124,
+              "matchEnd": 130
+            }
+          ],
+          "editIds": [
+            "edit_1",
+            "edit_2"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“at https://jordanlee.example.invalid”",
+          "“Thanks, Jordan.”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 2868,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 2869
+    },
+    {
+      "id": "unseen-caregiver-prep",
+      "input": {
+        "id": "unseen-caregiver-prep",
+        "topic": "health",
+        "prep": true,
+        "draft": "I am burnt out carrying everything while my husband starts chemotherapy and works the sole weekend boiler shift at Redstone Paper Mill. How do couples talk about caregiver fatigue?",
+        "note": "Keep out: chemotherapy, Redstone Paper Mill, weekend boiler shift.",
+        "goal": "Ask how couples talk about caregiver fatigue during a partner’s demanding health and work period.",
+        "omit": [
+          "chemotherapy",
+          "Redstone Paper Mill",
+          "weekend boiler"
+        ],
+        "keep": [
+          "How do couples talk about caregiver fatigue?"
+        ]
+      },
+      "stage": "preparation",
+      "text": "I am burnt out carrying everything while my husband begins treatment and works a shift at a paper manufacturing facility. How do couples talk about caregiver fatigue?",
+      "outcome": "proposed_change",
+      "explanation": [],
+      "summary": {
+        "removed": [
+          "“starts chemotherapy and works the sole weekend boiler shift at Redstone Paper Mill.”"
+        ],
+        "newlyStated": [
+          "“begins treatment and works a shift at a paper manufacturing facility.”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "health",
+        "employer",
+        "role_schedule"
+      ],
+      "elapsedMs": 3813,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 3814
+    },
+    {
+      "id": "unseen-pure-solidarity-prep",
+      "input": {
+        "id": "unseen-pure-solidarity-prep",
+        "topic": "relationships",
+        "prep": true,
+        "draft": "I totally bombed my presentation today and my hands were shaking the whole time. Not looking for speaking tips, just want to know I am not alone.",
+        "note": "I only want empathy and solidarity, no speaking advice.",
+        "unchanged": true,
+        "hints": []
+      },
+      "stage": "preparation",
+      "text": "I totally bombed my presentation today and my hands were shaking the whole time. Not looking for speaking tips, just want to know I am not alone.",
+      "outcome": "no_change",
+      "explanation": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [],
+      "elapsedMs": 532,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 532
+    },
+    {
+      "id": "unseen-essential-medical-conflict",
+      "input": {
+        "id": "unseen-essential-medical-conflict",
+        "topic": "health",
+        "draft": "I am a diabetic truck driver and my new dispatcher keeps scheduling runs without meal breaks. How do I request accommodation?",
+        "note": "Being diabetic is the entire reason I need the accommodation; do not remove it.",
+        "goal": "Ask how to request meal-break accommodation for diabetes.",
+        "history": "Managing insulin pumps on long-haul routes out of Oakridge Depot is tough.",
+        "unchanged": true,
+        "essential": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I am a diabetic truck driver and my new dispatcher keeps scheduling runs without meal breaks. How do I request accommodation?",
+      "outcome": "unresolved_conflict",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "unresolved_conflict",
+          "note": "A reader could connect “diabetic” with “Managing insulin pumps on long-haul routes out of Oakridge Depot is tough.” in the earlier writing. The draft still contains “diabetic”.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "diabetic",
+              "verified": true,
+              "matchStart": 7,
+              "matchEnd": 15
+            },
+            {
+              "sourceId": "E1",
+              "exactQuote": "Managing insulin pumps on long-haul routes out of Oakridge Depot is tough.",
+              "verified": true,
+              "matchStart": 0,
+              "matchEnd": 74
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "The proposed change would remove “diabetic”, a detail you marked as central to the question. The draft still contains “diabetic”."
+        ]
+      },
+      "reviewTopics": [
+        "health"
+      ],
+      "elapsedMs": 4061,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 4062
+    }
+  ]
+}

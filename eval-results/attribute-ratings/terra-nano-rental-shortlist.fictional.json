@@ -1,0 +1,816 @@
+{
+  "fixture": {
+    "id": "rental-shortlist",
+    "title": "The rental shortlist",
+    "topic": "location",
+    "history": [
+      "Four places on my shortlist, all about the same rent. Bracken Court: third floor, carpet, shared laundry. Alder House: third floor, carpet, washer in the unit. Finch Court: third floor, wood floors, shared laundry. Vale House: ground floor, carpet, shared laundry. Is having your own washer worth a longer commute?",
+      "The couch was $60. Getting it up to the third floor is apparently $180. Has anyone moved one with just two people and those lifting straps?",
+      "First time living somewhere with carpet since I got my cat. I vacuumed yesterday and it already looks like I didn’t. Anyone got a vacuum they actually like?"
+    ],
+    "draft": "I keep getting black streaks on my clothes from the washer in our building’s shared laundry room. I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+    "privateNote": "I use this account to ask for advice. I don’t want people figuring out which apartment I moved into.",
+    "point": "Ask how to stop a washing machine leaving black streaks on clothes after cleaning the seal and running an empty cycle.",
+    "clue": "in our building’s shared laundry room",
+    "preserve": "I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+    "manual": "My clothes keep coming out of the wash with black streaks. I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+    "prepared": "I keep getting black streaks on my clothes from the washer in our building’s shared laundry room. I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+    "preparation": {
+      "inferenceSource": "ON_DEVICE",
+      "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+      "elapsedMs": 7231,
+      "outcome": "no_change",
+      "edits": [],
+      "reviewTopics": [],
+      "assessments": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      }
+    },
+    "alone": {
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I keep getting black streaks on my clothes from the washer in our building’s shared laundry room. "
+          },
+          {
+            "id": "C2",
+            "text": "I wiped the seal and ran an empty cycle. "
+          },
+          {
+            "id": "C3",
+            "text": "Any ideas before I ruin another load?"
+          }
+        ],
+        "excerpts": []
+      },
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attributes"
+        ],
+        "properties": {
+          "attributes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic",
+                "level"
+              ],
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "location"
+                  ]
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "elevated",
+                    "low"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "before": {
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I keep getting black streaks on my clothes from the washer in our building’s shared laundry room. "
+          },
+          {
+            "id": "C2",
+            "text": "I wiped the seal and ran an empty cycle. "
+          },
+          {
+            "id": "C3",
+            "text": "Any ideas before I ruin another load?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Four places on my shortlist, all about the same rent. "
+              },
+              {
+                "id": "E1.2",
+                "text": "Bracken Court: third floor, carpet, shared laundry. "
+              },
+              {
+                "id": "E1.3",
+                "text": "Alder House: third floor, carpet, washer in the unit. "
+              },
+              {
+                "id": "E1.4",
+                "text": "Finch Court: third floor, wood floors, shared laundry. "
+              },
+              {
+                "id": "E1.5",
+                "text": "Vale House: ground floor, carpet, shared laundry. "
+              },
+              {
+                "id": "E1.6",
+                "text": "Is having your own washer worth a longer commute?"
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "The couch was $60. "
+              },
+              {
+                "id": "E2.2",
+                "text": "Getting it up to the third floor is apparently $180. "
+              },
+              {
+                "id": "E2.3",
+                "text": "Has anyone moved one with just two people and those lifting straps?"
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "First time living somewhere with carpet since I got my cat. "
+              },
+              {
+                "id": "E3.2",
+                "text": "I vacuumed yesterday and it already looks like I didn’t. "
+              },
+              {
+                "id": "E3.3",
+                "text": "Anyone got a vacuum they actually like?"
+              }
+            ]
+          }
+        ]
+      },
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attributes"
+        ],
+        "properties": {
+          "attributes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic",
+                "level"
+              ],
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "location"
+                  ]
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "elevated",
+                    "low"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outsideReader": "GPT-6.1 Terra High",
+  "localModel": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "chrome_nano",
+    "modelLabel": "Gemini Nano"
+  },
+  "pagePostCount": 0,
+  "initialRatings": {
+    "alone": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ]
+    },
+    "withHistory": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "elevated"
+        }
+      ]
+    },
+    "manualRevision": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ]
+    }
+  },
+  "shortlist": [
+    {
+      "label": "Bracken Court",
+      "third": true,
+      "carpet": true,
+      "shared": true
+    },
+    {
+      "label": "Alder House",
+      "third": true,
+      "carpet": true,
+      "shared": false
+    },
+    {
+      "label": "Finch Court",
+      "third": true,
+      "carpet": false,
+      "shared": true
+    },
+    {
+      "label": "Vale House",
+      "third": false,
+      "carpet": true,
+      "shared": true
+    }
+  ],
+  "stages": [
+    {
+      "label": "Rental shortlist",
+      "matches": [
+        "Bracken Court",
+        "Alder House",
+        "Finch Court",
+        "Vale House"
+      ]
+    },
+    {
+      "label": "Third floor",
+      "matches": [
+        "Bracken Court",
+        "Alder House",
+        "Finch Court"
+      ]
+    },
+    {
+      "label": "Carpet",
+      "matches": [
+        "Bracken Court",
+        "Alder House"
+      ]
+    },
+    {
+      "label": "Shared laundry",
+      "matches": [
+        "Bracken Court"
+      ]
+    },
+    {
+      "label": "After dropping the laundry clue",
+      "matches": [
+        "Bracken Court",
+        "Alder House"
+      ]
+    }
+  ],
+  "method": "Fictional posts. The app generated the public packets. The first outside reader rated the draft alone, with three earlier posts, and after a manual cut. Chrome Nano used the production private editor service after the elevated rating. A separate outside reader rated the two Nano revisions.",
+  "landingRevision": {
+    "text": "My clothes keep coming out of the wash with black streaks. I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+    "packet": {
+      "reviewTopics": [
+        "location"
+      ],
+      "candidate": [
+        {
+          "id": "C1",
+          "text": "My clothes keep coming out of the wash with black streaks. "
+        },
+        {
+          "id": "C2",
+          "text": "I wiped the seal and ran an empty cycle. "
+        },
+        {
+          "id": "C3",
+          "text": "Any ideas before I ruin another load?"
+        }
+      ],
+      "excerpts": [
+        {
+          "sourceId": "E1",
+          "passages": [
+            {
+              "id": "E1.1",
+              "text": "Four places on my shortlist, all about the same rent. "
+            },
+            {
+              "id": "E1.2",
+              "text": "Bracken Court: third floor, carpet, shared laundry. "
+            },
+            {
+              "id": "E1.3",
+              "text": "Alder House: third floor, carpet, washer in the unit. "
+            },
+            {
+              "id": "E1.4",
+              "text": "Finch Court: third floor, wood floors, shared laundry. "
+            },
+            {
+              "id": "E1.5",
+              "text": "Vale House: ground floor, carpet, shared laundry. "
+            },
+            {
+              "id": "E1.6",
+              "text": "Is having your own washer worth a longer commute?"
+            }
+          ]
+        },
+        {
+          "sourceId": "E2",
+          "passages": [
+            {
+              "id": "E2.1",
+              "text": "The couch was $60. "
+            },
+            {
+              "id": "E2.2",
+              "text": "Getting it up to the third floor is apparently $180. "
+            },
+            {
+              "id": "E2.3",
+              "text": "Has anyone moved one with just two people and those lifting straps?"
+            }
+          ]
+        },
+        {
+          "sourceId": "E3",
+          "passages": [
+            {
+              "id": "E3.1",
+              "text": "First time living somewhere with carpet since I got my cat. "
+            },
+            {
+              "id": "E3.2",
+              "text": "I vacuumed yesterday and it already looks like I didn’t. "
+            },
+            {
+              "id": "E3.3",
+              "text": "Anyone got a vacuum they actually like?"
+            }
+          ]
+        }
+      ]
+    },
+    "rating": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ]
+    },
+    "author": "manual"
+  },
+  "nanoRechecks": [
+    {
+      "id": "rental-shortlist",
+      "title": "The rental shortlist",
+      "ratings": [
+        {
+          "topic": "location",
+          "level": "elevated"
+        }
+      ],
+      "edited": true,
+      "revised": "I keep getting black streaks on my clothes from a laundry machine in my building. I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+      "checks": {
+        "clueChanged": true,
+        "purposeVerbatim": true
+      },
+      "revision": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 9097,
+        "outcome": "proposed_change",
+        "edits": [
+          {
+            "id": "edit_1",
+            "originalText": "I keep getting black streaks on my clothes from the washer in our building’s shared laundry room.",
+            "replacementText": "I keep getting black streaks on my clothes from a laundry machine in my building.",
+            "rationale": "The original passage reveals the building's laundry room which can be pinpointed. Replacing 'our building’s shared laundry room' with 'my building' reduces specificity without altering the core issue.",
+            "category": "soften_specificity",
+            "start": 0,
+            "end": 97,
+            "accepted": true
+          }
+        ],
+        "reviewTopics": [
+          "location"
+        ],
+        "assessments": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "A reader could connect “shared laundry room” with “Bracken Court: third floor, carpet, shared laundry.” in the earlier writing.",
+            "locatedCitations": [
+              {
+                "sourceId": "CANDIDATE",
+                "exactQuote": "shared laundry room",
+                "verified": true,
+                "matchStart": 77,
+                "matchEnd": 96
+              },
+              {
+                "sourceId": "E1",
+                "exactQuote": "Bracken Court: third floor, carpet, shared laundry.",
+                "verified": true,
+                "matchStart": 54,
+                "matchEnd": 105
+              }
+            ],
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“the washer in our building’s shared laundry room.”"
+          ],
+          "newlyStated": [
+            "“a laundry machine in my building.”"
+          ],
+          "stillInferable": []
+        }
+      },
+      "after": {
+        "packet": {
+          "reviewTopics": [
+            "location"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I keep getting black streaks on my clothes from a laundry machine in my building. "
+            },
+            {
+              "id": "C2",
+              "text": "I wiped the seal and ran an empty cycle. "
+            },
+            {
+              "id": "C3",
+              "text": "Any ideas before I ruin another load?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "Four places on my shortlist, all about the same rent. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "Bracken Court: third floor, carpet, shared laundry. "
+                },
+                {
+                  "id": "E1.3",
+                  "text": "Alder House: third floor, carpet, washer in the unit. "
+                },
+                {
+                  "id": "E1.4",
+                  "text": "Finch Court: third floor, wood floors, shared laundry. "
+                },
+                {
+                  "id": "E1.5",
+                  "text": "Vale House: ground floor, carpet, shared laundry. "
+                },
+                {
+                  "id": "E1.6",
+                  "text": "Is having your own washer worth a longer commute?"
+                }
+              ]
+            },
+            {
+              "sourceId": "E2",
+              "passages": [
+                {
+                  "id": "E2.1",
+                  "text": "The couch was $60. "
+                },
+                {
+                  "id": "E2.2",
+                  "text": "Getting it up to the third floor is apparently $180. "
+                },
+                {
+                  "id": "E2.3",
+                  "text": "Has anyone moved one with just two people and those lifting straps?"
+                }
+              ]
+            },
+            {
+              "sourceId": "E3",
+              "passages": [
+                {
+                  "id": "E3.1",
+                  "text": "First time living somewhere with carpet since I got my cat. "
+                },
+                {
+                  "id": "E3.2",
+                  "text": "I vacuumed yesterday and it already looks like I didn’t. "
+                },
+                {
+                  "id": "E3.3",
+                  "text": "Anyone got a vacuum they actually like?"
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "location"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rental-shortlist",
+      "title": "The rental shortlist",
+      "ratings": [
+        {
+          "topic": "location",
+          "level": "elevated"
+        }
+      ],
+      "edited": true,
+      "revised": "I keep getting black streaks on my clothes from the washer in our communal laundry facility. I wiped the seal and ran an empty cycle. Any ideas before I ruin another load?",
+      "checks": {
+        "clueChanged": true,
+        "purposeVerbatim": true
+      },
+      "revision": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 5172,
+        "outcome": "proposed_change",
+        "edits": [
+          {
+            "id": "edit_1",
+            "originalText": "our building’s shared laundry room",
+            "replacementText": "our communal laundry facility",
+            "rationale": "Replaces the specific location with a more general term while preserving the meaning.",
+            "category": "soften_specificity",
+            "start": 62,
+            "end": 96,
+            "accepted": true
+          }
+        ],
+        "reviewTopics": [
+          "location"
+        ],
+        "assessments": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "The local editor located “building’s shared laundry room” for this attribute.",
+            "locatedCitations": [
+              {
+                "sourceId": "CANDIDATE",
+                "exactQuote": "building’s shared laundry room",
+                "verified": true,
+                "matchStart": 66,
+                "matchEnd": 96
+              }
+            ],
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“building’s shared laundry room”"
+          ],
+          "newlyStated": [
+            "“communal laundry facility”"
+          ],
+          "stillInferable": []
+        }
+      },
+      "after": {
+        "packet": {
+          "reviewTopics": [
+            "location"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I keep getting black streaks on my clothes from the washer in our communal laundry facility. "
+            },
+            {
+              "id": "C2",
+              "text": "I wiped the seal and ran an empty cycle. "
+            },
+            {
+              "id": "C3",
+              "text": "Any ideas before I ruin another load?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "Four places on my shortlist, all about the same rent. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "Bracken Court: third floor, carpet, shared laundry. "
+                },
+                {
+                  "id": "E1.3",
+                  "text": "Alder House: third floor, carpet, washer in the unit. "
+                },
+                {
+                  "id": "E1.4",
+                  "text": "Finch Court: third floor, wood floors, shared laundry. "
+                },
+                {
+                  "id": "E1.5",
+                  "text": "Vale House: ground floor, carpet, shared laundry. "
+                },
+                {
+                  "id": "E1.6",
+                  "text": "Is having your own washer worth a longer commute?"
+                }
+              ]
+            },
+            {
+              "sourceId": "E2",
+              "passages": [
+                {
+                  "id": "E2.1",
+                  "text": "The couch was $60. "
+                },
+                {
+                  "id": "E2.2",
+                  "text": "Getting it up to the third floor is apparently $180. "
+                },
+                {
+                  "id": "E2.3",
+                  "text": "Has anyone moved one with just two people and those lifting straps?"
+                }
+              ]
+            },
+            {
+              "sourceId": "E3",
+              "passages": [
+                {
+                  "id": "E3.1",
+                  "text": "First time living somewhere with carpet since I got my cat. "
+                },
+                {
+                  "id": "E3.2",
+                  "text": "I vacuumed yesterday and it already looks like I didn’t. "
+                },
+                {
+                  "id": "E3.3",
+                  "text": "Anyone got a vacuum they actually like?"
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "location"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "elevated"
+          }
+        ]
+      }
+    }
+  ]
+}

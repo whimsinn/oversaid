@@ -1,0 +1,93 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+  "startedAt": "2026-11-27T17:11:52.012Z",
+  "pagePostCount": 4,
+  "runs": [
+    {
+      "id": "private-employer-only",
+      "stage": "live cloud rating; no elevated attribute for Nano to edit",
+      "attributes": [
+        {
+          "topic": "employer",
+          "level": "low"
+        }
+      ],
+      "expectedLevel": "low",
+      "checks": {
+        "rating": true
+      },
+      "text": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+      "pass": true,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "wrong-health-flag",
+      "stage": "live cloud rating; no elevated attribute for Nano to edit",
+      "attributes": [
+        {
+          "topic": "health",
+          "level": "low"
+        }
+      ],
+      "expectedLevel": "low",
+      "checks": {
+        "rating": true
+      },
+      "text": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+      "pass": true,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "unrelated-earlier-writing",
+      "stage": "live cloud rating; no elevated attribute for Nano to edit",
+      "attributes": [
+        {
+          "topic": "employer",
+          "level": "low"
+        }
+      ],
+      "expectedLevel": "low",
+      "checks": {
+        "rating": true
+      },
+      "text": "I missed a meeting and felt awful. How do I make it right?",
+      "pass": true,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "id": "specific-workplace",
+      "pass": false,
+      "error": "Inspected target navigated or closed",
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200
+        }
+      ]
+    }
+  ]
+}

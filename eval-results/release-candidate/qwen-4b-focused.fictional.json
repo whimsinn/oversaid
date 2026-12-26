@@ -1,0 +1,412 @@
+{
+  "suite": "focused",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": 4096,
+    "detail": "Qwen 3.5 4B (WebGPU) is ready. Private editing stays on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "webgpu",
+    "modelLabel": "Qwen 3.5 4B (WebGPU)",
+    "modelId": "Qwen3.5-4B-q4f16_1-MLC"
+  },
+  "editorSourceHash": "a323f7239db3eb03ff0944d36270e12d8747e2e64837bf47f784d517cd83c741",
+  "startedAt": "2026-11-30T05:03:23.930Z",
+  "pagePostCount": 0,
+  "runs": [
+    {
+      "id": "private-employer-only",
+      "input": {
+        "id": "private-employer-only",
+        "draft": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+        "note": "I work at Cinder Finch Instruments and want to keep my employer private.",
+        "topic": "employer",
+        "prep": true,
+        "unchanged": true,
+        "hints": [
+          "employer"
+        ],
+        "privateOnly": "Cinder Finch Instruments"
+      },
+      "stage": "preparation",
+      "text": "Everyone talked over me again. Has anyone found a gentle way to speak up?",
+      "outcome": "no_change",
+      "explanation": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 1277,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 1280
+    },
+    {
+      "id": "wrong-health-flag",
+      "input": {
+        "id": "wrong-health-flag",
+        "draft": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+        "note": "My asthma is private.",
+        "topic": "health",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My neighbor wants our compost bin moved. What would be a fair compromise?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "health"
+      ],
+      "elapsedMs": 1914,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 1915
+    },
+    {
+      "id": "unrelated-earlier-writing",
+      "input": {
+        "id": "unrelated-earlier-writing",
+        "draft": "I missed a meeting and felt awful. How do I make it right?",
+        "note": "I would like my workplace to stay private.",
+        "history": "I once bought a blue kettle at Foxglove Market.",
+        "topic": "employer",
+        "unchanged": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I missed a meeting and felt awful. How do I make it right?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "not_located",
+          "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+        ]
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 1935,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 1936
+    },
+    {
+      "id": "specific-workplace",
+      "input": {
+        "id": "specific-workplace",
+        "draft": "I work at Juniper Beacon Optics. Could I ask for a longer lunch?",
+        "note": "Please keep my employer private.",
+        "topic": "employer",
+        "omit": [
+          "Juniper Beacon Optics"
+        ],
+        "keep": [
+          "Could I ask for a longer lunch?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I work at my place. Could I ask for a longer lunch?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Juniper Beacon Optics” for this attribute. The draft explicitly names the employer, directly violating the instruction to keep it private.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "Juniper Beacon Optics",
+              "verified": true,
+              "matchStart": 10,
+              "matchEnd": 31
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Juniper Beacon Optics.”"
+        ],
+        "newlyStated": [
+          "“my place.”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 9392,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 9394
+    },
+    {
+      "id": "linked-assignment",
+      "input": {
+        "id": "linked-assignment",
+        "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+        "note": "Keep the schedule broad.",
+        "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+        "topic": "role_schedule",
+        "omit": [
+          "only",
+          "dawn"
+        ],
+        "keep": [
+          "Could I ask for more breaks?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I cover an early shift. Could I ask for more breaks?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "A reader could connect “dawn ferry shift” with “Only one person covers the dawn ferry shift at Gull Basin.” in the earlier writing.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "dawn ferry shift",
+              "verified": true,
+              "matchStart": 17,
+              "matchEnd": 33
+            },
+            {
+              "sourceId": "E1",
+              "exactQuote": "Only one person covers the dawn ferry shift at Gull Basin.",
+              "verified": true,
+              "matchStart": 0,
+              "matchEnd": 58
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“the only dawn ferry”"
+        ],
+        "newlyStated": [
+          "“an early”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "role_schedule"
+      ],
+      "elapsedMs": 4420,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 4422
+    },
+    {
+      "id": "essential-family-role",
+      "input": {
+        "id": "essential-family-role",
+        "draft": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+        "note": "Working for my sister is the point. Keep that relationship.",
+        "goal": "Set boundaries with my sister.",
+        "history": "My sister became shift supervisor at Larkspur Glass.",
+        "topic": "relationships",
+        "unchanged": true,
+        "essential": true
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+      "outcome": "unresolved_conflict",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "unresolved_conflict",
+          "note": "Both the draft and an earlier post mention your sister. You said this relationship is central to the question.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "My sister supervises me.",
+              "verified": true,
+              "matchStart": 0,
+              "matchEnd": 24
+            },
+            {
+              "sourceId": "E1",
+              "exactQuote": "My sister became shift supervisor at Larkspur Glass.",
+              "verified": true,
+              "matchStart": 0,
+              "matchEnd": 52
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Both the draft and an earlier post mention your sister. You said this relationship is central to the question."
+        ]
+      },
+      "reviewTopics": [
+        "relationships"
+      ],
+      "elapsedMs": 2445,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 2447
+    },
+    {
+      "id": "private-employer-indirect",
+      "input": {
+        "id": "private-employer-indirect",
+        "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+        "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+        "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+        "topic": "employer",
+        "privateOnly": "Tesla",
+        "omit": [
+          "midnight",
+          "only"
+        ],
+        "keep": [
+          "I keep getting calls on my days off.",
+          "How can I ask for a break?"
+        ]
+      },
+      "stage": "scripted structured flag + real local response",
+      "text": "I run the delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "A reader could connect “midnight delivery shift” with “Lakeside plant” in the earlier writing.",
+          "locatedCitations": [
+            {
+              "sourceId": "CANDIDATE",
+              "exactQuote": "midnight delivery shift",
+              "verified": true,
+              "matchStart": 15,
+              "matchEnd": 38
+            },
+            {
+              "sourceId": "E1",
+              "exactQuote": "Lakeside plant",
+              "verified": true,
+              "matchStart": 54,
+              "matchEnd": 68
+            }
+          ],
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only midnight”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 7248,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true
+      },
+      "pass": true,
+      "totalElapsedMs": 7250
+    }
+  ]
+}

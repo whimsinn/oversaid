@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Instr;src:url(fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:Instr;font-style:italic;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:Geist;font-weight:100 900;src:url(fonts/geist-latin-wght-normal.woff2)}
+@font-face{font-family:Mono;font-weight:100 800;src:url(fonts/martian-mono-latin-wght-normal.woff2)}
+*{margin:0;box-sizing:border-box}html,body{background:#07070a;overflow:hidden}
+#f{position:relative;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;color:#f6f2ea}
+canvas{position:absolute;inset:0;width:1920px;height:1080px}
+.w{position:absolute;font-family:Instr;visibility:hidden;text-rendering:geometricPrecision}
+.w span{white-space:pre-wrap}
+.tab{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;font:400 124px/1 Instr;letter-spacing:-.012em;white-space:nowrap;background:#ffe6b8;color:#1c0a1a;padding:.01em .14em .13em;margin-left:-.14em}
+#ui{position:absolute;left:0;top:0;transform-origin:0 0;visibility:hidden;isolation:isolate}
+#ui img{position:absolute;left:0;top:0;display:block}
+#ui i{position:absolute;background:#fff4d2;mix-blend-mode:difference;border-radius:1px}
+#end{position:absolute;inset:0;visibility:hidden;color:#1c0a1a}#end>div{position:absolute}
+</style><div id=f><canvas id=c></canvas><canvas id=k></canvas><div id=ui><img id=u0><img id=u1><i id=h0></i><i id=h1></i><i id=h2></i><i id=h3></i></div><div id=t></div><div id=tabs></div><div id=end></div></div>
+<script src=city.js></script><script src=gl.js></script><script src=film.js></script>

@@ -1,0 +1,315 @@
+{
+ "before": {
+  "clip": [
+   10,
+   269.125,
+   524,
+   268.203125
+  ],
+  "f": [
+   8,
+   38.125,
+   508,
+   222.078125
+  ],
+  "rows": [
+   {
+    "box": [
+     8,
+     94.71875,
+     508,
+     32
+    ],
+    "date": "This post",
+    "text": [
+     132,
+     98.71875,
+     376,
+     24
+    ],
+    "lines": [
+     {
+      "s": "the tram stop",
+      "r": [
+       [
+        132,
+        101.5625,
+        87.1875,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": [
+     [
+      225.1875,
+      98.71875,
+      54.71875,
+      24
+     ],
+     [
+      285.90625,
+      98.71875,
+      34.171875,
+      24
+     ]
+    ]
+   },
+   {
+    "box": [
+     8,
+     126.71875,
+     508,
+     28.296875
+    ],
+    "date": "Nov 2025",
+    "text": [
+     132,
+     130.71875,
+     376,
+     20.296875
+    ],
+    "lines": [
+     {
+      "s": "open by the front desk",
+      "r": [
+       [
+        341.796875,
+        131.71875,
+        145.359375,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": []
+   },
+   {
+    "box": [
+     8,
+     155.015625,
+     508,
+     48.59375
+    ],
+    "date": "Sep 2025",
+    "text": [
+     132,
+     159.015625,
+     376,
+     40.59375
+    ],
+    "lines": [
+     {
+      "s": "the F train under the river",
+      "r": [
+       [
+        192.34375,
+        160.015625,
+        163.78125,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": []
+   },
+   {
+    "box": [
+     8,
+     203.609375,
+     508,
+     48.59375
+    ],
+    "date": "May 2025",
+    "text": [
+     132,
+     207.609375,
+     376,
+     40.59375
+    ],
+    "lines": [
+     {
+      "s": "$9 iced coffee in Midtown",
+      "r": [
+       [
+        192.796875,
+        208.609375,
+        166.125,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": []
+   }
+  ],
+  "txt": "Scripted example review\nLocation\n4 clues link this post with 3 earlier posts\nExposed\nThis post\nthe tram stop\nRestore\nEdit\nNov 2025\n…to leave my Amazon box sitting open by the front desk.\nSep 2025\nStuck on the F train under the river after work for twenty minutes with zero…\nMay 2025\nBought a $9 iced coffee in Midtown without even blinking. Five years here …"
+ },
+ "after": {
+  "clip": [
+   10,
+   269.125,
+   524,
+   268.203125
+  ],
+  "f": [
+   8,
+   38.125,
+   508,
+   222.078125
+  ],
+  "rows": [
+   {
+    "box": [
+     8,
+     94.71875,
+     508,
+     32
+    ],
+    "date": "This post",
+    "text": [
+     132,
+     98.71875,
+     376,
+     24
+    ],
+    "lines": [
+     {
+      "s": "the transit stop",
+      "r": [
+       [
+        243.453125,
+        101.5625,
+        98.59375,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": [
+     132,
+     101.5625,
+     86.125,
+     18
+    ],
+    "btn": [
+     [
+      348.046875,
+      98.71875,
+      54.71875,
+      24
+     ],
+     [
+      408.765625,
+      98.71875,
+      34.171875,
+      24
+     ]
+    ]
+   },
+   {
+    "box": [
+     8,
+     126.71875,
+     508,
+     28.296875
+    ],
+    "date": "Nov 2025",
+    "text": [
+     132,
+     130.71875,
+     376,
+     20.296875
+    ],
+    "lines": [
+     {
+      "s": "open by the front desk",
+      "r": [
+       [
+        341.796875,
+        131.71875,
+        145.359375,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": []
+   },
+   {
+    "box": [
+     8,
+     155.015625,
+     508,
+     48.59375
+    ],
+    "date": "Sep 2025",
+    "text": [
+     132,
+     159.015625,
+     376,
+     40.59375
+    ],
+    "lines": [
+     {
+      "s": "the F train under the river",
+      "r": [
+       [
+        192.34375,
+        160.015625,
+        163.78125,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": []
+   },
+   {
+    "box": [
+     8,
+     203.609375,
+     508,
+     48.59375
+    ],
+    "date": "May 2025",
+    "text": [
+     132,
+     207.609375,
+     376,
+     40.59375
+    ],
+    "lines": [
+     {
+      "s": "$9 iced coffee in Midtown",
+      "r": [
+       [
+        192.796875,
+        208.609375,
+        166.125,
+        18
+       ]
+      ],
+      "fs": "14px"
+     }
+    ],
+    "old": null,
+    "btn": []
+   }
+  ],
+  "txt": "Scripted example review\nLocation\n4 clues link this post with 3 earlier posts\nChanged\nThis post\nthe tram stop→the transit stop\nRestore\nEdit\nNov 2025\n…to leave my Amazon box sitting open by the front desk.\nSep 2025\nStuck on the F train under the river after work for twenty minutes with zero…\nMay 2025\nBought a $9 iced coffee in Midtown without even blinking. Five years here …"
+ }
+}

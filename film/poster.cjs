@@ -1,0 +1,1 @@
+const L=require('./lib.cjs');(async()=>{const k=await L();try{k.p.setDefaultTimeout(120000);await k.p.goto(k.base+'film.html?s=1');await k.p.evaluate(()=>window.ready);await k.p.evaluate(()=>{poster();gl.finish()});await k.p.screenshot({path:'oversaid-poster.png'})}finally{await k.done()}})().catch(e=>{console.error(e);process.exit(1)})

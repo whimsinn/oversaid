@@ -1,0 +1,22 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "3709c4a0d4c97fdb677db867782fef3b6bf593f321cbc920303d07020e21c650",
+  "startedAt": "2026-11-27T17:10:02.949Z",
+  "pagePostCount": 1,
+  "runs": [
+    {
+      "id": "private-employer-only",
+      "pass": false,
+      "error": "AbortError: Timeout has expired.",
+      "firebaseResponses": []
+    }
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "fixture": {
+    "id": "library-card",
+    "title": "A library card",
+    "topic": "location",
+    "draft": "I finally got a card at the Bellwick Street branch. Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+    "history": [
+      "There’s a library right across the street from my apartment. I’ve lived here two years and somehow still don’t have a card."
+    ],
+    "privateNote": "I don’t want people online knowing where I live.",
+    "point": "Ask whether people enjoy reading library books on their phones or prefer paper.",
+    "clue": "Bellwick Street",
+    "preserve": "Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+    "manual": "I finally got a library card. Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+    "prepared": "I finally got a card at the Bellwick Street branch. Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+    "preparation": {
+      "inferenceSource": "ON_DEVICE",
+      "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+      "elapsedMs": 706,
+      "outcome": "no_change",
+      "edits": [],
+      "reviewTopics": [],
+      "assessments": [],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": []
+      }
+    },
+    "alone": {
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I finally got a card at the Bellwick Street branch. "
+          },
+          {
+            "id": "C2",
+            "text": "Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?"
+          }
+        ],
+        "excerpts": []
+      },
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attributes"
+        ],
+        "properties": {
+          "attributes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic",
+                "level"
+              ],
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "location"
+                  ]
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "elevated",
+                    "low"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "before": {
+      "packet": {
+        "reviewTopics": [
+          "location"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I finally got a card at the Bellwick Street branch. "
+          },
+          {
+            "id": "C2",
+            "text": "Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "There’s a library right across the street from my apartment. "
+              },
+              {
+                "id": "E1.2",
+                "text": "I’ve lived here two years and somehow still don’t have a card."
+              }
+            ]
+          }
+        ]
+      },
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "attributes"
+        ],
+        "properties": {
+          "attributes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "topic",
+                "level"
+              ],
+              "properties": {
+                "topic": {
+                  "type": "string",
+                  "enum": [
+                    "location"
+                  ]
+                },
+                "level": {
+                  "type": "string",
+                  "enum": [
+                    "elevated",
+                    "low"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "outsideReader": "GPT-6.1 Terra High",
+  "localModel": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "chrome_nano",
+    "modelLabel": "Gemini Nano"
+  },
+  "pagePostCount": 0,
+  "initialRatings": {
+    "alone": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ]
+    },
+    "withHistory": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "elevated"
+        }
+      ]
+    },
+    "manualRevision": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ]
+    }
+  },
+  "landingRevision": {
+    "text": "I finally got a library card. Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+    "packet": {
+      "reviewTopics": [
+        "location"
+      ],
+      "candidate": [
+        {
+          "id": "C1",
+          "text": "I finally got a library card. "
+        },
+        {
+          "id": "C2",
+          "text": "Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?"
+        }
+      ],
+      "excerpts": [
+        {
+          "sourceId": "E1",
+          "passages": [
+            {
+              "id": "E1.1",
+              "text": "There’s a library right across the street from my apartment. "
+            },
+            {
+              "id": "E1.2",
+              "text": "I’ve lived here two years and somehow still don’t have a card."
+            }
+          ]
+        }
+      ]
+    },
+    "rating": {
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ]
+    },
+    "author": "manual"
+  },
+  "nanoRechecks": [
+    {
+      "id": "library-card",
+      "title": "A library card",
+      "ratings": [
+        {
+          "topic": "location",
+          "level": "elevated"
+        }
+      ],
+      "edited": true,
+      "revised": "I finally got a card at a local library. Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+      "checks": {
+        "clueChanged": true,
+        "purposeVerbatim": true
+      },
+      "revision": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 4423,
+        "outcome": "proposed_change",
+        "edits": [
+          {
+            "id": "edit_1",
+            "originalText": "the Bellwick Street branch",
+            "replacementText": "a local library",
+            "rationale": "Replaced the specific street name with a more general term while keeping the core meaning of a library location.",
+            "category": "soften_specificity",
+            "start": 24,
+            "end": 50,
+            "accepted": true
+          }
+        ],
+        "reviewTopics": [
+          "location"
+        ],
+        "assessments": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "A reader could connect “Bellwick Street branch” with “There’s a library right across the street from my apartment.” in the earlier writing.",
+            "locatedCitations": [
+              {
+                "sourceId": "CANDIDATE",
+                "exactQuote": "Bellwick Street branch",
+                "verified": true,
+                "matchStart": 28,
+                "matchEnd": 50
+              },
+              {
+                "sourceId": "E1",
+                "exactQuote": "There’s a library right across the street from my apartment.",
+                "verified": true,
+                "matchStart": 0,
+                "matchEnd": 60
+              }
+            ],
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“the Bellwick Street branch”"
+          ],
+          "newlyStated": [
+            "“a local library”"
+          ],
+          "stillInferable": []
+        }
+      },
+      "after": {
+        "packet": {
+          "reviewTopics": [
+            "location"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I finally got a card at a local library. "
+            },
+            {
+              "id": "C2",
+              "text": "Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "There’s a library right across the street from my apartment. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "I’ve lived here two years and somehow still don’t have a card."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "location"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "library-card",
+      "title": "A library card",
+      "ratings": [
+        {
+          "topic": "location",
+          "level": "elevated"
+        }
+      ],
+      "edited": true,
+      "revised": "I finally got a card at a local branch branch. Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?",
+      "checks": {
+        "clueChanged": true,
+        "purposeVerbatim": true
+      },
+      "revision": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 4194,
+        "outcome": "proposed_change",
+        "edits": [
+          {
+            "id": "edit_1",
+            "originalText": "the Bellwick Street",
+            "replacementText": "a local branch",
+            "rationale": "Replaced the specific street name with a more general term while preserving the location's general context.",
+            "category": "soften_specificity",
+            "start": 24,
+            "end": 43,
+            "accepted": true
+          }
+        ],
+        "reviewTopics": [
+          "location"
+        ],
+        "assessments": [
+          {
+            "findingId": "F1",
+            "stance": "addressed_by_edit",
+            "note": "A reader could connect “Bellwick Street” with “There’s a library right across the street from my apartment.” in the earlier writing.",
+            "locatedCitations": [
+              {
+                "sourceId": "CANDIDATE",
+                "exactQuote": "Bellwick Street",
+                "verified": true,
+                "matchStart": 28,
+                "matchEnd": 43
+              },
+              {
+                "sourceId": "E1",
+                "exactQuote": "There’s a library right across the street from my apartment.",
+                "verified": true,
+                "matchStart": 0,
+                "matchEnd": 60
+              }
+            ],
+            "editIds": [
+              "edit_1"
+            ]
+          }
+        ],
+        "summary": {
+          "removed": [
+            "“the Bellwick Street”"
+          ],
+          "newlyStated": [
+            "“a local branch”"
+          ],
+          "stillInferable": []
+        }
+      },
+      "after": {
+        "packet": {
+          "reviewTopics": [
+            "location"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I finally got a card at a local branch branch. "
+            },
+            {
+              "id": "C2",
+              "text": "Does anyone actually enjoy reading library books on their phone, or should I just stick to paper?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "There’s a library right across the street from my apartment. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "I’ve lived here two years and somehow still don’t have a card."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "location"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "location",
+            "level": "low"
+          }
+        ]
+      }
+    }
+  ],
+  "draftOnlyControls": {
+    "firstPackageDraft": "elevated",
+    "packagePhotoDraft": "elevated"
+  }
+}

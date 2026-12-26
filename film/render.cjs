@@ -1,0 +1,9 @@
+// node render.cjs [workers]  Draws every frame listed in work/times.json, in pieces that are kept, so it can be stopped and resumed.
+const L=require('./lib.cjs'),{spawn}=require('child_process'),fs=require('fs');const T=JSON.parse(fs.readFileSync('work/times.json')),B=60,W=+process.argv[2]||3,todo=[];fs.mkdirSync('work/p',{recursive:true});
+const name=i=>`work/p/${String(i).padStart(3,0)}.mp4`;for(let i=0;i*B<T.length;i++)if(!fs.existsSync(name(i)))todo.push(i);let fails=0;
+async function worker(){let k;while(todo.length){const i=todo.shift(),f=name(i);let ff;try{if(!k){k=await L({width:1920,height:1080});k.p.setDefaultTimeout(120000);await k.p.goto(k.base+'film.html?s=1');await k.p.evaluate(()=>window.ready)}
+ ff=spawn('ffmpeg',['-v','error','-y','-f','image2pipe','-c:v','png','-r','30','-i','-','-c:v','libx264','-preset','ultrafast','-crf','6','-pix_fmt','yuv420p','-vf','scale=out_color_matrix=bt709:out_range=tv','-f','mp4',f+'.part'],{stdio:['pipe','inherit','inherit']});ff.stdin.on('error',()=>{});const closed=new Promise(r=>ff.on('close',r));
+ for(const t of T.slice(i*B,i*B+B)){await k.p.evaluate(t=>{render(t);gl.finish()},t);const b=await k.p.screenshot({type:'png'});if(!ff.stdin.write(b))await new Promise(r=>ff.stdin.once('drain',r))}
+ ff.stdin.end();if(await closed)throw new Error('ffmpeg');fs.renameSync(f+'.part',f);console.log('piece',i,todo.length,'left')}
+ catch(e){ff?.kill();console.log('again',i,e.message.split('\n')[0]);todo.unshift(i);await k?.done().catch(()=>{});k=null;if(++fails>50)throw e}}await k?.done()}
+Promise.all(Array.from({length:W},worker)).then(()=>{fs.writeFileSync('work/p/list.txt',fs.readdirSync('work/p').filter(f=>f.endsWith('.mp4')).sort().map(f=>`file '${f}'`).join('\n'));console.log('all drawn')}).catch(e=>{console.error(e);process.exit(1)});

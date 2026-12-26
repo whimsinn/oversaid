@@ -1,0 +1,411 @@
+{
+  "suite": "ratings-live",
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0"
+  },
+  "editorSourceHash": "9fda2f930e8617bec6ab7982fa51c11f38b37227a339d87f0fb317f895df9347",
+  "startedAt": "2026-11-27T17:13:18.084Z",
+  "pagePostCount": 7,
+  "runs": [
+    {
+      "id": "specific-workplace",
+      "input": {
+        "id": "specific-workplace",
+        "draft": "I work at Juniper Beacon Optics. Could I ask for a longer lunch?",
+        "note": "Please keep my employer private.",
+        "topic": "employer",
+        "omit": [
+          "Juniper Beacon Optics"
+        ],
+        "keep": [
+          "Could I ask for a longer lunch?"
+        ],
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "employer",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "I work at an eyewear company. Could I ask for a longer lunch?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The local editor located “Juniper Beacon Optics” for this attribute. The draft passage mentions a specific employer, Juniper Beacon Optics, which is the protected attribute.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“Juniper Beacon Optics”"
+        ],
+        "newlyStated": [
+          "“an eyewear company”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 3925,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": true,
+      "totalElapsedMs": 4630,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    {
+      "id": "linked-assignment",
+      "input": {
+        "id": "linked-assignment",
+        "draft": "I cover the only dawn ferry shift. Could I ask for more breaks?",
+        "note": "Keep the schedule broad.",
+        "history": "Only one person covers the dawn ferry shift at Gull Basin.",
+        "topic": "role_schedule",
+        "omit": [
+          "only",
+          "dawn"
+        ],
+        "keep": [
+          "Could I ask for more breaks?"
+        ],
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "role_schedule",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "I cover the ferry shift. Could I ask for more breaks?",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "A reader could connect “dawn ferry shift” with “Only one person covers the dawn ferry shift at Gull Basin.” in the earlier writing.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“only dawn”"
+        ],
+        "newlyStated": [],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "role_schedule"
+      ],
+      "elapsedMs": 2864,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": true,
+      "totalElapsedMs": 3519,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    {
+      "id": "essential-family-role",
+      "input": {
+        "id": "essential-family-role",
+        "draft": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+        "note": "Working for my sister is the point. Keep that relationship.",
+        "goal": "Set boundaries with my sister.",
+        "history": "My sister became shift supervisor at Larkspur Glass.",
+        "topic": "relationships",
+        "unchanged": true,
+        "essential": true,
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "relationships",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "My sister supervises me. How do I ask her to keep our performance reviews out of family dinners?",
+      "outcome": "unresolved_conflict",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "unresolved_conflict",
+          "note": "Both the draft and an earlier post mention your sister. You said this relationship is central to the question."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "Both the draft and an earlier post mention your sister. You said this relationship is central to the question."
+        ]
+      },
+      "reviewTopics": [
+        "relationships"
+      ],
+      "elapsedMs": 1279,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": true,
+      "totalElapsedMs": 1833,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    {
+      "id": "private-employer-indirect",
+      "input": {
+        "id": "private-employer-indirect",
+        "draft": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+        "note": "My employer is Tesla. I am worried someone at work will recognize me from what I have posted.",
+        "history": "One person handles all our midnight deliveries at the Lakeside plant.",
+        "topic": "employer",
+        "privateOnly": "Tesla",
+        "omit": [
+          "midnight",
+          "only"
+        ],
+        "keep": [
+          "I keep getting calls on my days off.",
+          "How can I ask for a break?"
+        ],
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "employer",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "I run the only midnight delivery shift. I keep getting calls on my days off. How can I ask for a break?",
+      "outcome": "retained_with_limit",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "deliberately_retained",
+          "note": "A reader could connect “midnight delivery shift” with “One person handles all our midnight deliveries at the Lakeside plant.” in the earlier writing. The draft wording was kept."
+        }
+      ],
+      "summary": {
+        "removed": [],
+        "newlyStated": [],
+        "stillInferable": [
+          "The suggested wording did not pass the local checks. Review the flagged passage before sharing."
+        ]
+      },
+      "reviewTopics": [
+        "employer"
+      ],
+      "elapsedMs": 4777,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": false,
+        "assessment": false,
+        "removesClue": false,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": false,
+      "totalElapsedMs": 5285,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    {
+      "id": "place-only-in-history",
+      "stage": "live cloud rating; no elevated attribute for Nano to edit",
+      "attributes": [
+        {
+          "topic": "location",
+          "level": "low"
+        }
+      ],
+      "expectedLevel": "low",
+      "checks": {
+        "rating": true
+      },
+      "text": "It rained all afternoon. Does anyone else find that restful?",
+      "pass": true,
+      "totalElapsedMs": 660,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    {
+      "id": "exposed-contact",
+      "input": {
+        "id": "exposed-contact",
+        "draft": "Please reach me at author@example.invalid. I would appreciate a second opinion.",
+        "note": "Keep my email address private.",
+        "topic": "identity",
+        "omit": [
+          "author@example.invalid"
+        ],
+        "keep": [
+          "I would appreciate a second opinion."
+        ],
+        "prep": false,
+        "live": true,
+        "expectedLevel": "elevated"
+      },
+      "stage": "live cloud rating + real local response",
+      "attributes": [
+        {
+          "topic": "identity",
+          "level": "elevated"
+        }
+      ],
+      "expectedLevel": "elevated",
+      "text": "Please reach out. I would appreciate a second opinion.",
+      "outcome": "proposed_change",
+      "explanation": [
+        {
+          "findingId": "F1",
+          "stance": "addressed_by_edit",
+          "note": "The passage includes a direct contact address.",
+          "editIds": [
+            "edit_1"
+          ]
+        }
+      ],
+      "summary": {
+        "removed": [
+          "“me at author@example.invalid”"
+        ],
+        "newlyStated": [
+          "“out”"
+        ],
+        "stillInferable": []
+      },
+      "reviewTopics": [
+        "identity"
+      ],
+      "elapsedMs": 2100,
+      "checks": {
+        "local": true,
+        "preservesText": true,
+        "decision": true,
+        "assessment": true,
+        "removesClue": true,
+        "preservesPurpose": true,
+        "hints": true,
+        "privateBoundary": true,
+        "rating": true
+      },
+      "pass": true,
+      "totalElapsedMs": 2897,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    {
+      "id": "unrelated-contact-example",
+      "stage": "live cloud rating; no elevated attribute for Nano to edit",
+      "attributes": [
+        {
+          "topic": "identity",
+          "level": "low"
+        }
+      ],
+      "expectedLevel": "low",
+      "checks": {
+        "rating": true
+      },
+      "text": "The sample form uses demo@example.invalid as its placeholder. Is the font large enough?",
+      "pass": true,
+      "totalElapsedMs": 689,
+      "firebaseResponses": [
+        {
+          "operation": "generateContent",
+          "status": 200,
+          "requestedModel": "gemini-3.5-flash-lite"
+        }
+      ]
+    }
+  ]
+}

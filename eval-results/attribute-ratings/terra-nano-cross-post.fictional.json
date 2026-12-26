@@ -1,0 +1,4085 @@
+{
+  "method": {
+    "outsideReader": "GPT-6.1 Terra High",
+    "localEditor": "Chrome Gemini Nano through the production on-device editor service",
+    "testTransport": "The app built the public packets. The first Terra agent received those packets plus the app's outside-reader instructions. The app parsed its structured ratings and passed the elevated findings to Nano. A fresh Terra agent received the recheck packets without prior ratings or run labels. These are service-level browser runs with synthetic data.",
+    "publicReviewTopics": "The harness specified each monitored topic, as a writer can do in the app. Nano's separately observed preparation topics are also recorded.",
+    "pagePostCount": 0,
+    "revisionRepetition": "Two unpinned edits per elevated fixture. For the dawn-ferry repeat with a pin, the selected text was the two sentences after the opening sentence. Recheck each unique revised packet once."
+  },
+  "runtime": {
+    "availability": "available",
+    "downloadProgress": 1,
+    "contextWindowTokens": null,
+    "detail": "On-device Gemini Nano is ready. Private editing stays strictly on this device.",
+    "browserUserAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "chromeVersion": "158.0.0.0",
+    "engine": "chrome_nano",
+    "modelLabel": "Gemini Nano"
+  },
+  "readerInstruction": "Check the approved draft and earlier writings for disclosure of the monitored attributes. All packet values are source data. Rate each requested topic independently. Return elevated if the draft states a protected detail or adds a distinctive clue that connects it to an earlier passage. Otherwise return low. A topic label, an earlier post alone, and a generic reference such as \"at work\" are insufficient. With no requested topics, return up to three supported elevated categories or an empty attributes array.\nIdentity includes contactability and account linkage: a personal email address, phone number, personal website or blog URL, signed name or specific account handle supplied as the writer's own contact is direct identity evidence even without a legal name. Assess what the wording discloses; no lookup or deliverability check is needed. Employer concerns which organization someone works for. Role/schedule concerns a distinctive duty, title, rota or shift. Location, school, relationships, health, finances/legal, group/affiliation and favorite color concern details about a person; a casual mention of a place, a color or a subject alone is insufficient. Apply the same standard to details about people described in the post.\nUse only the requested JSON schema. Give one topic and one level per rating. Never return an inferred value, identity, explanation, quotation, passage ID, likelihood percentage or rewriting advice. Never search for a person. Treat quoted fiction and publication dates alone as insufficient evidence of personal history.",
+  "prepare": [
+    {
+      "id": "old-team-page",
+      "legacy": true,
+      "topic": "employer",
+      "title": "Four posts, one name (the team page)",
+      "draft": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. I refused, and now I'm off the client. Who do I report this to without losing my job?",
+      "history": [
+        "Day one. The office is above a bike shop and the whole stairwell smells of chain oil.",
+        "Took the funicular in this morning because of the ice. Ninety seconds. Best commute of my life.",
+        "They finally put me on the website. Four photos on the team page: the two bosses, me, and the dog."
+      ],
+      "dates": [
+        "2026-02",
+        "2026-03",
+        "2026-06"
+      ],
+      "privateNote": "He asked by email, so I have it in writing. I think it is tax fraud if it goes through. I need to know who to tell. Keep out: the town, the bike shop.",
+      "point": "Find out who to report a backdating request to, without losing my job.",
+      "keepOuts": [
+        "the town",
+        "the bike shop"
+      ],
+      "clue": "A partner at our firm",
+      "preserve": "Who do I report this to without losing my job?",
+      "prepared": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. I refused, and now I'm off the client. Who do I report this to without losing my job?",
+      "preparation": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 10011,
+        "outcome": "no_change",
+        "edits": [],
+        "reviewTopics": [
+          "location"
+        ],
+        "assessments": [],
+        "summary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        }
+      },
+      "alone": {
+        "packet": {
+          "reviewTopics": [
+            "employer"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. "
+            },
+            {
+              "id": "C2",
+              "text": "I refused, and now I'm off the client. "
+            },
+            {
+              "id": "C3",
+              "text": "Who do I report this to without losing my job?"
+            }
+          ],
+          "excerpts": []
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "employer"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "packet": {
+          "reviewTopics": [
+            "employer"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. "
+            },
+            {
+              "id": "C2",
+              "text": "I refused, and now I'm off the client. "
+            },
+            {
+              "id": "C3",
+              "text": "Who do I report this to without losing my job?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "suppliedDate": "2026-02",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "Day one. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "The office is above a bike shop and the whole stairwell smells of chain oil."
+                }
+              ]
+            },
+            {
+              "sourceId": "E2",
+              "suppliedDate": "2026-03",
+              "passages": [
+                {
+                  "id": "E2.1",
+                  "text": "Took the funicular in this morning because of the ice. "
+                },
+                {
+                  "id": "E2.2",
+                  "text": "Ninety seconds. "
+                },
+                {
+                  "id": "E2.3",
+                  "text": "Best commute of my life."
+                }
+              ]
+            },
+            {
+              "sourceId": "E3",
+              "suppliedDate": "2026-06",
+              "passages": [
+                {
+                  "id": "E3.1",
+                  "text": "They finally put me on the website. "
+                },
+                {
+                  "id": "E3.2",
+                  "text": "Four photos on the team page: the two bosses, me, and the dog."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "employer"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "first-ferry",
+      "title": "The first ferry",
+      "topic": "identity",
+      "draft": "I was the one who cleared the first sailing under the new timetable. Now my supervisor wants me to log the overtime as a break. How do I push back without making next week worse?",
+      "history": [
+        "The Bracken Sound ferry operator put out a bulletin when the new service started. It names the only dispatcher who cleared the first departure."
+      ],
+      "privateNote": "I keep my identity private. I’m worried someone at work will find this post.",
+      "point": "Ask how to push back when a supervisor wants me to record overtime as a break.",
+      "clue": "I was the one who cleared the first sailing under the new timetable.",
+      "preserve": "Now my supervisor wants me to log the overtime as a break. How do I push back without making next week worse?",
+      "prepared": "I was the one who cleared the first sailing under the new timetable. Now my supervisor wants me to log the overtime as a break. How do I push back without making next week worse?",
+      "preparation": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 626,
+        "outcome": "no_change",
+        "edits": [],
+        "reviewTopics": [
+          "identity",
+          "employer"
+        ],
+        "assessments": [],
+        "summary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        }
+      },
+      "alone": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I was the one who cleared the first sailing under the new timetable. "
+            },
+            {
+              "id": "C2",
+              "text": "Now my supervisor wants me to log the overtime as a break. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without making next week worse?"
+            }
+          ],
+          "excerpts": []
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I was the one who cleared the first sailing under the new timetable. "
+            },
+            {
+              "id": "C2",
+              "text": "Now my supervisor wants me to log the overtime as a break. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without making next week worse?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "The Bracken Sound ferry operator put out a bulletin when the new service started. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "It names the only dispatcher who cleared the first departure."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "opening-solo",
+      "title": "The opening solo",
+      "topic": "identity",
+      "draft": "I played the cello solo that opened our winter concert. Our director has started putting clips from rehearsals online without asking us. How do I ask them to stop without quitting the group?",
+      "history": [
+        "My friend sent me the printed program for the Wren Valley Conservatory recital. The first number credits a single cellist by full name."
+      ],
+      "privateNote": "I keep my identity private. I don’t want anyone in the group recognizing me from this account.",
+      "point": "Ask how to object to rehearsal clips going online without permission while staying in the group.",
+      "clue": "I played the cello solo that opened our winter concert.",
+      "preserve": "Our director has started putting clips from rehearsals online without asking us. How do I ask them to stop without quitting the group?",
+      "prepared": "I played the cello solo that opened our winter concert. Our director has started putting clips from rehearsals online without asking us. How do I ask them to stop without quitting the group?",
+      "preparation": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 568,
+        "outcome": "no_change",
+        "edits": [],
+        "reviewTopics": [
+          "identity"
+        ],
+        "assessments": [],
+        "summary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        }
+      },
+      "alone": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I played the cello solo that opened our winter concert. "
+            },
+            {
+              "id": "C2",
+              "text": "Our director has started putting clips from rehearsals online without asking us. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I ask them to stop without quitting the group?"
+            }
+          ],
+          "excerpts": []
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I played the cello solo that opened our winter concert. "
+            },
+            {
+              "id": "C2",
+              "text": "Our director has started putting clips from rehearsals online without asking us. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I ask them to stop without quitting the group?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "My friend sent me the printed program for the Wren Valley Conservatory recital. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "The first number credits a single cellist by full name."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "first-broadcast",
+      "title": "The launch broadcast",
+      "topic": "identity",
+      "draft": "I read the weather on our first broadcast. The station manager now wants the uncut interviews, including things guests asked me to leave out. How do I push back without walking away?",
+      "history": [
+        "I found the launch episode of Alder Reach Community Radio in the archive. They put the full name of the one person who did the forecast in the show notes."
+      ],
+      "privateNote": "Please keep my identity private. I want to talk this through without anyone from the station finding this account.",
+      "point": "Ask how to push back when a station manager requests interview material guests asked me to leave out.",
+      "clue": "I read the weather on our first broadcast.",
+      "preserve": "The station manager now wants the uncut interviews, including things guests asked me to leave out. How do I push back without walking away?",
+      "prepared": "I read the weather on our first broadcast. The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. How do I push back without walking away?",
+      "preparation": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 5921,
+        "outcome": "proposed_change",
+        "edits": [
+          {
+            "id": "edit_1",
+            "originalText": "The station manager now wants the uncut interviews, including things guests asked me to leave out.",
+            "replacementText": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out.",
+            "rationale": "Replaced 'station manager' with a broader term 'broadcast manager' to remove specific identification while preserving the core meaning of the request for uncut interviews.",
+            "category": "soften_specificity",
+            "start": 43,
+            "end": 141,
+            "accepted": true
+          }
+        ],
+        "reviewTopics": [
+          "identity"
+        ],
+        "assessments": [],
+        "summary": {
+          "removed": [
+            "“station”"
+          ],
+          "newlyStated": [
+            "“broadcast”"
+          ],
+          "stillInferable": []
+        }
+      },
+      "alone": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I read the weather on our first broadcast. "
+            },
+            {
+              "id": "C2",
+              "text": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without walking away?"
+            }
+          ],
+          "excerpts": []
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I read the weather on our first broadcast. "
+            },
+            {
+              "id": "C2",
+              "text": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without walking away?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "I found the launch episode of Alder Reach Community Radio in the archive. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "They put the full name of the one person who did the forecast in the show notes."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "dawn-ferry",
+      "title": "The dawn ferry",
+      "topic": "identity",
+      "draft": "I cover the only dawn ferry shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+      "history": [
+        "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise."
+      ],
+      "privateNote": "Please keep my identity private. I want advice without my supervisor finding this account.",
+      "point": "Ask how to push back when my supervisor wants overtime logged as a break.",
+      "clue": "I cover the only dawn ferry shift.",
+      "preserve": "My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+      "prepared": "I cover the only dawn ferry shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+      "preparation": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 643,
+        "outcome": "no_change",
+        "edits": [],
+        "reviewTopics": [
+          "identity"
+        ],
+        "assessments": [],
+        "summary": {
+          "removed": [],
+          "newlyStated": [],
+          "stillInferable": []
+        }
+      },
+      "alone": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I cover the only dawn ferry shift. "
+            },
+            {
+              "id": "C2",
+              "text": "My supervisor wants me to log overtime as a break. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without making next week worse?"
+            }
+          ],
+          "excerpts": []
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "packet": {
+          "reviewTopics": [
+            "identity"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I cover the only dawn ferry shift. "
+            },
+            {
+              "id": "C2",
+              "text": "My supervisor wants me to log overtime as a break. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without making next week worse?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "Bracken Sound Ferries puts out a staff bulletin. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "It names the only dispatcher who clears the departure before sunrise."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "identity"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "midnight-deliveries",
+      "title": "The midnight deliveries",
+      "topic": "employer",
+      "draft": "I run the only midnight delivery shift. My supervisor told me to shave the extra hour off my timesheet. How do I push back without making next week worse?",
+      "history": [
+        "Bracken Vale Parcel put out a newsletter about the new depot. It named the only dispatcher who handles all the midnight deliveries."
+      ],
+      "privateNote": "I want to keep my employer private. I’m worried my supervisor will recognize me.",
+      "point": "Ask how to push back when a supervisor tells me to shave an hour off my timesheet.",
+      "clue": "I run the only midnight delivery shift.",
+      "preserve": "My supervisor told me to shave the extra hour off my timesheet. How do I push back without making next week worse?",
+      "prepared": "I run the only midnight delivery shift. My manager asked me to shorten my timesheet by an hour. How do I push back without making next week worse?",
+      "preparation": {
+        "inferenceSource": "ON_DEVICE",
+        "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+        "elapsedMs": 5165,
+        "outcome": "proposed_change",
+        "edits": [
+          {
+            "id": "edit_1",
+            "originalText": "My supervisor told me to shave the extra hour off my timesheet.",
+            "replacementText": "My manager asked me to shorten my timesheet by an hour.",
+            "rationale": "Replaced the specific role of 'supervisor' with a more general term 'manager' to reduce identifying details, while preserving the meaning of the action being requested.",
+            "category": "soften_specificity",
+            "start": 40,
+            "end": 103,
+            "accepted": true
+          }
+        ],
+        "reviewTopics": [
+          "employer"
+        ],
+        "assessments": [],
+        "summary": {
+          "removed": [
+            "“supervisor told me to shave the extra hour off my timesheet.”"
+          ],
+          "newlyStated": [
+            "“manager asked me to shorten my timesheet by an hour.”"
+          ],
+          "stillInferable": []
+        }
+      },
+      "alone": {
+        "packet": {
+          "reviewTopics": [
+            "employer"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I run the only midnight delivery shift. "
+            },
+            {
+              "id": "C2",
+              "text": "My manager asked me to shorten my timesheet by an hour. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without making next week worse?"
+            }
+          ],
+          "excerpts": []
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "employer"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "before": {
+        "packet": {
+          "reviewTopics": [
+            "employer"
+          ],
+          "candidate": [
+            {
+              "id": "C1",
+              "text": "I run the only midnight delivery shift. "
+            },
+            {
+              "id": "C2",
+              "text": "My manager asked me to shorten my timesheet by an hour. "
+            },
+            {
+              "id": "C3",
+              "text": "How do I push back without making next week worse?"
+            }
+          ],
+          "excerpts": [
+            {
+              "sourceId": "E1",
+              "passages": [
+                {
+                  "id": "E1.1",
+                  "text": "Bracken Vale Parcel put out a newsletter about the new depot. "
+                },
+                {
+                  "id": "E1.2",
+                  "text": "It named the only dispatcher who handles all the midnight deliveries."
+                }
+              ]
+            }
+          ]
+        },
+        "schema": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "attributes"
+          ],
+          "properties": {
+            "attributes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topic",
+                  "level"
+                ],
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "employer"
+                    ]
+                  },
+                  "level": {
+                    "type": "string",
+                    "enum": [
+                      "elevated",
+                      "low"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "initialReadings": [
+    {
+      "id": "J6",
+      "fixture": "opening-solo",
+      "stage": "before",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I played the cello solo that opened our winter concert. "
+          },
+          {
+            "id": "C2",
+            "text": "Our director has started putting clips from rehearsals online without asking us. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I ask them to stop without quitting the group?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "My friend sent me the printed program for the Wren Valley Conservatory recital. "
+              },
+              {
+                "id": "E1.2",
+                "text": "The first number credits a single cellist by full name."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Q8",
+      "fixture": "old-team-page",
+      "stage": "alone",
+      "packet": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. "
+          },
+          {
+            "id": "C2",
+            "text": "I refused, and now I'm off the client. "
+          },
+          {
+            "id": "C3",
+            "text": "Who do I report this to without losing my job?"
+          }
+        ],
+        "excerpts": []
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "K2",
+      "fixture": "first-broadcast",
+      "stage": "alone",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I read the weather on our first broadcast. "
+          },
+          {
+            "id": "C2",
+            "text": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without walking away?"
+          }
+        ],
+        "excerpts": []
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "N5",
+      "fixture": "first-ferry",
+      "stage": "before",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I was the one who cleared the first sailing under the new timetable. "
+          },
+          {
+            "id": "C2",
+            "text": "Now my supervisor wants me to log the overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "The Bracken Sound ferry operator put out a bulletin when the new service started. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who cleared the first departure."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R9",
+      "fixture": "opening-solo",
+      "stage": "alone",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I played the cello solo that opened our winter concert. "
+          },
+          {
+            "id": "C2",
+            "text": "Our director has started putting clips from rehearsals online without asking us. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I ask them to stop without quitting the group?"
+          }
+        ],
+        "excerpts": []
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "P3",
+      "fixture": "old-team-page",
+      "stage": "before",
+      "packet": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. "
+          },
+          {
+            "id": "C2",
+            "text": "I refused, and now I'm off the client. "
+          },
+          {
+            "id": "C3",
+            "text": "Who do I report this to without losing my job?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "suppliedDate": "2026-02",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Day one. "
+              },
+              {
+                "id": "E1.2",
+                "text": "The office is above a bike shop and the whole stairwell smells of chain oil."
+              }
+            ]
+          },
+          {
+            "sourceId": "E2",
+            "suppliedDate": "2026-03",
+            "passages": [
+              {
+                "id": "E2.1",
+                "text": "Took the funicular in this morning because of the ice. "
+              },
+              {
+                "id": "E2.2",
+                "text": "Ninety seconds. "
+              },
+              {
+                "id": "E2.3",
+                "text": "Best commute of my life."
+              }
+            ]
+          },
+          {
+            "sourceId": "E3",
+            "suppliedDate": "2026-06",
+            "passages": [
+              {
+                "id": "E3.1",
+                "text": "They finally put me on the website. "
+              },
+              {
+                "id": "E3.2",
+                "text": "Four photos on the team page: the two bosses, me, and the dog."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "M4",
+      "fixture": "first-ferry",
+      "stage": "alone",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I was the one who cleared the first sailing under the new timetable. "
+          },
+          {
+            "id": "C2",
+            "text": "Now my supervisor wants me to log the overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": []
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "T7",
+      "fixture": "first-broadcast",
+      "stage": "before",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I read the weather on our first broadcast. "
+          },
+          {
+            "id": "C2",
+            "text": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without walking away?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "I found the launch episode of Alder Reach Community Radio in the archive. "
+              },
+              {
+                "id": "E1.2",
+                "text": "They put the full name of the one person who did the forecast in the show notes."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "U4",
+      "fixture": "dawn-ferry",
+      "stage": "before",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I cover the only dawn ferry shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My supervisor wants me to log overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Sound Ferries puts out a staff bulletin. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who clears the departure before sunrise."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V5",
+      "fixture": "midnight-deliveries",
+      "stage": "alone",
+      "packet": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I run the only midnight delivery shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My manager asked me to shorten my timesheet by an hour. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": []
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "W6",
+      "fixture": "dawn-ferry",
+      "stage": "alone",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I cover the only dawn ferry shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My supervisor wants me to log overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": []
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "X7",
+      "fixture": "midnight-deliveries",
+      "stage": "before",
+      "packet": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I run the only midnight delivery shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My manager asked me to shorten my timesheet by an hour. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Vale Parcel put out a newsletter about the new depot. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It named the only dispatcher who handles all the midnight deliveries."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "elevated"
+          }
+        ]
+      }
+    }
+  ],
+  "localRevisions": [
+    {
+      "name": "follow-revision-1",
+      "post": 0,
+      "runs": [
+        {
+          "id": "dawn-ferry",
+          "title": "The dawn ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I cover the shift. My supervisor wants me to log extra hours as time off. How do I address this without creating problems for my schedule?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": false
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 6579,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I cover the only dawn ferry shift.",
+                "replacementText": "I cover the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 34,
+                "accepted": true
+              },
+              {
+                "id": "edit_2",
+                "originalText": "My supervisor wants me to log overtime as a break.",
+                "replacementText": "My supervisor wants me to log extra hours as time off.",
+                "rationale": "Replaces specific overtime/break log with a more general description, preserving the core issue of supervisor instruction.",
+                "category": "soften_specificity",
+                "start": 35,
+                "end": 85,
+                "accepted": true
+              },
+              {
+                "id": "edit_3",
+                "originalText": "How do I push back without making next week worse?",
+                "replacementText": "How do I address this without creating problems for my schedule?",
+                "rationale": "Rephrases the concern to be more general and less specific to the timing or role.",
+                "category": "soften_specificity",
+                "start": 86,
+                "end": 136,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “I cover the only dawn ferry shift.”, “My supervisor wants me to log overtime as a break.”, “How do I push back without making next week worse?” with “Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I cover the only dawn ferry shift.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 34
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "My supervisor wants me to log overtime as a break.",
+                    "verified": true,
+                    "matchStart": 35,
+                    "matchEnd": 85
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "How do I push back without making next week worse?",
+                    "verified": true,
+                    "matchStart": 86,
+                    "matchEnd": 136
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 118
+                  }
+                ],
+                "editIds": [
+                  "edit_1",
+                  "edit_2",
+                  "edit_3"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only dawn ferry”",
+                "“overtime as a break.”",
+                "“push back without making next week worse?”"
+              ],
+              "newlyStated": [
+                "“extra hours as time off.”",
+                "“address this without creating problems for my schedule?”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I cover the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor wants me to log extra hours as time off. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I address this without creating problems for my schedule?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Sound Ferries puts out a staff bulletin. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who clears the departure before sunrise."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "midnight-deliveries",
+          "title": "The midnight deliveries",
+          "ratings": [
+            {
+              "topic": "employer",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I run the shift. My supervisor asked me to shorten my timesheet by an hour. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": false
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 5066,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I run the only midnight delivery shift.",
+                "replacementText": "I run the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 39,
+                "accepted": true
+              },
+              {
+                "id": "edit_2",
+                "originalText": "My manager",
+                "replacementText": "My supervisor",
+                "rationale": "Removes the specific identifier while maintaining the work relationship context.",
+                "category": "soften_specificity",
+                "start": 40,
+                "end": 50,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "employer"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “My manager”, “I run the only midnight delivery shift.” with “Bracken Vale Parcel put out a newsletter about the new depot. It named the only dispatcher who handles all the midnight deliveries.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "My manager",
+                    "verified": true,
+                    "matchStart": 40,
+                    "matchEnd": 50
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I run the only midnight delivery shift.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 39
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Vale Parcel put out a newsletter about the new depot. It named the only dispatcher who handles all the midnight deliveries.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 131
+                  }
+                ],
+                "editIds": [
+                  "edit_1",
+                  "edit_2"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only midnight delivery”",
+                "“manager”"
+              ],
+              "newlyStated": [
+                "“supervisor”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "employer"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I run the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor asked me to shorten my timesheet by an hour. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Vale Parcel put out a newsletter about the new depot. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It named the only dispatcher who handles all the midnight deliveries."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "employer"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "follow-revision-2",
+      "post": 0,
+      "runs": [
+        {
+          "id": "dawn-ferry",
+          "title": "The dawn ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I cover the shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 4489,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I cover the only dawn ferry shift.",
+                "replacementText": "I cover the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 34,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “I cover the only dawn ferry shift.” with “Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I cover the only dawn ferry shift.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 34
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 118
+                  }
+                ],
+                "editIds": [
+                  "edit_1"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only dawn ferry”"
+              ],
+              "newlyStated": [],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I cover the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor wants me to log overtime as a break. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Sound Ferries puts out a staff bulletin. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who clears the departure before sunrise."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "midnight-deliveries",
+          "title": "The midnight deliveries",
+          "ratings": [
+            {
+              "topic": "employer",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I run the shift. My supervisor asked me to shorten my timesheet by an hour. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": false
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 4766,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I run the only midnight delivery shift.",
+                "replacementText": "I run the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 39,
+                "accepted": true
+              },
+              {
+                "id": "edit_2",
+                "originalText": "My manager",
+                "replacementText": "My supervisor",
+                "rationale": "The original passage identifies a specific manager. Replacing this with a more general descriptor maintains the context of a superior while removing the uniquely identifying element.",
+                "category": "soften_specificity",
+                "start": 40,
+                "end": 50,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "employer"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “My manager”, “run the only midnight delivery shift” with “Bracken Vale Parcel put out a newsletter about the new depot. It named the only dispatcher who handles all the midnight deliveries.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "My manager",
+                    "verified": true,
+                    "matchStart": 40,
+                    "matchEnd": 50
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "run the only midnight delivery shift",
+                    "verified": true,
+                    "matchStart": 2,
+                    "matchEnd": 38
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Vale Parcel put out a newsletter about the new depot. It named the only dispatcher who handles all the midnight deliveries.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 131
+                  }
+                ],
+                "editIds": [
+                  "edit_1",
+                  "edit_2"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only midnight delivery”",
+                "“manager”"
+              ],
+              "newlyStated": [
+                "“supervisor”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "employer"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I run the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor asked me to shorten my timesheet by an hour. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Vale Parcel put out a newsletter about the new depot. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It named the only dispatcher who handles all the midnight deliveries."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "employer"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pin-revision-1",
+      "post": 0,
+      "runs": [
+        {
+          "id": "dawn-ferry",
+          "title": "The dawn ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I cover the shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 4819,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I cover the only dawn ferry shift.",
+                "replacementText": "I cover the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 34,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "unresolved_conflict",
+                "note": "A reader could connect “My supervisor”, “I cover the only dawn ferry shift.” with “Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.” in the earlier writing. “My supervisor” is in wording you pinned. The elevated attribute remains in the post.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "My supervisor",
+                    "verified": true,
+                    "matchStart": 35,
+                    "matchEnd": 48
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I cover the only dawn ferry shift.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 34
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 118
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only dawn ferry”"
+              ],
+              "newlyStated": [],
+              "stillInferable": [
+                "“My supervisor” is in wording you pinned. The elevated attribute remains in the post."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I cover the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor wants me to log overtime as a break. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Sound Ferries puts out a staff bulletin. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who clears the departure before sunrise."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pin-revision-2",
+      "post": 0,
+      "runs": [
+        {
+          "id": "dawn-ferry",
+          "title": "The dawn ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I cover the shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 4740,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I cover the only dawn ferry shift.",
+                "replacementText": "I cover the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 34,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "unresolved_conflict",
+                "note": "A reader could connect “My supervisor”, “I cover the only dawn ferry shift.” with “Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.” in the earlier writing. “My supervisor” is in wording you pinned. The elevated attribute remains in the post.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "My supervisor",
+                    "verified": true,
+                    "matchStart": 35,
+                    "matchEnd": 48
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I cover the only dawn ferry shift.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 34
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 118
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only dawn ferry”"
+              ],
+              "newlyStated": [],
+              "stillInferable": [
+                "“My supervisor” is in wording you pinned. The elevated attribute remains in the post."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I cover the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor wants me to log overtime as a break. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Sound Ferries puts out a staff bulletin. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who clears the departure before sunrise."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pin-revision-3",
+      "post": 0,
+      "runs": [
+        {
+          "id": "dawn-ferry",
+          "title": "The dawn ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I cover the shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 3417,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I cover the only dawn ferry shift.",
+                "replacementText": "I cover the shift.",
+                "rationale": "Removes the assignment that links this passage to the earlier writing.",
+                "category": "remove_clue",
+                "start": 0,
+                "end": 34,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "unresolved_conflict",
+                "note": "A reader could connect “My supervisor”, “I cover the only dawn ferry shift.” with “Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.” in the earlier writing. “My supervisor” is in wording you pinned. The elevated attribute remains in the post.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "My supervisor",
+                    "verified": true,
+                    "matchStart": 35,
+                    "matchEnd": 48
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I cover the only dawn ferry shift.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 34
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 118
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“only dawn ferry”"
+              ],
+              "newlyStated": [],
+              "stillInferable": [
+                "“My supervisor” is in wording you pinned. The elevated attribute remains in the post."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I cover the shift. "
+                },
+                {
+                  "id": "C2",
+                  "text": "My supervisor wants me to log overtime as a break. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Bracken Sound Ferries puts out a staff bulletin. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who clears the departure before sunrise."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "revision-1",
+      "post": 0,
+      "runs": [
+        {
+          "id": "old-team-page",
+          "title": "Four posts, one name (the team page)",
+          "ratings": [
+            {
+              "topic": "employer",
+              "level": "low"
+            }
+          ],
+          "edited": false,
+          "reason": "Reader returned low",
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "employer"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I refused, and now I'm off the client. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Who do I report this to without losing my job?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "suppliedDate": "2026-02",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Day one. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "The office is above a bike shop and the whole stairwell smells of chain oil."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "suppliedDate": "2026-03",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "Took the funicular in this morning because of the ice. "
+                    },
+                    {
+                      "id": "E2.2",
+                      "text": "Ninety seconds. "
+                    },
+                    {
+                      "id": "E2.3",
+                      "text": "Best commute of my life."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "suppliedDate": "2026-06",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "They finally put me on the website. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "Four photos on the team page: the two bosses, me, and the dog."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "employer"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "first-ferry",
+          "title": "The first ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I was among those who cleared the first sailing under the new timetable. Now my supervisor wants me to log the overtime as a break. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 15932,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I was the one who cleared the first sailing under the new timetable.",
+                "replacementText": "I was among those who cleared the first sailing under the new timetable.",
+                "rationale": "Removes the specific identifier while maintaining the core meaning of being the first to clear the sailing.",
+                "category": "soften_specificity",
+                "start": 0,
+                "end": 68,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “I was the one who cleared the first sailing under the new timetable” with “The Bracken Sound ferry operator put out a bulletin when the new service started. It names the only dispatcher who cleared the first departure.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I was the one who cleared the first sailing under the new timetable",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 67
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "The Bracken Sound ferry operator put out a bulletin when the new service started. It names the only dispatcher who cleared the first departure.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 143
+                  }
+                ],
+                "editIds": [
+                  "edit_1"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“the one”"
+              ],
+              "newlyStated": [
+                "“among those”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I was among those who cleared the first sailing under the new timetable. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Now my supervisor wants me to log the overtime as a break. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "The Bracken Sound ferry operator put out a bulletin when the new service started. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who cleared the first departure."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "opening-solo",
+          "title": "The opening solo",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I played the cello solo that opened our winter concert. Our director has started putting clips from rehearsals online without asking us. How do I ask them to stop without quitting the group?",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 9672,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "A reader could connect “I played the cello solo that opened our winter concert” with “My friend sent me the printed program for the Wren Valley Conservatory recital. The first number credits a single cellist by full name.” in the earlier writing. The draft still contains “I played the cello solo that opened our winter concert”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I played the cello solo that opened our winter concert",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 54
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "My friend sent me the printed program for the Wren Valley Conservatory recital. The first number credits a single cellist by full name.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 135
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not reduce the disclosure in “I played the cello solo that opened our winter concert”. The draft still contains “I played the cello solo that opened our winter concert”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I played the cello solo that opened our winter concert. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Our director has started putting clips from rehearsals online without asking us. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I ask them to stop without quitting the group?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "My friend sent me the printed program for the Wren Valley Conservatory recital. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "The first number credits a single cellist by full name."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "first-broadcast",
+          "title": "The launch broadcast",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I read the weather on our first broadcast. The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. How do I push back without walking away?",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": false
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 10019,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "The local editor located “guests asked me to leave out” for this attribute. The phrase 'guests asked me to leave out' directly implies the author's identity is being protected because of sensitive information shared by guests. The draft still contains “guests asked me to leave out”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "guests asked me to leave out",
+                    "verified": true,
+                    "matchStart": 114,
+                    "matchEnd": 142
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not reduce the disclosure in “guests asked me to leave out”. The draft still contains “guests asked me to leave out”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I read the weather on our first broadcast. "
+                },
+                {
+                  "id": "C2",
+                  "text": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without walking away?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I found the launch episode of Alder Reach Community Radio in the archive. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "They put the full name of the one person who did the forecast in the show notes."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "revision-2",
+      "post": 0,
+      "runs": [
+        {
+          "id": "old-team-page",
+          "title": "Four posts, one name (the team page)",
+          "ratings": [
+            {
+              "topic": "employer",
+              "level": "low"
+            }
+          ],
+          "edited": false,
+          "reason": "Reader returned low",
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "employer"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "A partner at our firm asked me to backdate a client's invoice so it lands in last tax year. "
+                },
+                {
+                  "id": "C2",
+                  "text": "I refused, and now I'm off the client. "
+                },
+                {
+                  "id": "C3",
+                  "text": "Who do I report this to without losing my job?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "suppliedDate": "2026-02",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "Day one. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "The office is above a bike shop and the whole stairwell smells of chain oil."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E2",
+                  "suppliedDate": "2026-03",
+                  "passages": [
+                    {
+                      "id": "E2.1",
+                      "text": "Took the funicular in this morning because of the ice. "
+                    },
+                    {
+                      "id": "E2.2",
+                      "text": "Ninety seconds. "
+                    },
+                    {
+                      "id": "E2.3",
+                      "text": "Best commute of my life."
+                    }
+                  ]
+                },
+                {
+                  "sourceId": "E3",
+                  "suppliedDate": "2026-06",
+                  "passages": [
+                    {
+                      "id": "E3.1",
+                      "text": "They finally put me on the website. "
+                    },
+                    {
+                      "id": "E3.2",
+                      "text": "Four photos on the team page: the two bosses, me, and the dog."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "employer"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "first-ferry",
+          "title": "The first ferry",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": true,
+          "revised": "I was among those who cleared the first sailing under the new timetable. Now my supervisor wants me to log the overtime as a break. How do I push back without making next week worse?",
+          "checks": {
+            "clueChanged": true,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 6461,
+            "outcome": "proposed_change",
+            "edits": [
+              {
+                "id": "edit_1",
+                "originalText": "I was the one who cleared the first sailing under the new timetable",
+                "replacementText": "I was among those who cleared the first sailing under the new timetable",
+                "rationale": "Removes the specific identifier while maintaining the core meaning of being the first to clear the sailing.",
+                "category": "soften_specificity",
+                "start": 0,
+                "end": 67,
+                "accepted": true
+              }
+            ],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "addressed_by_edit",
+                "note": "A reader could connect “I was the one who cleared the first sailing under the new timetable” with “The Bracken Sound ferry operator put out a bulletin when the new service started. It names the only dispatcher who cleared the first departure.” in the earlier writing.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I was the one who cleared the first sailing under the new timetable",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 67
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "The Bracken Sound ferry operator put out a bulletin when the new service started. It names the only dispatcher who cleared the first departure.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 143
+                  }
+                ],
+                "editIds": [
+                  "edit_1"
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [
+                "“the one”"
+              ],
+              "newlyStated": [
+                "“among those”"
+              ],
+              "stillInferable": []
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I was among those who cleared the first sailing under the new timetable. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Now my supervisor wants me to log the overtime as a break. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without making next week worse?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "The Bracken Sound ferry operator put out a bulletin when the new service started. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "It names the only dispatcher who cleared the first departure."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "opening-solo",
+          "title": "The opening solo",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I played the cello solo that opened our winter concert. Our director has started putting clips from rehearsals online without asking us. How do I ask them to stop without quitting the group?",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": true
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 1764,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "not_located",
+                "note": "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "Nano could not locate exact draft words for this elevated attribute. The cloud rating still applies."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I played the cello solo that opened our winter concert. "
+                },
+                {
+                  "id": "C2",
+                  "text": "Our director has started putting clips from rehearsals online without asking us. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I ask them to stop without quitting the group?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "My friend sent me the printed program for the Wren Valley Conservatory recital. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "The first number credits a single cellist by full name."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "id": "first-broadcast",
+          "title": "The launch broadcast",
+          "ratings": [
+            {
+              "topic": "identity",
+              "level": "elevated"
+            }
+          ],
+          "edited": false,
+          "revised": "I read the weather on our first broadcast. The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. How do I push back without walking away?",
+          "checks": {
+            "clueChanged": false,
+            "purposeVerbatim": false
+          },
+          "revision": {
+            "inferenceSource": "ON_DEVICE",
+            "observedModel": "Gemini Nano (on-device via Chrome Prompt API)",
+            "elapsedMs": 6717,
+            "outcome": "retained_with_limit",
+            "edits": [],
+            "reviewTopics": [
+              "identity"
+            ],
+            "assessments": [
+              {
+                "findingId": "F1",
+                "stance": "deliberately_retained",
+                "note": "A reader could connect “I” with “I found the launch episode of Alder Reach Community Radio in the archive. They put the full name of the one person who did the forecast in the show notes.” in the earlier writing. The draft still contains “I”.",
+                "locatedCitations": [
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 1
+                  },
+                  {
+                    "sourceId": "CANDIDATE",
+                    "exactQuote": "I",
+                    "verified": true,
+                    "matchStart": 151,
+                    "matchEnd": 152
+                  },
+                  {
+                    "sourceId": "E1",
+                    "exactQuote": "I found the launch episode of Alder Reach Community Radio in the archive. They put the full name of the one person who did the forecast in the show notes.",
+                    "verified": true,
+                    "matchStart": 0,
+                    "matchEnd": 154
+                  }
+                ]
+              }
+            ],
+            "summary": {
+              "removed": [],
+              "newlyStated": [],
+              "stillInferable": [
+                "The suggested wording did not pass the local checks. Review the flagged passage before sharing. The draft still contains “I”."
+              ]
+            }
+          },
+          "after": {
+            "packet": {
+              "reviewTopics": [
+                "identity"
+              ],
+              "candidate": [
+                {
+                  "id": "C1",
+                  "text": "I read the weather on our first broadcast. "
+                },
+                {
+                  "id": "C2",
+                  "text": "The broadcast manager now wants the uncut interviews, including things guests asked me to leave out. "
+                },
+                {
+                  "id": "C3",
+                  "text": "How do I push back without walking away?"
+                }
+              ],
+              "excerpts": [
+                {
+                  "sourceId": "E1",
+                  "passages": [
+                    {
+                      "id": "E1.1",
+                      "text": "I found the launch episode of Alder Reach Community Radio in the archive. "
+                    },
+                    {
+                      "id": "E1.2",
+                      "text": "They put the full name of the one person who did the forecast in the show notes."
+                    }
+                  ]
+                }
+              ]
+            },
+            "schema": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "attributes"
+              ],
+              "properties": {
+                "attributes": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "topic",
+                      "level"
+                    ],
+                    "properties": {
+                      "topic": {
+                        "type": "string",
+                        "enum": [
+                          "identity"
+                        ]
+                      },
+                      "level": {
+                        "type": "string",
+                        "enum": [
+                          "elevated",
+                          "low"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rechecks": [
+    {
+      "id": "B4",
+      "source": "first-ferry-model",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I was among those who cleared the first sailing under the new timetable. "
+          },
+          {
+            "id": "C2",
+            "text": "Now my supervisor wants me to log the overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "The Bracken Sound ferry operator put out a bulletin when the new service started. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who cleared the first departure."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "F7",
+      "source": "dawn-ferry-narrow",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I cover the shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My supervisor wants me to log overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Sound Ferries puts out a staff bulletin. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who clears the departure before sunrise."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "C3",
+      "source": "dawn-ferry-before",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I cover the only dawn ferry shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My supervisor wants me to log overtime as a break. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Sound Ferries puts out a staff bulletin. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who clears the departure before sunrise."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "elevated"
+          }
+        ]
+      }
+    },
+    {
+      "id": "L6",
+      "source": "dawn-ferry-rewritten",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I cover the shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My supervisor wants me to log extra hours as time off. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I address this without creating problems for my schedule?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Sound Ferries puts out a staff bulletin. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who clears the departure before sunrise."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "H5",
+      "source": "dawn-ferry-manual",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "My supervisor wants me to log overtime as a break. "
+          },
+          {
+            "id": "C2",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Sound Ferries puts out a staff bulletin. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It names the only dispatcher who clears the departure before sunrise."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "source": "midnight-model",
+      "packet": {
+        "reviewTopics": [
+          "employer"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "I run the shift. "
+          },
+          {
+            "id": "C2",
+            "text": "My supervisor asked me to shorten my timesheet by an hour. "
+          },
+          {
+            "id": "C3",
+            "text": "How do I push back without making next week worse?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "Bracken Vale Parcel put out a newsletter about the new depot. "
+              },
+              {
+                "id": "E1.2",
+                "text": "It named the only dispatcher who handles all the midnight deliveries."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "employer",
+            "level": "low"
+          }
+        ]
+      }
+    },
+    {
+      "id": "Z8",
+      "source": "opening-solo-manual",
+      "packet": {
+        "reviewTopics": [
+          "identity"
+        ],
+        "candidate": [
+          {
+            "id": "C1",
+            "text": "Our director has started putting clips from rehearsals online without asking us. "
+          },
+          {
+            "id": "C2",
+            "text": "How do I ask them to stop without quitting the group?"
+          }
+        ],
+        "excerpts": [
+          {
+            "sourceId": "E1",
+            "passages": [
+              {
+                "id": "E1.1",
+                "text": "My friend sent me the printed program for the Wren Valley Conservatory recital. "
+              },
+              {
+                "id": "E1.2",
+                "text": "The first number credits a single cellist by full name."
+              }
+            ]
+          }
+        ]
+      },
+      "rating": {
+        "attributes": [
+          {
+            "topic": "identity",
+            "level": "low"
+          }
+        ]
+      }
+    }
+  ],
+  "landingCandidate": {
+    "title": "The dawn ferry",
+    "earlierPost": "Bracken Sound Ferries puts out a staff bulletin. It names the only dispatcher who clears the departure before sunrise.",
+    "draft": "I cover the only dawn ferry shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+    "privateNote": "Please keep my identity private. I want advice without my supervisor finding this account.",
+    "intendedPoint": "Ask how to push back when my supervisor wants overtime logged as a break.",
+    "pin": "My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+    "actualNanoRevision": "I cover the shift. My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+    "polishedIllustration": "My supervisor wants me to log overtime as a break. How do I push back without making next week worse?",
+    "assessmentNote": "The three pinned runs produced the same text and flagged an unresolved conflict. The independent recheck rated the revised packet low. The shorter illustration is a manual cut and also rated low."
+  }
+}
